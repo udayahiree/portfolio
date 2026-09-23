@@ -14,6 +14,8 @@ export interface ProjectItem {
   liveUrl?: string;
   githubUrl?: string;
   tags: string[];
+
+  
   // Detailed drawer info
   problem?: string;
   solution?: string;

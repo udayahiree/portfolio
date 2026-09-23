@@ -24,7 +24,7 @@ export function Footer() {
         {/* Background Image & Fine Masking */}
         <div className="absolute inset-0 z-0 pointer-events-none">
           <img 
-            src={personal.bannerImage} 
+            src={personal.bannerImage.src} 
             alt="Footer Background" 
             className="w-full h-full object-cover object-center" 
           />
@@ -77,16 +77,7 @@ export function Footer() {
         {/* Bottom Bar: Links & Hindi signature */}
         <div className="relative z-10 pt-3 border-t border-border/25 flex items-center justify-between text-xs text-muted-foreground">
           <div className="flex items-center gap-4 sm:gap-6 font-medium">
-            <a 
-              href={socials.twitter} 
-              target="_blank" 
-              rel="noreferrer"
-              onMouseEnter={playHover}
-              onClick={playClick}
-              className="hover:text-foreground transition-colors"
-            >
-              Twitter
-            </a>
+          
             <a 
               href={socials.linkedin} 
               target="_blank" 

@@ -174,7 +174,6 @@ export default function SinglePagePortfolio() {
                       features: project.features || [],
                       techStack: project.techStack || project.tags,
                       architecture: project.architecture || "",
-                      challenges: project.challenges || [],
                       demoUrl: project.liveUrl || "#",
                       githubUrl: project.githubUrl || "#"
                     }}
@@ -255,7 +254,6 @@ export default function SinglePagePortfolio() {
                       features: project.features || [],
                       techStack: project.techStack || project.tags,
                       architecture: project.architecture || "",
-                      challenges: project.challenges || [],
                       demoUrl: project.liveUrl || "#",
                       githubUrl: project.githubUrl || "#"
                     }}
