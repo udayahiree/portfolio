@@ -1,0 +1,169 @@
+"use client";
+
+import { portfolioData } from "@/config/portfolio-data";
+import { BadgeCheck, MapPin, Link as LinkIcon, Calendar, Mail } from "lucide-react";
+import { Button } from "../ui/button";
+import { ThemeToggle } from "../common/theme-toggle";
+import India from "../svgs/india";
+import { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent } from "@/components/ui/tooltip";
+import { Calligraph } from "calligraph";
+import { useUiSounds } from "@/hooks/use-ui-sounds";
+
+import { useState, useEffect } from "react";
+
+export function ProfileHeader() {
+  const { personal, socials } = portfolioData;
+  const { playHover, playClick } = useUiSounds();
+
+  // Fluid rotating titles for Calligraph animation
+  const titles = [
+    personal.title,
+    "Frontend Architect",
+    "Creative Technologist",
+    "UI Systems Engineer"
+  ];
+  const [titleIndex, setTitleIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setTitleIndex((prev) => (prev + 1) % titles.length);
+    }, 3200);
+    return () => clearInterval(timer);
+  }, [titles.length]);
+
+  return (
+    <div className="flex flex-col border-b border-border/40 pb-5">
+      {/* Top Bar (Sticky) */}
+      <div className="sticky top-0 z-30 bg-background/80 backdrop-blur-xl border-b border-border/40 flex items-center justify-between px-4 sm:px-6 py-3">
+        {/* First Div: Name */}
+        <div className="flex flex-col">
+          <h1 className="text-xl leading-5 flex items-center gap-1.5 cursor-default font-medium">
+            {personal.name} <BadgeCheck className="w-5 h-5 text-blue-500" />
+          </h1>
+        </div>
+        
+        {/* Second Div: Navigation + Toggle Icon */}
+        <div className="flex items-center gap-3 sm:gap-4">
+          <nav className="flex items-center gap-4 text-[14px] font-medium text-muted-foreground">
+            <a 
+              href="https://udayui.vercel.app" 
+              target="_blank" 
+              rel="noreferrer" 
+              onMouseEnter={playHover} 
+              onClick={playClick} 
+              className="hover:text-foreground transition-colors"
+            >
+              UdayUI
+            </a>
+            <a 
+              href={socials.framerCommunity || "https://www.framer.com/@udayahire2/"} 
+              target="_blank" 
+              rel="noreferrer" 
+              onMouseEnter={playHover} 
+              onClick={playClick} 
+              className="hover:text-foreground transition-colors"
+            >
+              Design
+            </a>
+          </nav>
+          <div className="h-4 w-px bg-border/60 mx-1"></div>
+          <ThemeToggle />
+        </div>
+      </div>
+
+      {/* Cover Image */}
+      <div className="h-32 sm:h-44 md:h-48 w-full bg-neutral-200 dark:bg-neutral-800 relative">
+        <img 
+          src={personal.bannerImage.src} 
+          alt="Banner" 
+          className="absolute inset-0 w-full h-full object-cover" 
+        />
+        <div className="absolute inset-0 bg-gradient-to-tr from-blue-500/10 to-purple-500/10 mix-blend-overlay" />
+        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-background to-transparent" />
+      </div>
+
+      {/* Avatar & Actions Row */}
+      <div className="px-4 sm:px-6 flex justify-between items-end relative -mt-12 sm:-mt-16 mb-3">
+        <div className="p-1 bg-background rounded-full hover:scale-105 transition-transform duration-300 shadow-sm">
+          <img 
+            src={personal.avatar.src} 
+            alt={personal.name} 
+            className="w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 rounded-full border-4 border-background object-cover" 
+          />
+        </div>
+        
+        <div className="flex items-center gap-2 pb-1">
+          <TooltipProvider delay={200}>
+            <Tooltip>
+              <TooltipTrigger render={
+                <a href={`mailto:${socials.email}`}>
+                  <Button variant="outline" size="icon" className="h-9 w-9" onMouseEnter={playHover} onClick={playClick}>
+                    <Mail className="w-4 h-4" />
+                  </Button>
+                </a>
+              } />
+              <TooltipContent side="bottom" sideOffset={8}>Contact Me</TooltipContent>
+            </Tooltip>
+          </TooltipProvider>
+        </div>
+      </div>
+
+      {/* Profile Info */}
+      <div className="px-4 sm:px-6 flex flex-col gap-3.5">
+        <div>
+          <h2 className="font-extrabold text-xl md:text-2xl flex items-center gap-1.5">
+            <Calligraph initial animation="smooth" stagger={0.03}>
+              {personal.name}
+            </Calligraph>
+            <BadgeCheck className="w-5 h-5 text-blue-500 flex-shrink-0" />
+          </h2>
+          <div className="text-muted-foreground text-sm md:text-base font-medium flex items-center gap-2 mt-0.5 min-h-[26px]">
+            <span 
+              className="text-foreground/90 cursor-pointer select-none hover:opacity-80 transition-opacity flex items-center gap-1.5"
+              onMouseEnter={playHover}
+              onClick={() => {
+                playClick();
+                setTitleIndex((prev) => (prev + 1) % titles.length);
+              }}
+              title="Click to cycle title"
+            >
+              <Calligraph initial animation="smooth" stagger={0.02}>
+                {titles[titleIndex]}
+              </Calligraph>
+            </span>
+          </div>
+        </div>
+
+        <div className="text-[15px] leading-relaxed max-w-xl text-foreground/90">
+          {personal.bio}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-neutral-500 pt-1">
+          <div className="flex items-center gap-1.5">
+            <div className="w-[18px] h-[18px] flex items-center justify-center [&>svg]:w-full [&>svg]:h-full">
+              <India />
+            </div>
+            <span className="font-medium text-foreground/80">{personal.location}</span>
+          </div>
+          <div className="flex items-center gap-1.5">
+            <LinkIcon className="w-4 h-4 text-muted-foreground" />
+            <a 
+              href={socials.github} 
+              target="_blank" 
+              rel="noreferrer" 
+              className="text-blue-500 hover:underline"
+              onMouseEnter={playHover}
+              onClick={playClick}
+            >
+              {socials.github.replace("https://", "")}
+            </a>
+          </div>
+          <div className="flex items-center gap-1.5">
+            <Calendar className="w-4 h-4 text-muted-foreground" />
+            <span>Joined {personal.joinedDate}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

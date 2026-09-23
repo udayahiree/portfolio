@@ -1,0 +1,1325 @@
+You are a senior product designer, frontend architect, and senior Next.js engineer.
+
+Build a production-quality personal developer portfolio in the CURRENT repository using Next.js.
+
+The portfolio must feel heavily inspired by the interaction model and information architecture of an X/Twitter profile, but DO NOT clone X/Twitter's branding, exact UI, proprietary assets, or trademarked visuals.
+
+The final result should feel like:
+
+"Someone opened my developer profile on a modern social platform, but the profile belongs to a software engineer."
+
+Do not build a conventional portfolio with a huge hero section, giant centered text, generic cards, or a typical agency landing page.
+
+This is a SOCIAL-PROFILE-FIRST portfolio.
+
+==================================================
+
+1. CORE PRODUCT CONCEPT
+   ==================================================
+
+The homepage should resemble a developer's social profile.
+
+Think in terms of:
+
+Profile Header
+↓
+Cover/Banner
+↓
+Avatar
+↓
+Name + Verification
+↓
+Username
+↓
+Bio
+↓
+Location / Website / Join Date
+↓
+Follower-style metrics
+↓
+Follow / Contact / GitHub actions
+↓
+Navigation tabs
+↓
+Posts / Projects / Experience / Skills
+↓
+Sidebar with profile information
+
+The entire website should communicate:
+
+"This is my profile on the internet."
+
+Not:
+
+"This is a random portfolio template."
+
+==================================================
+2. TECH STACK
+=============
+
+Use:
+
+* Next.js
+* TypeScript
+* React
+* App Router
+* Tailwind CSS
+* Lucide React or another lightweight icon library
+* CSS animations where appropriate
+* GSAP only for meaningful premium interactions
+* next/image for images
+* next/font for fonts
+
+Use the latest stable versions already compatible with the repository.
+
+Do NOT introduce unnecessary libraries.
+
+Before changing anything:
+
+1. Inspect the existing repository.
+2. Understand the current structure.
+3. Reuse existing components/utilities where possible.
+4. Identify the current Next.js version.
+5. Check the existing Tailwind configuration.
+6. Check package.json.
+7. Check whether dark mode already exists.
+8. Check for existing assets.
+
+Do not unnecessarily rewrite the entire project if a clean architecture already exists.
+
+==================================================
+3. DESIGN DIRECTION
+===================
+
+The UI should be:
+
+* Minimal
+* Premium
+* Technical
+* Modern
+* Editorial
+* Social-media inspired
+* Developer-focused
+* Extremely clean
+* Responsive
+* Fast
+* Subtle
+* High information density
+
+Avoid:
+
+* Huge gradients
+* Excessive glassmorphism
+* Excessive shadows
+* Random colorful cards
+* Generic "Hi, I'm a developer" hero
+* Stock illustrations
+* Overused neon colors
+* Excessive animations
+* Fake testimonials
+* Fake statistics
+* Fake companies
+* Fake achievements
+* Fake GitHub numbers
+* Fake tweets/posts
+
+Everything should feel believable and intentional.
+
+==================================================
+4. OVERALL PAGE STRUCTURE
+=========================
+
+Desktop layout:
+
+---
+
+## LEFT SIDEBAR | CENTER PROFILE | RIGHT SIDEBAR
+
+LEFT SIDEBAR
+
+* Logo / personal mark
+* Home
+* Profile
+* Projects
+* Skills
+* Experience
+* GitHub
+* Contact
+* Theme toggle
+* Small CTA button
+
+CENTER
+
+* Sticky profile top bar
+* Cover image
+* Profile section
+* Tabs
+* Social-style content/feed
+
+RIGHT SIDEBAR
+
+* About me
+* Current focus
+* Tech stack
+* Featured projects
+* GitHub summary
+* Contact CTA
+
+The center column is the visual priority.
+
+On tablet:
+
+LEFT SIDEBAR
+CENTER CONTENT
+RIGHT SIDEBAR hidden or condensed
+
+On mobile:
+
+Only the center content remains.
+
+Use a bottom navigation or compact top navigation.
+
+==================================================
+5. PROFILE HEADER
+=================
+
+Create an X-inspired profile header.
+
+Top section:
+
+1. Cover/banner image
+2. Circular profile avatar overlapping the banner
+3. Profile actions aligned to the right
+4. Name
+5. Verification badge
+6. Username
+7. Short developer bio
+8. Location
+9. Personal website
+10. Join date
+11. Follower/following-style information
+
+Example conceptual layout:
+
+[Cover image]
+
+```
+   [Avatar]
+
+                 [Contact]
+                 [GitHub]
+```
+
+Developer Name ✓
+@username
+
+Full-stack/frontend developer building modern web experiences.
+
+📍 Pune, India
+🔗 portfolio.dev
+📅 Joined September 2026
+
+123 Following    456 Followers
+
+Use icons instead of emojis whenever a proper icon exists.
+
+==================================================
+6. PROFILE INFORMATION
+======================
+
+Create a clean developer identity.
+
+Include:
+
+Name:
+Developer name
+
+Username:
+@username
+
+Headline:
+Frontend / Full-Stack Developer
+
+Bio:
+
+A concise 2–3 line professional description.
+
+Example:
+
+"Frontend developer focused on React, Next.js and modern UI systems.
+I build products, experiment with interfaces and turn ideas into usable software."
+
+Do not make the bio generic.
+
+Make it feel like an actual person wrote it.
+
+==================================================
+7. PROFILE ACTIONS
+==================
+
+Use modern X-like action controls.
+
+Actions:
+
+* Follow-style primary button
+* Message / Contact button
+* GitHub button
+* More menu
+
+The primary button should have interactive states.
+
+For example:
+
+Follow
+→ Hover: Following
+→ Click: Following
+
+But keep this local/UI-only unless a backend actually exists.
+
+Do NOT pretend these are real social interactions.
+
+==================================================
+8. TAB NAVIGATION
+=================
+
+Create profile tabs similar to a social profile.
+
+Tabs:
+
+Posts
+Projects
+Experience
+Skills
+About
+
+Each tab should feel like content belonging to the profile.
+
+Example:
+
+---
+
+## Posts | Projects | Experience | Skills | About
+
+Active tab should have a clear indicator.
+
+Use client-side state or route-based navigation depending on the architecture.
+
+Tabs must work.
+
+Do not create non-functional UI.
+
+==================================================
+9. POST / FEED SYSTEM
+=====================
+
+The "Posts" tab should look like a developer's public feed.
+
+Create a reusable Post component.
+
+Each post contains:
+
+* Avatar
+* Name
+* Verified badge
+* Username
+* Timestamp
+* Post content
+* Optional image
+* Optional project preview
+* Reply count
+* Repost count
+* Like count
+* View count
+* Share button
+* More menu
+
+Example post:
+
+Developer Name ✓
+@username · 2h
+
+Just finished rebuilding my component architecture
+with React + TypeScript.
+
+The goal was to reduce duplicated UI logic
+while keeping everything composable.
+
+[project screenshot]
+
+💬 12
+↻ 8
+♡ 42
+◉ 1.2K
+
+Do not use meaningless lorem ipsum.
+
+Create realistic content based on the actual portfolio/project data.
+
+==================================================
+10. PINNED POST
+===============
+
+Create a pinned post at the top of the feed.
+
+It should introduce the developer.
+
+Example:
+
+📌 Pinned
+
+I'm a developer interested in building
+beautiful interfaces, scalable systems and
+developer tools.
+
+Currently working with:
+
+React
+Next.js
+TypeScript
+Node.js
+Tailwind CSS
+
+Make this visually recognizable as pinned.
+
+==================================================
+11. PROJECTS
+============
+
+Projects should NOT look like standard portfolio cards.
+
+Instead, design them like social posts containing project previews.
+
+Example:
+
+---
+
+Developer Name ✓
+@username · 3d
+
+Built a new developer-focused study platform.
+
+[Large project preview]
+
+NMU Study Hub
+
+A platform for students to discover notes,
+videos, quizzes and previous-year questions.
+
+React · TypeScript · SQLite · Tailwind
+
+↗ Live Demo
+⌘ GitHub
+
+---
+
+Create a reusable ProjectPost component.
+
+Projects should be visually rich.
+
+Use actual project screenshots from the repository when available.
+
+Never invent screenshots.
+
+If assets are missing, create elegant placeholder blocks that clearly indicate where assets should be placed.
+
+==================================================
+12. PROJECT DETAIL EXPERIENCE
+=============================
+
+Clicking a project should open either:
+
+* a dedicated project route
+
+OR
+
+* an expanded project modal/drawer
+
+Use whichever fits the existing architecture better.
+
+Project detail should include:
+
+* Project title
+* Description
+* Problem
+* Solution
+* Features
+* Tech stack
+* Architecture
+* Screenshots
+* GitHub
+* Live demo
+* Development notes
+
+Make the experience feel editorial and modern.
+
+==================================================
+13. EXPERIENCE SECTION
+======================
+
+Do NOT use a boring traditional resume timeline.
+
+Instead create posts/cards that feel like professional updates.
+
+Example:
+
+Developer Name ✓
+@username
+
+Started working on:
+
+Frontend Engineering
+Company / Organization
+
+2026 — Present
+
+React
+Next.js
+TypeScript
+UI Systems
+
+Add subtle metadata and visual hierarchy.
+
+==================================================
+14. SKILLS
+==========
+
+Display skills as compact profile metadata rather than giant skill bars.
+
+Categories:
+
+Frontend
+
+* HTML
+* CSS
+* JavaScript
+* TypeScript
+* React
+* Next.js
+* Tailwind
+
+Backend
+
+* Node.js
+* Express
+* PHP
+* MySQL
+* MongoDB
+
+Tools
+
+* Git
+* GitHub
+* Figma
+* VS Code
+
+Animation
+
+* GSAP
+* Framer Motion
+
+Use compact pills/chips.
+
+Do NOT use percentage bars such as:
+
+React 95%
+JavaScript 90%
+
+They are generic and meaningless.
+
+==================================================
+15. ABOUT TAB
+=============
+
+Create a deeper profile section.
+
+Include:
+
+* Developer story
+* What I build
+* Current interests
+* Development philosophy
+* What I'm learning
+* Current projects
+* Long-term goals
+
+Make it readable and editorial.
+
+==================================================
+16. RIGHT SIDEBAR
+=================
+
+Desktop-only right sidebar.
+
+Create sections such as:
+
+You might know me for
+
+React
+Next.js
+UI Engineering
+Open Source
+Developer Tools
+
+Currently building
+
+Project name
+Project name
+
+Latest activity
+
+GitHub activity
+Projects
+Experiments
+
+Let's work together
+
+Button:
+Get in touch
+
+Do not overload the sidebar.
+
+==================================================
+17. LEFT SIDEBAR
+================
+
+Navigation should feel social-media inspired.
+
+Possible structure:
+
+[Logo]
+
+Home
+Profile
+Projects
+Experience
+Skills
+GitHub
+Contact
+
+[Theme Toggle]
+
+[Create button / Contact button]
+
+On smaller screens:
+
+collapse this into:
+
+* icon navigation
+* top navigation
+* bottom mobile navigation
+
+==================================================
+18. RESPONSIVE BEHAVIOR
+=======================
+
+Mobile is extremely important.
+
+Desktop:
+
+3-column layout.
+
+Tablet:
+
+2-column layout.
+
+Mobile:
+
+1-column layout.
+
+On mobile:
+
+* Hide right sidebar
+* Collapse left sidebar
+* Keep profile header compact
+* Banner should maintain correct aspect ratio
+* Avatar remains circular
+* Tabs become horizontally scrollable
+* Post content remains readable
+* Buttons should not overflow
+* No horizontal page scrolling
+* Images must scale correctly
+* Typography must adapt
+
+Test approximately:
+
+320px
+375px
+390px
+430px
+768px
+1024px
+1280px
+1440px
+1920px
+
+==================================================
+19. DARK MODE
+=============
+
+Support dark and light themes.
+
+Light:
+
+white / soft gray surfaces
+dark text
+thin borders
+
+Dark:
+
+near-black background
+soft gray surfaces
+light text
+subtle borders
+
+Do NOT use pure #000 everywhere.
+
+Use a sophisticated neutral palette.
+
+Persist theme preference locally.
+
+Respect:
+
+prefers-color-scheme
+
+Theme switching should be animated subtly.
+
+==================================================
+20. TYPOGRAPHY
+==============
+
+Use a modern UI font.
+
+Prefer:
+
+Inter
+Geist
+or another clean system/UI font.
+
+Typography hierarchy:
+
+Display:
+32–40px
+
+Profile name:
+24–28px
+
+Section title:
+20–24px
+
+Body:
+15–16px
+
+Metadata:
+13–14px
+
+Avoid giant typography.
+
+The interface should prioritize information density.
+
+==================================================
+21. VISUAL SYSTEM
+=================
+
+Border:
+
+1px subtle border.
+
+Radius:
+
+Use moderate radius values.
+
+Do not make every component aggressively rounded.
+
+Cards:
+
+Avoid excessive floating cards.
+
+X-inspired interfaces rely heavily on:
+
+* inline sections
+* borders
+* spacing
+* typography
+* content hierarchy
+
+Use that principle.
+
+==================================================
+22. ANIMATIONS
+==============
+
+Animations should feel expensive and subtle.
+
+Use:
+
+* hover transitions
+* tab indicator animation
+* profile image hover
+* button transitions
+* post entrance
+* image reveal
+* sidebar appearance
+* modal transitions
+* scroll-based micro-interactions
+
+GSAP can be used for:
+
+* profile entrance animation
+* cover/avatar reveal
+* tab transitions
+* subtle scroll effects
+
+Do NOT animate every element.
+
+Avoid:
+
+* bouncing elements
+* excessive parallax
+* huge page transitions
+* slow animations
+* distracting effects
+
+Animation duration should generally be around:
+
+150ms–500ms
+
+==================================================
+23. INTERACTIONS
+================
+
+Implement real interactions.
+
+Examples:
+
+Follow button:
+Follow → Following
+
+Theme:
+Light ↔ Dark
+
+Tabs:
+Posts / Projects / Experience / Skills / About
+
+Post:
+Like toggle
+
+Post:
+Bookmark toggle
+
+Project:
+Open detail view
+
+Image:
+Lightbox / preview
+
+Contact:
+Open contact modal or contact page
+
+GitHub:
+External link
+
+Website:
+External link
+
+More menu:
+Dropdown
+
+Mobile menu:
+Open/close
+
+Do not implement fake backend functionality.
+
+State can remain local unless backend functionality already exists.
+
+==================================================
+24. CONTACT EXPERIENCE
+======================
+
+Create an elegant contact interaction.
+
+Possible modal:
+
+Let's build something.
+
+Name
+Email
+Message
+
+[Send message]
+
+Also include:
+
+GitHub
+LinkedIn
+Email
+Portfolio
+
+Do not show fake email addresses.
+
+Use actual values from the project configuration/environment if available.
+
+Otherwise use clearly marked placeholders.
+
+==================================================
+25. SEO
+=======
+
+Implement proper Next.js metadata.
+
+Include:
+
+* title
+* description
+* Open Graph metadata
+* Twitter/X card metadata
+* favicon
+* canonical URL when known
+
+Example title:
+
+Developer Name — Frontend Engineer
+
+Description:
+
+Developer portfolio presented as a social profile.
+
+Also add semantic HTML.
+
+Use:
+
+header
+main
+nav
+section
+article
+aside
+footer
+
+where appropriate.
+
+==================================================
+26. ACCESSIBILITY
+=================
+
+Follow accessibility best practices.
+
+Requirements:
+
+* keyboard navigation
+* visible focus states
+* proper button labels
+* aria-label where required
+* semantic HTML
+* accessible menus
+* accessible dialogs
+* sufficient contrast
+* alt text for images
+* no icon-only buttons without labels
+* focus trapping for modals if required
+
+Do not sacrifice accessibility for visual design.
+
+==================================================
+27. PERFORMANCE
+===============
+
+The site should be optimized for production.
+
+Use:
+
+* next/image
+* lazy loading where appropriate
+* server components where possible
+* client components only when interaction requires them
+* minimal JavaScript
+* avoid unnecessary dependencies
+* avoid huge animation bundles
+
+Do not turn the entire application into one "use client" component.
+
+Keep the architecture clean.
+
+==================================================
+28. DATA ARCHITECTURE
+=====================
+
+Make the portfolio data-driven.
+
+Create something like:
+
+/data/profile.ts
+/data/projects.ts
+/data/posts.ts
+/data/experience.ts
+/data/skills.ts
+
+Components should consume these data objects.
+
+Do NOT hardcode repeated content directly inside large JSX files.
+
+Example:
+
+profile.ts
+
+export const profile = {
+name: "...",
+username: "...",
+bio: "...",
+location: "...",
+website: "...",
+joined: "...",
+avatar: "...",
+cover: "..."
+}
+
+projects.ts
+
+export const projects = [...]
+
+posts.ts
+
+export const posts = [...]
+
+This makes the portfolio easy to update later.
+
+==================================================
+29. COMPONENT ARCHITECTURE
+==========================
+
+Create reusable components.
+
+Suggested:
+
+components/
+profile/
+ProfileHeader.tsx
+ProfileAvatar.tsx
+ProfileActions.tsx
+ProfileTabs.tsx
+
+posts/
+Post.tsx
+PostActions.tsx
+PinnedPost.tsx
+
+projects/
+ProjectPost.tsx
+ProjectDetail.tsx
+
+layout/
+LeftSidebar.tsx
+RightSidebar.tsx
+MobileNavigation.tsx
+TopBar.tsx
+
+ui/
+Button.tsx
+IconButton.tsx
+Modal.tsx
+Badge.tsx
+Tooltip.tsx
+
+Do not create unnecessary abstractions.
+
+Use the existing project's architecture when better.
+
+==================================================
+30. ROUTING
+===========
+
+Prefer:
+
+/
+
+Main profile
+
+/projects
+Projects
+
+/projects/[slug]
+Project details
+
+/about
+About
+
+/contact
+Contact
+
+But do NOT create unnecessary pages if the single-page profile approach provides a better UX.
+
+The homepage must remain the main experience.
+
+==================================================
+31. IMPORTANT VISUAL RULE
+=========================
+
+The site should immediately communicate:
+
+"X profile + developer portfolio"
+
+within the first 2 seconds.
+
+When somebody opens the site, they should see:
+
+cover
+avatar
+name
+username
+bio
+metadata
+actions
+tabs
+posts
+
+before anything else.
+
+Do NOT put a massive "WELCOME TO MY PORTFOLIO" hero section above the profile.
+
+==================================================
+32. CONTENT RULES
+=================
+
+Use realistic developer content.
+
+Do not use:
+
+Lorem ipsum
+John Doe
+random statistics
+fake companies
+fake followers
+fake testimonials
+fake awards
+fake GitHub activity
+fake employment
+
+Use placeholders only where real data is unavailable.
+
+Create content that sounds like an actual developer.
+
+Posts should communicate:
+
+* things built
+* technical decisions
+* lessons learned
+* projects
+* experiments
+* UI work
+* engineering thoughts
+* open-source activity
+* learning progress
+
+==================================================
+33. VISUAL DETAILS
+==================
+
+Add subtle details that make the experience premium:
+
+* sticky header
+* backdrop blur only where useful
+* border transitions
+* hover states
+* subtle separators
+* smooth tab indicator
+* profile image ring
+* verified badge
+* compact metadata icons
+* image preview overlays
+* subtle loading skeletons
+* contextual tooltips
+* responsive overflow handling
+* proper empty states
+
+Do not over-design.
+
+Whitespace and typography should do most of the work.
+
+==================================================
+34. NO DASHBOARD FEEL
+=====================
+
+This is extremely important.
+
+DO NOT make it look like:
+
+Admin dashboard
+SaaS dashboard
+Analytics dashboard
+Dribbble portfolio template
+Corporate landing page
+Agency landing page
+
+It should feel like:
+
+A real social profile belonging to a developer.
+
+==================================================
+35. CODE QUALITY
+================
+
+Write production-quality TypeScript.
+
+Requirements:
+
+* strict TypeScript
+* reusable components
+* clean naming
+* no unnecessary any
+* no duplicated logic
+* no dead code
+* no console errors
+* proper imports
+* proper component boundaries
+* responsive CSS
+* maintainable Tailwind classes
+* clean data architecture
+
+==================================================
+36. FINAL POLISH
+================
+
+Before considering the task complete:
+
+1. Run the development server.
+2. Check the homepage.
+3. Check every interaction.
+4. Check mobile responsiveness.
+5. Check dark mode.
+6. Check keyboard navigation.
+7. Check console errors.
+8. Check TypeScript errors.
+9. Check broken images.
+10. Check broken links.
+11. Check hydration issues.
+12. Check layout shift.
+13. Check overflowing elements.
+14. Check sticky behavior.
+15. Check tab navigation.
+16. Check modals.
+17. Check external links.
+
+Fix every issue you find.
+
+Do not stop after generating the first working UI.
+
+Iterate until the result looks production-ready.
+
+==================================================
+37. IMPLEMENTATION PRIORITY
+===========================
+
+Build in this order:
+
+PHASE 1
+Repository inspection
+Architecture
+Design system
+
+PHASE 2
+Main layout
+Left sidebar
+Center feed
+Right sidebar
+
+PHASE 3
+Profile header
+Avatar
+Cover
+Profile metadata
+Actions
+
+PHASE 4
+Tabs
+Posts
+Pinned post
+Project posts
+
+PHASE 5
+Projects
+Experience
+Skills
+About
+
+PHASE 6
+Contact
+GitHub links
+Theme system
+
+PHASE 7
+Animations
+Micro-interactions
+Responsive polish
+
+PHASE 8
+SEO
+Accessibility
+Performance
+
+PHASE 9
+Final testing
+Bug fixing
+Visual refinement
+
+==================================================
+38. DESIGN QUALITY BAR
+======================
+
+Do not settle for:
+
+"Technically works."
+
+Target:
+
+"Looks like a real product shipped by a strong frontend engineer."
+
+The implementation should demonstrate:
+
+* strong visual hierarchy
+* strong component architecture
+* excellent responsive design
+* polished interactions
+* good typography
+* thoughtful UX
+* strong React/Next.js practices
+* performance awareness
+* accessibility
+
+The final website should be something I can confidently show to:
+
+* recruiters
+* frontend engineers
+* hiring managers
+* clients
+* other developers
+
+==================================================
+39. IMPORTANT AGENT BEHAVIOR
+============================
+
+Do NOT ask unnecessary questions.
+
+Make reasonable engineering decisions yourself.
+
+Inspect the existing repository first.
+
+Reuse existing assets.
+
+Reuse existing styles where appropriate.
+
+Do not rewrite working code without a reason.
+
+Do not add dependencies unless necessary.
+
+Do not create fake functionality.
+
+Do not leave TODO comments for core features.
+
+Complete the implementation.
+
+After implementation, provide a concise summary of:
+
+1. What was built
+2. Files/components created or changed
+3. Major interactions
+4. Commands used for validation
+5. Any remaining items that require real user data/assets
