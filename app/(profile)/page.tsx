@@ -3,6 +3,8 @@
 import type { ComponentType, ReactNode } from "react";
 import { Link2, Code, BookOpen, Layers, ArrowUpRight, GraduationCap } from "lucide-react";
 import { ProjectDrawer } from "@/components/profile/project-drawer";
+import { ProjectStatusBadge } from "@/components/profile/project-status-badge";
+import { Button } from "@/components/ui/button";
 import { Footer } from "@/components/layout/footer";
 import { portfolioData } from "@/config/portfolio-data";
 import { useUiSounds } from "@/hooks/use-ui-sounds";
@@ -11,13 +13,17 @@ export default function SinglePagePortfolio() {
   const { about, experiences, projects, education, skills } = portfolioData;
   const { playHover, playClick } = useUiSounds();
   const renderTimelineLogo = (Logo: ComponentType | undefined, fallback: ReactNode) => (
-    <div className="w-7 h-7 rounded-lg bg-muted/60 flex items-center justify-center text-foreground/80 group-hover:text-foreground transition-colors overflow-hidden [&_svg]:h-5 [&_svg]:w-5 [&_svg]:max-h-5 [&_svg]:max-w-5 [&_svg]:shrink-0">
+    <Button
+      variant="secondary"
+      size="icon"
+      className="w-10 h-10 squircle rounded-xl relative z-[1] flex items-center justify-center p-1.5 transition-transform hover:scale-105 cursor-default overflow-hidden shadow-2xs [&_svg]:size-auto [&_svg]:max-w-full [&_svg]:max-h-full [&_img]:object-contain"
+    >
       {Logo ? <Logo /> : fallback}
-    </div>
+    </Button>
   );
 
   return (
-    <div className="flex flex-col w-full flex-1">
+    <div className="flex flex-col w-full flex-1 ">
       {/* Introduction / About */}
       <div id="about" className="sticky top-0 z-20 scroll-mt-14">
         <div className="absolute inset-0 bg-background/80 backdrop-blur-xl [mask-image:linear-gradient(to_bottom,black_60%,transparent)]" />
@@ -59,10 +65,8 @@ export default function SinglePagePortfolio() {
             >
               {/* Timeline Connector & Badge Container */}
               <div className="flex flex-col items-center flex-shrink-0 relative">
-                {/* Modern Aesthetic Node with Layered Rings */}
-                <div className="w-10 h-10 rounded-xl bg-background border border-border/80 shadow-xs flex items-center justify-center relative z-[1] transition-all duration-300 group-hover:border-foreground/30 group-hover:shadow-md group-hover:scale-105">
-                  {renderTimelineLogo(
-                    exp.logo,
+                {renderTimelineLogo(
+                  exp.logo,
                     <svg 
                       viewBox="0 0 24 24" 
                       fill="none" 
@@ -78,7 +82,6 @@ export default function SinglePagePortfolio() {
                       <circle cx="12" cy="11" r="1" fill="currentColor" />
                     </svg>
                   )}
-                </div>
 
                 {/* Seamless Continuous Line */}
                 {idx !== experiences.length - 1 && (
@@ -142,19 +145,40 @@ export default function SinglePagePortfolio() {
               className="flex gap-4 sm:gap-5 relative group pb-8 last:pb-1"
               onMouseEnter={playHover}
             >
-              {/* Timeline Connector & Badge Container */}
+              {/* Timeline Connector & Logo */}
               <div className="flex flex-col items-center flex-shrink-0 relative">
-                {/* Modern Aesthetic Node with Layered Rings */}
-                <div className="w-10 h-10 rounded-xl bg-background border border-border/80 shadow-xs flex items-center justify-center relative z-[1] transition-all duration-300 group-hover:border-foreground/30 group-hover:shadow-md group-hover:scale-105">
-                  {renderTimelineLogo(
-                    project.logo,
-                    project.id === "nmu-study-hub" ? (
-                      <BookOpen className="w-3.5 h-3.5 text-blue-500" />
+                <ProjectDrawer 
+                  project={{
+                    title: project.title,
+                    description: project.description,
+                    problem: project.problem || "",
+                    solution: project.solution || "",
+                    features: project.features || [],
+                    techStack: project.techStack || project.tags,
+                    architecture: project.architecture || "",
+                    challenges: project.challenges || [],
+                    date: project.date,
+                    status: project.status,
+                    logo: project.logo,
+                    demoUrl: project.liveUrl || "#",
+                    githubUrl: project.githubUrl || "#"
+                  }}
+                >
+                  <Button
+                    variant="secondary"
+                    size="icon"
+                    onClick={playClick}
+                    className="w-10 h-10 squircle rounded-xl relative z-[1] flex items-center justify-center p-1.5 transition-transform hover:scale-105 active:scale-95 cursor-pointer shadow-2xs overflow-hidden [&_svg]:size-auto [&_svg]:max-w-full [&_svg]:max-h-full [&_img]:object-contain"
+                  >
+                    {project.logo ? (
+                      <project.logo />
+                    ) : project.id === "nmu-study-hub" ? (
+                      <BookOpen className="w-5 h-5 text-blue-500" />
                     ) : (
-                      <Layers className="w-3.5 h-3.5 text-indigo-500" />
-                    )
-                  )}
-                </div>
+                      <Layers className="w-5 h-5 text-indigo-500" />
+                    )}
+                  </Button>
+                </ProjectDrawer>
 
                 {/* Seamless Continuous Line */}
                 {idx !== projects.length - 1 && (
@@ -163,29 +187,39 @@ export default function SinglePagePortfolio() {
               </div>
 
               {/* Content Block */}
-              <div className="flex flex-col pt-0.5 w-full pb-1">
-                <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1 sm:gap-0">
-                  <ProjectDrawer 
-                    project={{
-                      title: project.title,
-                      description: project.description,
-                      problem: project.problem || "",
-                      solution: project.solution || "",
-                      features: project.features || [],
-                      techStack: project.techStack || project.tags,
-                      architecture: project.architecture || "",
-                      demoUrl: project.liveUrl || "#",
-                      githubUrl: project.githubUrl || "#"
-                    }}
-                  >
-                    <button 
-                      onClick={playClick}
-                      className="font-bold text-[16.5px] tracking-tight text-foreground group-hover:text-primary transition-colors flex items-center gap-1.5 text-left cursor-pointer"
+              <div className="flex flex-col pt-1 w-full pb-1">
+                <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1.5 sm:gap-0">
+                  <div className="flex items-center gap-2.5 flex-wrap">
+                    <ProjectDrawer 
+                      project={{
+                        title: project.title,
+                        description: project.description,
+                        problem: project.problem || "",
+                        solution: project.solution || "",
+                        features: project.features || [],
+                        techStack: project.techStack || project.tags,
+                        architecture: project.architecture || "",
+                        challenges: project.challenges || [],
+                        date: project.date,
+                        status: project.status,
+                        logo: project.logo,
+                        demoUrl: project.liveUrl || "#",
+                        githubUrl: project.githubUrl || "#"
+                      }}
                     >
-                      {project.title}
-                      <ArrowUpRight className="w-3.5 h-3.5 text-muted-foreground group-hover:text-primary transition-all" />
-                    </button>
-                  </ProjectDrawer>
+                      <button 
+                        onClick={playClick}
+                        className="font-bold text-[16.5px] tracking-tight text-foreground group-hover:text-primary transition-colors flex items-center gap-1.5 text-left cursor-pointer"
+                      >
+                        {project.title}
+                        <ArrowUpRight className="w-3.5 h-3.5 text-muted-foreground group-hover:text-primary transition-all opacity-80 group-hover:opacity-100" />
+                      </button>
+                    </ProjectDrawer>
+
+                    {project.status && (
+                      <ProjectStatusBadge status={project.status} />
+                    )}
+                  </div>
                   
                   {project.date && (
                     <span className="text-muted-foreground/80 font-mono text-xs tracking-tight">
@@ -195,7 +229,7 @@ export default function SinglePagePortfolio() {
                 </div>
 
                 {project.description && (
-                  <p className="mt-2 text-[14px] leading-relaxed text-muted-foreground/90 max-w-lg">
+                  <p className="mt-2 text-[14px] sm:text-[14.5px] leading-relaxed text-muted-foreground/90 max-w-xl">
                     {project.description}
                   </p>
                 )}
@@ -205,7 +239,7 @@ export default function SinglePagePortfolio() {
                   {project.tags.map((tag) => (
                     <span 
                       key={tag} 
-                      className="bg-muted/40 hover:bg-muted/70 text-foreground/80 px-2.5 py-0.5 rounded-md border border-border/40 text-[12px] font-medium transition-colors cursor-default"
+                      className="bg-muted/30 hover:bg-muted/60 text-muted-foreground hover:text-foreground px-2.5 py-0.5 rounded-md border border-border/40 text-[11.5px] font-mono font-medium transition-colors cursor-default"
                       onMouseEnter={playHover}
                     >
                       {tag}
@@ -214,13 +248,13 @@ export default function SinglePagePortfolio() {
                 </div>
 
                 {/* Action Links */}
-                <div className="flex items-center gap-4 mt-3 text-[13px] font-medium">
+                <div className="flex items-center gap-3.5 mt-3 flex-wrap">
                   {project.liveUrl && (
-                    <a 
-                      href={project.liveUrl} 
-                      target="_blank" 
-                      rel="noreferrer" 
-                      className="flex items-center gap-1.5 text-foreground/80 hover:text-foreground transition-colors font-semibold" 
+                    <Button 
+                      variant="link"
+                      size="sm"
+                      className="h-auto p-0 text-xs font-semibold gap-1.5 text-primary hover:text-primary/80" 
+                      render={<a href={project.liveUrl} target="_blank" rel="noreferrer" />}
                       onClick={(e) => {
                         e.stopPropagation();
                         playClick();
@@ -228,14 +262,14 @@ export default function SinglePagePortfolio() {
                       onMouseEnter={playHover}
                     >
                       <Link2 className="w-3.5 h-3.5" /> Live Demo
-                    </a>
+                    </Button>
                   )}
                   {project.githubUrl && (
-                    <a 
-                      href={project.githubUrl} 
-                      target="_blank" 
-                      rel="noreferrer" 
-                      className="flex items-center gap-1.5 text-foreground/80 hover:text-foreground transition-colors font-semibold" 
+                    <Button 
+                      variant="link"
+                      size="sm"
+                      className="h-auto p-0 text-xs font-medium gap-1.5 text-muted-foreground hover:text-primary" 
+                      render={<a href={project.githubUrl} target="_blank" rel="noreferrer" />}
                       onClick={(e) => {
                         e.stopPropagation();
                         playClick();
@@ -243,7 +277,7 @@ export default function SinglePagePortfolio() {
                       onMouseEnter={playHover}
                     >
                       <Code className="w-3.5 h-3.5" /> Source
-                    </a>
+                    </Button>
                   )}
                   <ProjectDrawer 
                     project={{
@@ -254,16 +288,24 @@ export default function SinglePagePortfolio() {
                       features: project.features || [],
                       techStack: project.techStack || project.tags,
                       architecture: project.architecture || "",
+                      challenges: project.challenges || [],
+                      date: project.date,
+                      status: project.status,
+                      logo: project.logo,
                       demoUrl: project.liveUrl || "#",
                       githubUrl: project.githubUrl || "#"
                     }}
                   >
-                    <button 
+                    <Button 
+                      variant="link"
+                      size="sm"
                       onClick={playClick}
-                      className="text-muted-foreground hover:text-foreground transition-colors text-xs font-mono cursor-pointer underline underline-offset-4"
+                      onMouseEnter={playHover}
+                      className="h-auto p-0 text-xs font-medium gap-1.5 text-muted-foreground hover:text-primary cursor-pointer"
                     >
-                      Case Study
-                    </button>
+                      <Layers className="w-3.5 h-3.5" />
+                      <span>Case Study</span>
+                    </Button>
                   </ProjectDrawer>
                 </div>
               </div>
@@ -290,13 +332,10 @@ export default function SinglePagePortfolio() {
             >
               {/* Timeline Connector & Badge Container */}
               <div className="flex flex-col items-center flex-shrink-0 relative">
-                {/* Modern Aesthetic Node with Layered Rings */}
-                <div className="w-10 h-10 rounded-xl bg-background border border-border/80 shadow-xs flex items-center justify-center relative z-[1] transition-all duration-300 group-hover:border-foreground/30 group-hover:shadow-md group-hover:scale-105">
-                  {renderTimelineLogo(
-                    edu.logo,
-                    <GraduationCap className="w-4 h-4 text-emerald-500" />
-                  )}
-                </div>
+                {renderTimelineLogo(
+                  edu.logo,
+                  <GraduationCap className="w-4 h-4 text-emerald-500" />
+                )}
 
                 {/* Seamless Continuous Line */}
                 {idx !== education.length - 1 && (
@@ -355,14 +394,9 @@ export default function SinglePagePortfolio() {
       </div>
       
       <div className="px-4 sm:px-6 py-5 border-b border-border/40 pb-10">
-        <div className="flex flex-col gap-5">
-          <div className="text-[15px] leading-relaxed text-foreground/90 max-w-xl">
-            My current tech stack and tools. I focus heavily on the frontend ecosystem, but I&apos;m comfortable working across the full stack when needed.
-          </div>
-          
-          <div className="flex flex-col gap-5">
-            {skills.map((group) => (
-              <div key={group.category} className="flex flex-col gap-2.5">
+        <div className="flex flex-col gap-6">
+          {skills.map((group) => (
+            <div key={group.category} className="flex flex-col gap-2.5">
                 <h3 className="font-semibold text-[14px] tracking-tight text-foreground/80 font-mono uppercase">{group.category}</h3>
                 <div className="flex flex-wrap gap-2">
                   {group.items.map((skill) => (
@@ -378,7 +412,6 @@ export default function SinglePagePortfolio() {
               </div>
             ))}
           </div>
-        </div>
       </div>
 
       <Footer />

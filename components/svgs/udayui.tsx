@@ -4,8 +4,8 @@ export const UdayUI = () => {
       <svg
         xmlns="http://www.w3.org/2000/svg"
         xmlnsXlink="http://www.w3.org/1999/xlink"
-        width="28"
-        height="28"
+        width="32"
+        height="32"
         viewBox="0 0 39 39"
         fill="none"
       >
@@ -60,8 +60,8 @@ export const UdayUI = () => {
             y2="14.4681"
             gradientUnits="userSpaceOnUse"
           >
-            <stop stop-color="#F0F9FF" />
-            <stop offset="1" stop-color="#075985" />
+            <stop stopColor="#F0F9FF" />
+            <stop offset="1" stopColor="#075985" />
           </linearGradient>
         </defs>
       </svg>

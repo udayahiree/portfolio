@@ -11,10 +11,12 @@
    Base
 ======================================== */
 
-*,
-*::before,
-*::after {
-  corner-shape: squircle;
+@supports (corner-shape: squircle) {
+  *,
+  *::before,
+  *::after {
+    corner-shape: squircle;
+  }
 }
 
 html {
@@ -39,7 +41,7 @@ body {
 
 :root {
   /* Brand */
-  --primary: oklch(0.646 0.222 41.116);
+  --primary: oklch(0.588 0.158 241.966);
   --primary-foreground: oklch(0.985 0 0);
 
   /* Semantic */
@@ -78,10 +80,10 @@ body {
   /* UI */
   --border: oklch(0.90 0 0);
   --input: oklch(0.90 0 0);
-  --ring: oklch(0.646 0.222 41.116);
+  --ring: oklch(0.588 0.158 241.966);
 
   /* Charts */
-  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-1: oklch(0.588 0.158 241.966);
   --chart-2: oklch(0.623 0.214 259.815);
   --chart-3: oklch(0.696 0.17 162.48);
   --chart-4: oklch(0.769 0.188 70.08);
@@ -93,18 +95,25 @@ body {
   /* Sidebar */
   --sidebar: oklch(0.99 0.002 75);
   --sidebar-foreground: oklch(0.145 0.015 50);
-  --sidebar-primary: oklch(0.646 0.222 41.116);
+  --sidebar-primary: oklch(0.588 0.158 241.966);
   --sidebar-primary-foreground: oklch(0.985 0 0);
   --sidebar-accent: oklch(0.955 0.015 65);
   --sidebar-accent-foreground: oklch(0.205 0.015 50);
   --sidebar-border: oklch(0.905 0.012 75);
-  --sidebar-ring: oklch(0.646 0.222 41.116);
+  --sidebar-ring: oklch(0.588 0.158 241.966);
+
+  /* Footer Theming */
+  --footer-foreground: oklch(0.985 0 0);
+  --footer-muted: oklch(0.85 0.01 240);
+  --footer-subtle: oklch(0.70 0.01 240);
+  --footer-cta-bg: oklch(0.985 0 0);
+  --footer-cta-foreground: oklch(0.14 0.01 270);
 }
 
 .dark {
   /* Brand */
-  --primary: oklch(0.646 0.222 41.116);
-  --primary-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.746 0.16 232.661);
+  --primary-foreground: oklch(0.14 0.01 270);
 
   /* Semantic */
   --destructive: oklch(0.39 0.15 27.325);
@@ -142,17 +151,24 @@ body {
   /* UI */
   --border: oklch(0.26 0.015 270);
   --input: oklch(0.26 0.015 270);
-  --ring: oklch(0.35 0 0);
+  --ring: oklch(0.746 0.16 232.661);
 
   /* Sidebar */
   --sidebar: oklch(0.14 0.01 270);
   --sidebar-foreground: oklch(0.98 0 0);
-  --sidebar-primary: oklch(0.98 0 0);
+  --sidebar-primary: oklch(0.746 0.16 232.661);
   --sidebar-primary-foreground: oklch(0.14 0.01 270);
   --sidebar-accent: oklch(0.22 0.015 270);
   --sidebar-accent-foreground: oklch(0.98 0 0);
   --sidebar-border: oklch(0.26 0.015 270);
-  --sidebar-ring: oklch(0.35 0 0);
+  --sidebar-ring: oklch(0.746 0.16 232.661);
+
+  /* Footer Theming */
+  --footer-foreground: oklch(0.985 0 0);
+  --footer-muted: oklch(0.85 0.01 240);
+  --footer-subtle: oklch(0.70 0.01 240);
+  --footer-cta-bg: oklch(0.985 0 0);
+  --footer-cta-foreground: oklch(0.14 0.01 270);
 }
 
 /* ========================================
@@ -212,6 +228,12 @@ body {
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
 
+  --color-footer-foreground: var(--footer-foreground);
+  --color-footer-muted: var(--footer-muted);
+  --color-footer-subtle: var(--footer-subtle);
+  --color-footer-cta-bg: var(--footer-cta-bg);
+  --color-footer-cta-foreground: var(--footer-cta-foreground);
+
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -239,6 +261,27 @@ body {
 }
 
 @layer utilities {
+  .squircle,
+  [data-squircle="true"] {
+    border-radius: 22% !important;
+    corner-shape: squircle;
+    -webkit-mask-image: -webkit-radial-gradient(white, black);
+    mask-image: radial-gradient(white, black);
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    transform: translateZ(0);
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  /* Universal WebKit fix for child elements bleeding past border-radius on iOS/Android */
+  [class*="rounded-"][class*="overflow-hidden"],
+  button[class*="rounded-"] {
+    -webkit-mask-image: -webkit-radial-gradient(white, black);
+    -webkit-backface-visibility: hidden;
+    transform: translateZ(0);
+  }
+
   .scrollbar-hide {
     -ms-overflow-style: none;  /* IE and Edge */
     scrollbar-width: none;  /* Firefox */

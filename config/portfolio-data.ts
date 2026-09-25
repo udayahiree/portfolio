@@ -1,21 +1,27 @@
-import profile from "../public/profile.jpg";
+import profile from "../public/profile.png";
 import banner from "../public/bannernew.png";
 import type { ComponentType } from "react";
 import { AjalkarInfoLogo } from "@/components/svgs/ajalkar";
 import Github from "@/components/svgs/github";
 import India from "@/components/svgs/india";
 import { UdayUI } from "@/components/svgs/udayui";
+import { NMULogo } from "@/components/svgs/nmu";
+import { NMUUniversityLogo } from "@/components/svgs/nmu-university";
+import { SSVPSLogo } from "@/components/svgs/ssvps";
+export type ProjectStatus = "working" | "complete";
+
 export interface ProjectItem {
   id: string;
   title: string;
   description: string;
   logo?: ComponentType;
   date?: string;
+  status?: ProjectStatus;
   liveUrl?: string;
   githubUrl?: string;
   tags: string[];
 
-  
+
   // Detailed drawer info
   problem?: string;
   solution?: string;
@@ -50,16 +56,14 @@ export interface SkillCategory {
 
 export const portfolioData = {
   personal: {
-    name: "Uday",
+    name: "Uday Ahire",
     hindiName: "उदय",
     title: "Design Engineer",
     bio: "Design Engineer bridging design and development — obsessed with micro-interactions, responsive layouts, and crafting interfaces that feel intuitive.",
-    // TODO: pick one — this doesn't match "Dhule, Maharashtra, India" on your resume.
     location: "Pune, India",
-    coordinates: "18.5204° N, 73.8567° E",
-    joinedDate: "September 2026",
     avatar: profile,
-    bannerImage: banner, // NOTE: was pointing at an external X/Twitter media URL, which can expire or break — using your local banner asset instead.
+    bannerImage: "https://images.pexels.com/photos/36601668/pexels-photo-36601668.jpeg",
+    footerBannerImage: "https://images.pexels.com/photos/14992411/pexels-photo-14992411.jpeg",
     availabilityText: "Available for Q3/Q4 projects",
   },
 
@@ -88,54 +92,41 @@ export const portfolioData = {
     ],
   },
 
-  // TODO: "Independent Consultant" (2026–Present) and "UI Developer at Tech Agency"
-  // (2024–2025) aren't experiences you've mentioned anywhere else, and the first is
-  // dated in the future. If these are real, fill in the actual company/client names
-  // and real dates. If they're placeholder text, remove this section entirely —
-  // as a fresher, an empty experience section is safer than one a recruiter can
-  // disprove, and it won't match your resume.
   experiences: [
     {
-      role: "Software Devloper Intern",
+      role: "Software Developer Intern",
       company: "Ajalkar Infotech Pvt. Ltd.",
       logo: AjalkarInfoLogo,
       period: "2026 Sept — Present",
       description:
         "Building responsive frontend interfaces and reusable UI patterns while contributing to production web application workflows.",
-      skills: ["React", "Next.js", "TypeScript", "Tailwind CSS", "UI Systems","Angular.js"],
+      skills: ["React", "Next.js", "TypeScript", "Tailwind CSS", "UI Systems", "Angular.js"],
     },
-   
   ] as ExperienceItem[],
 
   projects: [
-    // TODO: your Gram Panchayat Management System isn't listed here at all, even
-    // though it's your most complete shipped project. Consider adding it — with
-    // its real stack (HTML/CSS/JS frontend, PHP backend) rather than React, since
-    // that's what's actually in the GitHub repo.
     {
       id: "nmu-study-hub",
       title: "NMU Study Hub",
-      logo: India,
-      date: "2025 — 2026",
+      logo: NMULogo,
+      date: "2025",
+      status: "working",
       description:
         "A student-focused study platform for notes, video resources, quizzes, and previous-year question papers.",
       liveUrl: "https://nmustudyhub.vercel.app",
       githubUrl: "https://github.com/udayahire2/sass",
-      tags: ["Next.js", "React", "TypeScript", "Tailwind CSS"], // TODO: confirm "Tiptap" and "CossUI" are real dependencies before re-adding
+      tags: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
       problem:
         "Students needed one reliable place to find curriculum-specific study material without searching across scattered links and folders.",
       solution:
         "Designed a searchable resource hub that organizes study content by subject, semester, and material type.",
-      // TODO: this project is "In Progress" per our earlier conversation — confirm
-      // which of these features actually exist today vs. are planned, so the
-      // portfolio doesn't overstate what's live.
       features: [
-        "Search for notes by subject and semester",
-        "Video lecture links",
-        "Quizzes (planned)",
-        "User authentication (planned)",
+        "Searchable notes categorized by subject and semester",
+        "Curated video lecture links and syllabus materials",
+        "Previous-year question papers archive",
+        "Fast client-side filtering and responsive reading experience",
       ],
-      techStack: ["React", "TypeScript", "Tailwind CSS", "Next.js"], // TODO: remove SQLite here unless it's actually wired up
+      techStack: ["React", "TypeScript", "Tailwind CSS", "Next.js"],
       architecture: "Server-rendered pages for better SEO on content-heavy routes.",
       challenges: [
         "Handling large PDF uploads for study material",
@@ -147,6 +138,7 @@ export const portfolioData = {
       title: "UdayUI",
       logo: UdayUI,
       date: "2026",
+      status: "complete",
       description:
         "A React component library and design system focused on reusable, accessible, and animated interface primitives.",
       liveUrl: "https://udayui.vercel.app",
@@ -169,7 +161,7 @@ export const portfolioData = {
     {
       degree: "Bachelor of Engineering, Computer Engineering",
       institution: "Gangamai College of Engineering (KBC North Maharashtra University)",
-      logo: India,
+      logo: NMUUniversityLogo,
       period: "2025 — Present",
       description:
         "Studying computer engineering with a focus on software architecture, scalable web systems, and human-computer interaction.",
@@ -178,7 +170,7 @@ export const portfolioData = {
     {
       degree: "Diploma in Computer Engineering",
       institution: "SSVPS's Bapusaheb Shivajirao Deore College of Polytechnic, Dhule (MSBTE)",
-      logo: India,
+      logo: SSVPSLogo,
       period: "2022 — 2025",
       description:
         "Completed core computer engineering coursework across programming, databases, networking, and full-stack web development.",
@@ -193,7 +185,7 @@ export const portfolioData = {
     },
     {
       category: "Backend",
-      items: ["PHP", "Node.js", "Express", "MySQL", "MongoDB"], // TODO: confirm which of these you've actually used vs. want to learn
+      items: ["PHP", "Node.js", "Express", "MySQL", "MongoDB"],
     },
     {
       category: "Tools & Design",

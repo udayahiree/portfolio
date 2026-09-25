@@ -3,6 +3,8 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { MainLayout } from "@/components/layout/main-layout";
 import { ThemeProvider } from "@/components/common/theme-provider";
 import { SmoothScroll } from "@/components/common/smooth-scroll";
+import { DitherBackground } from "@/components/layout/dither-background";
+import { BottomMask } from "@/components/layout/bottom-mask";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 
@@ -32,11 +34,17 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       suppressHydrationWarning
     >
-      <body>
+      <body className="relative">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+          {/* Ambient Interactive Dither Wave Background */}
+          <DitherBackground />
+
           <SmoothScroll>
             <MainLayout>{children}</MainLayout>
           </SmoothScroll>
+
+          {/* Dynamic Bottom Glassy Mask (auto-disables when footer is in view) */}
+          <BottomMask />
         </ThemeProvider>
       </body>
     </html>
