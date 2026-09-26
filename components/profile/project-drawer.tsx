@@ -10,16 +10,16 @@ import {
 } from "@/components/ui/drawer";
 import {
   X,
-  ExternalLink,
+  ArrowUpRight,
   Code,
   Check,
-  Sparkles,
+  MagicStar,
   AlertCircle,
   Cpu,
-  Zap,
+  Bolt,
   Layers,
   Calendar,
-} from "lucide-react";
+} from "reicon-react";
 import {
   ProjectStatusBadge,
   type ProjectStatus,
@@ -75,7 +75,7 @@ export function ProjectDrawer({ children, project }: ProjectDrawerProps) {
                   <Button
                     variant="secondary"
                     size="icon"
-                    className="w-9 h-9 squircle rounded-xl shrink-0 p-1 pointer-events-none cursor-default shadow-2xs [&_svg]:size-auto [&_svg]:max-w-full [&_svg]:max-h-full [&_img]:object-contain"
+                    className="w-9 h-9 rounded-xl shrink-0 p-1 pointer-events-none cursor-default shadow-2xs [&_svg]:size-auto [&_svg]:max-w-full [&_svg]:max-h-full [&_img]:object-contain"
                   >
                     <project.logo />
                   </Button>
@@ -108,7 +108,7 @@ export function ProjectDrawer({ children, project }: ProjectDrawerProps) {
                     className="h-auto p-0 font-semibold text-xs sm:text-sm text-primary hover:text-primary/80 gap-1.5"
                     render={<a href={project.demoUrl} target="_blank" rel="noreferrer" />}
                   >
-                    <ExternalLink className="w-4 h-4" /> Live Demo
+                    <ArrowUpRight className="w-4 h-4" /> Live Demo
                   </Button>
                 )}
                 {project.githubUrl && project.githubUrl !== "#" && (
@@ -145,7 +145,7 @@ export function ProjectDrawer({ children, project }: ProjectDrawerProps) {
                 {project.solution && (
                   <div className="flex flex-col gap-2 p-4 sm:p-5 rounded-xl border border-primary/20 bg-primary/[0.03] dark:bg-primary/[0.05]">
                     <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider font-semibold text-primary">
-                      <Sparkles className="w-4 h-4" />
+                      <MagicStar className="w-4 h-4" />
                       <span>The Solution</span>
                     </div>
                     <p className="text-[14px] leading-relaxed text-foreground/80 mt-1">
@@ -195,7 +195,7 @@ export function ProjectDrawer({ children, project }: ProjectDrawerProps) {
               {project.challenges && project.challenges.length > 0 && (
                 <div className="flex flex-col gap-3">
                   <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider font-semibold text-muted-foreground">
-                    <Zap className="w-3.5 h-3.5 text-amber-500" />
+                    <Bolt className="w-3.5 h-3.5 text-amber-500" />
                     <span>Technical Challenges Overcome</span>
                   </div>
                   <div className="flex flex-col gap-2">

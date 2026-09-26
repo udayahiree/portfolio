@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { siteConfig } from "@/config/site";
-import { Home, User, Briefcase, Code, Code2, FolderOpen, Mail } from "lucide-react";
+import { Home, User, Briefcase, Code, Code2, FolderOpen, Envelope, Document } from "reicon-react";
 import { cn } from "@/lib/utils";
 import { Button } from "../ui/button";
 import { Dialog, DialogTrigger, DialogPopup, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "../ui/dialog";
@@ -11,10 +11,11 @@ import { ThemeToggle } from "../common/theme-toggle";
 
 const navItems = [
   { href: "/", label: "Home", icon: Home },
-  { href: "/about", label: "Profile", icon: User },
-  { href: "/projects", label: "Projects", icon: FolderOpen },
-  { href: "/experience", label: "Experience", icon: Briefcase },
-  { href: "/skills", label: "Skills", icon: Code2 },
+  { href: "/#about", label: "Profile", icon: User },
+  { href: "/#projects", label: "Projects", icon: FolderOpen },
+  { href: "/#experience", label: "Experience", icon: Briefcase },
+  { href: "/#resume", label: "Resume", icon: Document },
+  { href: "/#skills", label: "Skills", icon: Code2 },
 ];
 
 export function LeftSidebar() {
@@ -93,7 +94,7 @@ export function LeftSidebar() {
           
           <Dialog>
             <DialogTrigger render={<Button size="icon" className="w-12 h-12 rounded-full lg:hidden" />}>
-              <Mail className="w-5 h-5" />
+              <Envelope className="w-5 h-5" />
             </DialogTrigger>
             <DialogPopup>
               <DialogHeader>

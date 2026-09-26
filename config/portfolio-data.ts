@@ -181,11 +181,11 @@ export const portfolioData = {
   skills: [
     {
       category: "Frontend",
-      items: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js", "Tailwind CSS"],
+      items: ["HTML", "CSS", "JavaScript", "TypeScript(Learning)", "React", "Next.js", "Tailwind CSS"],
     },
     {
       category: "Backend",
-      items: ["PHP", "Node.js", "Express", "MySQL", "MongoDB"],
+      items: ["Node.js", "Express", "MySQL", "MongoDB"],
     },
     {
       category: "Tools & Design",

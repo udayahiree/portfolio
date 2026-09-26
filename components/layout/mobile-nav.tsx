@@ -2,15 +2,15 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, User, Briefcase, Code2, FolderHeart } from "lucide-react";
+import { Home, User, Briefcase, Document, FolderFavorite } from "reicon-react";
 import { cn } from "@/lib/utils";
 
 const navItems = [
   { href: "/", label: "Home", icon: Home },
-  { href: "/projects", label: "Projects", icon: FolderHeart },
-  { href: "/experience", label: "Experience", icon: Briefcase },
-  { href: "/skills", label: "Skills", icon: Code2 },
-  { href: "/about", label: "Profile", icon: User },
+  { href: "/#projects", label: "Projects", icon: FolderFavorite },
+  { href: "/#experience", label: "Experience", icon: Briefcase },
+  { href: "/#resume", label: "Resume", icon: Document },
+  { href: "/#about", label: "Profile", icon: User },
 ];
 
 export function MobileNav() {

@@ -2,7 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
-import { Mail } from "lucide-react";
+import { Envelope } from "reicon-react";
 import { portfolioData } from "@/config/portfolio-data";
 import { useUiSounds } from "@/hooks/use-ui-sounds";
 
@@ -68,7 +68,7 @@ export function Footer() {
             onClick={playClick}
             className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-footer-cta-bg text-footer-cta-foreground text-xs font-semibold hover:opacity-90 active:scale-95 transition-all shadow-2xs w-fit cursor-pointer"
           >
-            <Mail className="w-3.5 h-3.5" />
+            <Envelope className="w-3.5 h-3.5" />
             <span>Get in touch</span>
           </a>
         </div>

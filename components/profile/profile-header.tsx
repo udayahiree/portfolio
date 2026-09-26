@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { portfolioData } from "@/config/portfolio-data";
-import { MapPin, Link as LinkIcon, Mail } from "lucide-react";
+import { Link as LinkIcon, Envelope, Document } from "reicon-react";
 import { Button } from "../ui/button";
 import { ThemeToggle } from "../common/theme-toggle";
 import India from "../svgs/india";
@@ -10,6 +10,8 @@ import { Verified } from "../svgs/verified";
 import { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent } from "@/components/ui/tooltip";
 import { Calligraph } from "calligraph";
 import { useUiSounds } from "@/hooks/use-ui-sounds";
+import { ResumeDrawer } from "./resume-drawer";
+import { RealTimeClock } from "./real-time-clock";
 
 import { useState, useEffect } from "react";
 
@@ -37,7 +39,7 @@ export function ProfileHeader() {
   }, [titles.length]);
 
   return (
-    <div className="flex flex-col border-b border-border/40 pb-5">
+    <header role="banner" className="flex flex-col border-b border-border/40 pb-5">
       {/* Top Bar (Sticky) */}
       <div className="sticky top-0 z-30 bg-background/80 backdrop-blur-xl flex items-center justify-between px-4 sm:px-6 py-3">
         {/* First Div: Logo */}
@@ -49,11 +51,22 @@ export function ProfileHeader() {
             onMouseEnter={playHover}
             onClick={playClick}
             aria-label="GitHub Profile @udayahire2"
-            className="text-lg leading-5 flex items-center gap-1 font-semibold text-foreground hover:opacity-85 transition-opacity cursor-pointer group"
+            className="flex items-center gap-2 text-foreground hover:opacity-85 transition-opacity cursor-pointer group"
           >
-            <span className="font-mono text-muted-foreground group-hover:text-foreground transition-colors font-medium">@</span>
-            <span className="tracking-tight font-mono">udayahire2</span>
-            <Verified className="w-4.5 h-4.5 shrink-0 ml-0.5" />
+            <div className="relative w-6 h-6 rounded-full overflow-hidden border border-border/70 shrink-0 shadow-2xs">
+              <Image 
+                src={personal.avatar} 
+                alt={personal.name} 
+                fill 
+                sizes="24px"
+                className="object-cover" 
+              />
+            </div>
+            <div className="flex items-center gap-0.5 font-semibold text-[15px] sm:text-base leading-none">
+              <span className="font-mono text-muted-foreground group-hover:text-foreground transition-colors font-medium">@</span>
+              <span className="tracking-tight font-mono">udayahire2</span>
+              <Verified className="w-4 h-4 shrink-0 ml-0.5" />
+            </div>
           </a>
         </div>
         
@@ -125,6 +138,19 @@ export function ProfileHeader() {
         </div>
         
         <div className="flex items-center gap-2 pb-1">
+          <ResumeDrawer>
+            <Button
+              variant="outline"
+              size="sm"
+              className="h-9 px-3.5 gap-1.5 font-semibold text-xs sm:text-sm rounded-full border-border/80 hover:bg-muted/70 hover:text-foreground cursor-pointer transition-all shadow-2xs"
+              onMouseEnter={playHover}
+              onClick={playClick}
+            >
+              <Document className="w-4 h-4 text-primary" />
+              <span>Resume</span>
+            </Button>
+          </ResumeDrawer>
+
           <TooltipProvider delay={200}>
             <Tooltip>
               <TooltipTrigger
@@ -133,11 +159,11 @@ export function ProfileHeader() {
                     render={<a href={`mailto:${socials.email}`} aria-label="Send email" />}
                     variant="outline"
                     size="icon"
-                    className="h-9 w-9"
+                    className="h-9 w-9 rounded-full cursor-pointer"
                     onMouseEnter={playHover}
                     onClick={playClick}
                   >
-                    <Mail className="w-4 h-4" />
+                    <Envelope className="w-4 h-4" />
                   </Button>
                 }
               />
@@ -150,12 +176,12 @@ export function ProfileHeader() {
       {/* Profile Info */}
       <div className="px-4 sm:px-6 flex flex-col gap-3.5">
         <div>
-          <h2 className="font-extrabold text-xl md:text-2xl flex items-center gap-1.5">
+          <h1 className="font-extrabold text-xl md:text-2xl flex items-center gap-1.5">
             <Calligraph initial animation="smooth" stagger={0.03}>
               {personal.name}
             </Calligraph>
             <Verified className="w-5 h-5 md:w-6 md:h-6 flex-shrink-0" />
-          </h2>
+          </h1>
           <div className="text-muted-foreground text-sm md:text-base font-medium flex items-center gap-2 mt-0.5 min-h-[26px]">
             <span 
               className="text-foreground/90 cursor-pointer select-none hover:opacity-80 transition-opacity flex items-center gap-1.5"
@@ -173,24 +199,26 @@ export function ProfileHeader() {
           </div>
         </div>
 
-        <div className="text-[15px] leading-relaxed max-w-xl text-foreground/90">
+        <p className="text-[15px] leading-relaxed max-w-xl text-foreground/90">
           {personal.bio}
-        </div>
+        </p>
 
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-neutral-500 pt-1">
-          <div className="flex items-center gap-1.5">
-            <div className="w-[18px] h-[18px] flex items-center justify-center [&>svg]:w-full [&>svg]:h-full">
+          <address className="not-italic flex items-center gap-1.5">
+            <div className="w-[18px] h-[18px] flex items-center justify-center [&>svg]:w-full [&>svg]:h-full" aria-hidden="true">
               <India />
             </div>
             <span className="font-medium text-foreground/80">{personal.location}</span>
-          </div>
+          </address>
+          <RealTimeClock />
           <div className="flex items-center gap-1.5">
-            <LinkIcon className="w-4 h-4 text-muted-foreground" />
+            <LinkIcon className="w-4 h-4 text-muted-foreground" aria-hidden="true" />
             <a 
               href={socials.github} 
               target="_blank" 
               rel="noreferrer" 
               className="text-blue-500 hover:underline"
+              aria-label={`GitHub profile: ${socials.github}`}
               onMouseEnter={playHover}
               onClick={playClick}
             >
@@ -199,6 +227,6 @@ export function ProfileHeader() {
           </div>
         </div>
       </div>
-    </div>
+    </header>
   );
 }
