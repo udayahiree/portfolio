@@ -5,6 +5,7 @@ import { ThemeProvider } from "@/components/common/theme-provider";
 import { SmoothScroll } from "@/components/common/smooth-scroll";
 import { DitherBackground } from "@/components/layout/dither-background";
 import { BottomMask } from "@/components/layout/bottom-mask";
+import { MobileDock } from "@/components/profile/mobile-dock";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 
@@ -25,14 +26,14 @@ const monoFont = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://udayahire.vercel.app"),
   title: {
-    default: "Uday Ahire — Design Engineer & Frontend Developer",
+    default: "Uday Ahire",
     template: "%s | Uday Ahire",
   },
   description:
     "Design Engineer bridging design and development — obsessed with micro-interactions, responsive layouts, design systems, and building intuitive interfaces with React and Next.js.",
   keywords: [
     "Uday Ahire",
-    "Design Engineer",
+    "Product Builder",
     "Frontend Developer",
     "React Developer",
     "Next.js Developer",
@@ -154,6 +155,9 @@ export default function RootLayout({
 
           {/* Dynamic Bottom Glassy Mask (auto-disables when footer is in view) */}
           <BottomMask />
+
+          {/* Mobile Dock (rendered above the blur masking) */}
+          <MobileDock />
         </ThemeProvider>
       </body>
     </html>
