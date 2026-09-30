@@ -1,12 +1,16 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { portfolioData } from "@/config/portfolio-data";
 import { Link as LinkIcon, Envelope, Document } from "reicon-react";
 import { Button } from "../ui/button";
 import { ThemeToggle } from "../common/theme-toggle";
 import India from "../svgs/india";
 import { Verified } from "../svgs/verified";
+import { UdayUI } from "../svgs/udayui";
+import { NMULogo } from "../svgs/nmu";
+import { ProductHover } from "./product-hover";
 import {
   TooltipProvider,
   Tooltip,
@@ -16,7 +20,6 @@ import {
 import { Calligraph } from "calligraph";
 import { useUiSounds } from "@/hooks/use-ui-sounds";
 import { ResumeDrawer } from "./resume-drawer";
-import { RealTimeClock } from "./real-time-clock";
 
 import { useState, useEffect } from "react";
 
@@ -81,8 +84,24 @@ export function ProfileHeader() {
         </div>
 
         {/* Second Div: Navigation + Toggle Icon */}
-        <div className="flex items-center gap-3 sm:gap-4">
+        <div className="hidden md:flex items-center gap-3 sm:gap-4">
           <nav className="flex items-center gap-4 text-[14px] font-medium text-muted-foreground">
+            <Link
+              href="/"
+              onMouseEnter={playHover}
+              onClick={playClick}
+              className="hover:text-foreground transition-colors"
+            >
+              Profile
+            </Link>
+            <Link
+              href="/designs"
+              onMouseEnter={playHover}
+              onClick={playClick}
+              className="hover:text-foreground transition-colors"
+            >
+              Figma Designs
+            </Link>
             <a
               href="https://udayui.vercel.app"
               target="_blank"
@@ -92,18 +111,6 @@ export function ProfileHeader() {
               className="hover:text-foreground transition-colors"
             >
               UdayUI
-            </a>
-            <a
-              href={
-                socials.framerCommunity || "https://www.framer.com/@udayahire2/"
-              }
-              target="_blank"
-              rel="noreferrer"
-              onMouseEnter={playHover}
-              onClick={playClick}
-              className="hover:text-foreground transition-colors"
-            >
-              Design
             </a>
           </nav>
           <div className="h-4 w-px bg-border/60 mx-1"></div>
@@ -234,7 +241,6 @@ export function ProfileHeader() {
               {personal.location}
             </span>
           </address>
-          <RealTimeClock />
           <div className="flex items-center gap-1.5">
             <LinkIcon
               className="w-4 h-4 text-muted-foreground"
@@ -251,6 +257,22 @@ export function ProfileHeader() {
             >
               {socials.github.replace("https://", "")}
             </a>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <span className="text-muted-foreground/80 font-medium">Things I built:</span>
+            <ProductHover 
+              icon={<UdayUI />}
+              name="UdayUI"
+              url="https://udayui.vercel.app"
+              imageUrl="/bannernew.png"
+            />
+            <ProductHover 
+              icon={<NMULogo />}
+              name="NMU Hub"
+              url="https://nmustudyhub.vercel.app"
+              imageUrl="/nmu.png"
+            />
           </div>
         </div>
       </div>

@@ -49,6 +49,14 @@ export interface EducationItem {
   highlights?: string[];
 }
 
+export interface FigmaDesignItem {
+  id: string;
+  title: string;
+  imageUrl: string;
+  liveUrl?: string;
+  downloadUrl?: string;
+}
+
 export interface SkillCategory {
   category: string;
   items: string[];
@@ -192,4 +200,21 @@ export const portfolioData = {
       items: ["Figma", "Git", "GitHub", "VS Code", "Vercel", "Notion"],
     },
   ] as SkillCategory[],
+
+  figmaDesigns: [
+    {
+      id: "design-1",
+      title: "E-Commerce App UI Kit",
+      imageUrl: "https://images.pexels.com/photos/196645/pexels-photo-196645.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1", // Placeholder
+      liveUrl: "https://figma.com",
+      downloadUrl: "https://figma.com",
+    },
+    {
+      id: "design-2",
+      title: "Finance Dashboard Template",
+      imageUrl: "https://images.pexels.com/photos/196644/pexels-photo-196644.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1", // Placeholder
+      liveUrl: "https://figma.com",
+      downloadUrl: "https://figma.com",
+    },
+  ] as FigmaDesignItem[],
 };
