@@ -1,16 +1,18 @@
 "use client";
 
 import { useTheme } from "next-themes";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import DitherWaveBackground from "@/components/pixel-perfect/dither-wave-background";
+
+const emptySubscribe = () => () => {};
 
 export function DitherBackground() {
   const { resolvedTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
 
   const isDark = !mounted || resolvedTheme === "dark";
 
