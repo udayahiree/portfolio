@@ -16,7 +16,7 @@ export function ThemeToggle() {
       <Tooltip>
         <TooltipTrigger render={
           <button
-            className="flex items-center justify-center p-2 rounded-full transition-colors hover:bg-muted text-foreground"
+            className="flex items-center justify-center p-2 rounded-xl [corner-shape:squircle] transition-colors hover:bg-muted text-foreground cursor-pointer"
             onMouseEnter={playHover}
             onClick={() => {
               playClick();

@@ -1,18 +1,21 @@
 'use client';
 
 import { useCallback, useRef } from 'react';
+import { useSoundMuted } from '@/components/ui/sound';
 
 /**
  * A custom hook that synthesizes subtle haptic-style UI sounds 
  * using the native Web Audio API. Zero dependencies, no network requests.
  * Hardened against mobile/Safari autoplay restrictions and audio thrashing.
+ * Respects global mute state persisted in localStorage.
  */
 export function useUiSounds() {
+  const isMuted = useSoundMuted();
   const ctxRef = useRef<AudioContext | null>(null);
   const lastHoverTimeRef = useRef<number>(0);
 
-  const getContext = () => {
-    if (typeof window === 'undefined') return null;
+  const getContext = useCallback(() => {
+    if (typeof window === 'undefined' || isMuted) return null;
     
     if (!ctxRef.current) {
       const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
@@ -21,9 +24,11 @@ export function useUiSounds() {
       }
     }
     return ctxRef.current;
-  };
+  }, [isMuted]);
 
   const playHover = useCallback(() => {
+    if (isMuted) return;
+
     // Throttle hover sounds to once every 60ms to prevent audio thrashing
     const now = Date.now();
     if (now - lastHoverTimeRef.current < 60) return;
@@ -67,9 +72,11 @@ export function useUiSounds() {
     } catch {
       // Ignore audio playback errors
     }
-  }, []);
+  }, [getContext, isMuted]);
 
   const playClick = useCallback(() => {
+    if (isMuted) return;
+
     const ctx = getContext();
     if (!ctx) return;
     
@@ -121,7 +128,7 @@ export function useUiSounds() {
     } catch {
       // Ignore audio playback errors
     }
-  }, []);
+  }, [getContext, isMuted]);
 
-  return { playHover, playClick };
+  return { playHover, playClick, isMuted };
 }
