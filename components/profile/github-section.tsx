@@ -3,16 +3,18 @@
 import { useTheme } from "next-themes";
 import {GitHubCalendar} from "react-github-calendar";
 import { portfolioData } from "@/config/portfolio-data";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { Github } from "../svgs/github";
+
+const emptySubscribe = () => () => {};
 
 export function GithubSection() {
   const { theme, systemTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
 
   const currentTheme = theme === "system" ? systemTheme : theme;
   const username = portfolioData.socials.github.split("/").pop() || "udayahire2";
