@@ -135,7 +135,7 @@ export function ProjectDrawer({ children, project }: ProjectDrawerProps) {
                       <AlertCircle className="w-4 h-4" />
                       <span>The Challenge</span>
                     </div>
-                    <p className="text-[14px] leading-relaxed text-foreground/80 mt-1">
+                    <p className="text-sm leading-relaxed text-foreground/80 mt-1">
                       {project.problem}
                     </p>
                   </div>
@@ -148,7 +148,7 @@ export function ProjectDrawer({ children, project }: ProjectDrawerProps) {
                       <MagicStar className="w-4 h-4" />
                       <span>The Solution</span>
                     </div>
-                    <p className="text-[14px] leading-relaxed text-foreground/80 mt-1">
+                    <p className="text-sm leading-relaxed text-foreground/80 mt-1">
                       {project.solution}
                     </p>
                   </div>
@@ -169,7 +169,7 @@ export function ProjectDrawer({ children, project }: ProjectDrawerProps) {
                         className="flex items-start gap-3 p-3 sm:p-3.5 rounded-xl border border-border/60 bg-muted/20 hover:bg-muted/40 transition-colors"
                       >
                         <Check className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
-                        <span className="text-[13.5px] font-medium text-foreground/90 leading-snug">
+                        <span className="text-sm font-medium text-foreground/90 leading-snug">
                           {feature}
                         </span>
                       </div>
@@ -185,7 +185,7 @@ export function ProjectDrawer({ children, project }: ProjectDrawerProps) {
                     <Cpu className="w-3.5 h-3.5" />
                     <span>Architecture & System Design</span>
                   </div>
-                  <div className="rounded-xl border border-border/60 bg-muted/15 p-4 sm:p-5 text-[14px] text-foreground/85 leading-relaxed font-mono text-xs sm:text-[13px]">
+                  <div className="rounded-xl border border-border/60 bg-muted/15 p-4 sm:p-5 text-foreground/85 leading-relaxed font-mono text-xs sm:text-sm">
                     {project.architecture}
                   </div>
                 </div>
@@ -202,7 +202,7 @@ export function ProjectDrawer({ children, project }: ProjectDrawerProps) {
                     {project.challenges.map((challenge) => (
                       <div
                         key={challenge}
-                        className="flex items-start gap-3 p-3 rounded-xl border border-border/50 bg-muted/10 text-[13.5px] text-muted-foreground leading-relaxed"
+                        className="flex items-start gap-3 p-3 rounded-xl border border-border/50 bg-muted/10 text-sm text-muted-foreground leading-relaxed"
                       >
                         <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0 mt-2" />
                         <span>{challenge}</span>

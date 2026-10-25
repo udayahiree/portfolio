@@ -4,9 +4,8 @@ import { MainLayout } from "@/components/layout/main-layout";
 import { ThemeProvider } from "@/components/common/theme-provider";
 import { SmoothScroll } from "@/components/common/smooth-scroll";
 import { DitherBackground } from "@/components/layout/dither-background";
-import { BottomMask } from "@/components/layout/bottom-mask";
-import { MobileDock } from "@/components/profile/mobile-dock";
-import "lenis/dist/lenis.css";
+import { SoundEffects } from "@/components/ui/sound";
+import { Toasts } from "@/components/ui/toast";
 import "./globals.css";
 
 const sansFont = Plus_Jakarta_Sans({
@@ -30,7 +29,7 @@ export const metadata: Metadata = {
     template: "%s | Uday Ahire",
   },
   description:
-    "Design Engineer bridging design and development — obsessed with micro-interactions, responsive layouts, design systems, and building intuitive interfaces with React and Next.js.",
+    "Frontend & Design Engineer specializing in React, Next.js, and UI design systems. Building fast, accessible web applications with polished micro-interactions.",
   keywords: [
     "Uday Ahire",
     "Product Builder",
@@ -52,7 +51,7 @@ export const metadata: Metadata = {
     url: "https://udayahire.vercel.app",
     title: "Uday Ahire — Design Engineer & Frontend Developer",
     description:
-      "Design Engineer bridging design and development — obsessed with micro-interactions, responsive layouts, design systems, and building intuitive interfaces with React and Next.js.",
+      "Frontend & Design Engineer specializing in React, Next.js, and UI design systems. Building fast, accessible web applications with polished micro-interactions.",
     siteName: "Uday Ahire Portfolio",
     images: [
       {
@@ -146,18 +145,17 @@ export default function RootLayout({
       </head>
       <body className="relative">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-          {/* Ambient Interactive Dither Wave Background */}
-          <DitherBackground />
+          <SoundEffects>
+            {/* Global Stacked Toast Notifications */}
+            <Toasts position="bottom-center" />
 
-          <SmoothScroll>
-            <MainLayout>{children}</MainLayout>
-          </SmoothScroll>
+            {/* Ambient Interactive Dither Wave Background */}
+            <DitherBackground />
 
-          {/* Dynamic Bottom Glassy Mask (auto-disables when footer is in view) */}
-          <BottomMask />
-
-          {/* Mobile Dock (rendered above the blur masking) */}
-          <MobileDock />
+            <SmoothScroll>
+              <MainLayout>{children}</MainLayout>
+            </SmoothScroll>
+          </SoundEffects>
         </ThemeProvider>
       </body>
     </html>

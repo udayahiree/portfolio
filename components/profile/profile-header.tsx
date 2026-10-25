@@ -1,16 +1,15 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { portfolioData } from "@/config/portfolio-data";
 import { Link as LinkIcon, Envelope, Document } from "reicon-react";
+import { Download } from "lucide-react";
 import { Button } from "../ui/button";
 import { ThemeToggle } from "../common/theme-toggle";
+import { SoundToggle } from "../common/sound-toggle";
+import { toast } from "@/components/ui/toast";
 import India from "../svgs/india";
 import { Verified } from "../svgs/verified";
-import { UdayUI } from "../svgs/udayui";
-import { NMULogo } from "../svgs/nmu";
-import { ProductHover } from "./product-hover";
 import {
   TooltipProvider,
   Tooltip,
@@ -19,7 +18,6 @@ import {
 } from "@/components/ui/tooltip";
 import { Calligraph } from "calligraph";
 import { useUiSounds } from "@/hooks/use-ui-sounds";
-import { ResumeDrawer } from "./resume-drawer";
 
 import { useState, useEffect } from "react";
 
@@ -64,56 +62,20 @@ export function ProfileHeader() {
             aria-label="GitHub Profile @udayahire2"
             className="flex items-center gap-2 text-foreground hover:opacity-85 transition-opacity cursor-pointer group"
           >
-            <div className="relative w-6 h-6 rounded-full overflow-hidden border border-border/70 shrink-0 shadow-2xs">
-              <Image
-                src={personal.avatar}
-                alt={personal.name}
-                fill
-                sizes="24px"
-                className="object-cover"
-              />
-            </div>
-            <div className="flex items-center gap-0.5 font-semibold text-[15px] sm:text-base leading-none">
+            
+            <div className="flex items-center gap-0.5 font-semibold text-sm sm:text-base leading-none">
               <span className="font-mono text-muted-foreground group-hover:text-foreground transition-colors font-medium">
                 @
               </span>
-              <span className="tracking-tight font-mono">udayahire2</span>
+              <span className="font-mono">udayahire2</span>
               <Verified className="w-4 h-4 shrink-0 ml-0.5" />
             </div>
           </a>
         </div>
 
-        {/* Second Div: Navigation + Toggle Icon */}
-        <div className="hidden md:flex items-center gap-3 sm:gap-4">
-          <nav className="flex items-center gap-4 text-[14px] font-medium text-muted-foreground">
-            <Link
-              href="/"
-              onMouseEnter={playHover}
-              onClick={playClick}
-              className="hover:text-foreground transition-colors"
-            >
-              Profile
-            </Link>
-            <Link
-              href="/designs"
-              onMouseEnter={playHover}
-              onClick={playClick}
-              className="hover:text-foreground transition-colors"
-            >
-              Figma Designs
-            </Link>
-            <a
-              href="https://udayui.vercel.app"
-              target="_blank"
-              rel="noreferrer"
-              onMouseEnter={playHover}
-              onClick={playClick}
-              className="hover:text-foreground transition-colors"
-            >
-              UdayUI
-            </a>
-          </nav>
-          <div className="h-4 w-px bg-border/60 mx-1"></div>
+        {/* Second Div: Sound & Theme Toggles */}
+        <div className="flex items-center gap-1.5 sm:gap-2">
+          <SoundToggle />
           <ThemeToggle />
         </div>
       </div>
@@ -157,18 +119,24 @@ export function ProfileHeader() {
         </div>
 
         <div className="flex items-center gap-2 pb-1">
-          <ResumeDrawer>
-            <Button
-              variant="outline"
-              size="sm"
-              className="h-9 px-3.5 gap-1.5 font-semibold text-xs sm:text-sm rounded-full border-border/80 hover:bg-muted/70 hover:text-foreground cursor-pointer transition-all shadow-2xs"
-              onMouseEnter={playHover}
-              onClick={playClick}
-            >
-              <Document className="w-4 h-4 text-primary" />
-              <span>Resume</span>
-            </Button>
-          </ResumeDrawer>
+          <Button
+            variant="outline"
+            size="sm"
+            render={
+              <a
+                href={portfolioData.resume.docsUrl}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Open Resume in Google Docs"
+              />
+            }
+            className="h-9 px-3.5 gap-1.5 font-semibold text-xs sm:text-sm rounded-xl [corner-shape:squircle] border-border/80 hover:bg-muted/70 hover:text-foreground cursor-pointer transition-all shadow-2xs"
+            onMouseEnter={playHover}
+            onClick={playClick}
+          >
+            <Document className="w-4 h-4 text-primary" />
+            <span>Resume</span>
+          </Button>
 
           <TooltipProvider delay={200}>
             <Tooltip>
@@ -177,22 +145,62 @@ export function ProfileHeader() {
                   <Button
                     render={
                       <a
-                        href={`mailto:${socials.email}`}
-                        aria-label="Send email"
+                        href={portfolioData.resume.downloadUrl}
+                        download="Uday_Ahire_Resume.pdf"
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label="Download Resume PDF"
+                        onClick={() => {
+                          playClick();
+                          toast({
+                            message: "Downloading Resume",
+                            description: "Uday_Ahire_Resume.pdf",
+                            state: "success",
+                          });
+                        }}
                       />
                     }
                     variant="outline"
                     size="icon"
-                    className="h-9 w-9 rounded-full cursor-pointer"
+                    className="h-9 w-9 rounded-xl [corner-shape:squircle] cursor-pointer hover:bg-muted/70 text-foreground shadow-2xs"
                     onMouseEnter={playHover}
-                    onClick={playClick}
+                  >
+                    <Download className="w-4 h-4 text-foreground/80" />
+                  </Button>
+                }
+              />
+              <TooltipContent side="bottom" sideOffset={8}>
+                Download PDF
+              </TooltipContent>
+            </Tooltip>
+
+            <Tooltip>
+              <TooltipTrigger
+                render={
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    className="h-9 w-9 rounded-xl [corner-shape:squircle] cursor-pointer hover:bg-muted/70 shadow-2xs"
+                    onMouseEnter={playHover}
+                    onClick={() => {
+                      playClick();
+                      if (typeof navigator !== "undefined" && navigator.clipboard) {
+                        navigator.clipboard.writeText(socials.email);
+                      }
+                      toast({
+                        message: "Email copied to clipboard!",
+                        description: socials.email,
+                        state: "success",
+                      });
+                    }}
+                    aria-label="Copy email address"
                   >
                     <Envelope className="w-4 h-4" />
                   </Button>
                 }
               />
               <TooltipContent side="bottom" sideOffset={8}>
-                Contact Me
+                Copy Email
               </TooltipContent>
             </Tooltip>
           </TooltipProvider>
@@ -202,13 +210,13 @@ export function ProfileHeader() {
       {/* Profile Info */}
       <div className="px-4 sm:px-6 flex flex-col gap-3.5">
         <div>
-          <h1 className="font-extrabold text-xl md:text-2xl flex items-center gap-1.5">
+          <h1 className="font-extrabold text-2xl sm:text-3xl tracking-tight text-foreground flex items-center gap-2">
             <Calligraph initial animation="smooth" stagger={0.03}>
               {personal.name}
             </Calligraph>
             <Verified className="w-5 h-5 md:w-6 md:h-6 flex-shrink-0" />
           </h1>
-          <div className="text-muted-foreground text-sm md:text-base font-medium flex items-center gap-2 mt-0.5 min-h-[26px]">
+          <div className="text-muted-foreground text-sm sm:text-base font-medium flex items-center gap-2 mt-1 min-h-[26px]">
             <span
               className="text-foreground/90 cursor-pointer select-none hover:opacity-80 transition-opacity flex items-center gap-1.5"
               onMouseEnter={playHover}
@@ -225,7 +233,7 @@ export function ProfileHeader() {
           </div>
         </div>
 
-        <p className="text-[15px] leading-relaxed max-w-xl text-foreground/90">
+        <p className="text-sm sm:text-[15px] leading-relaxed max-w-xl text-foreground/90">
           {personal.bio}
         </p>
 
@@ -257,22 +265,6 @@ export function ProfileHeader() {
             >
               {socials.github.replace("https://", "")}
             </a>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <span className="text-muted-foreground/80 font-medium">Things I built:</span>
-            <ProductHover 
-              icon={<UdayUI />}
-              name="UdayUI"
-              url="https://udayui.vercel.app"
-              imageUrl="/bannernew.png"
-            />
-            <ProductHover 
-              icon={<NMULogo />}
-              name="NMU Hub"
-              url="https://nmustudyhub.vercel.app"
-              imageUrl="/nmu.png"
-            />
           </div>
         </div>
       </div>

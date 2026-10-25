@@ -17,7 +17,7 @@ export function ProjectsSection() {
       <div className="sticky top-0 z-20 scroll-mt-14">
         <div className="absolute inset-0 bg-background/80 backdrop-blur-xl [mask-image:linear-gradient(to_bottom,black_60%,transparent)]" />
         <div className="relative px-4 sm:px-6 py-4 flex items-center">
-          <h2 id="projects-heading" className="font-mono font-medium text-lg tracking-tight text-foreground/90">
+          <h2 id="projects-heading" className="font-semibold text-lg sm:text-xl tracking-tight text-foreground">
             Projects
           </h2>
         </div>
@@ -50,8 +50,8 @@ export function ProjectsSection() {
                     date: project.date,
                     status: project.status,
                     logo: project.logo,
-                    demoUrl: project.liveUrl || "#",
-                    githubUrl: project.githubUrl || "#",
+                    demoUrl: project.liveUrl,
+                    githubUrl: project.githubUrl,
                   }}
                 >
                   <Button
@@ -94,13 +94,13 @@ export function ProjectsSection() {
                         date: project.date,
                         status: project.status,
                         logo: project.logo,
-                        demoUrl: project.liveUrl || "#",
-                        githubUrl: project.githubUrl || "#",
+                        demoUrl: project.liveUrl,
+                        githubUrl: project.githubUrl,
                       }}
                     >
                       <button
                         onClick={playClick}
-                        className="font-bold text-[16.5px] tracking-tight text-foreground group-hover:text-primary transition-colors flex items-center gap-1.5 text-left cursor-pointer"
+                        className="font-semibold text-base sm:text-[17px] tracking-tight text-foreground group-hover:text-primary transition-colors flex items-center gap-1.5 text-left cursor-pointer"
                       >
                         <span itemProp="name">{project.title}</span>
                         <ArrowUpRight className="w-3.5 h-3.5 text-muted-foreground group-hover:text-primary transition-all opacity-80 group-hover:opacity-100" aria-hidden="true" />
@@ -113,14 +113,14 @@ export function ProjectsSection() {
                   </div>
 
                   {project.date && (
-                    <time className="text-muted-foreground/80 font-mono text-xs tracking-tight">
+                    <time className="text-muted-foreground/80 font-mono text-xs">
                       {project.date}
                     </time>
                   )}
                 </div>
 
                 {project.description && (
-                  <p itemProp="description" className="mt-2 text-[14px] sm:text-[14.5px] leading-relaxed text-muted-foreground/90 max-w-xl">
+                  <p itemProp="description" className="mt-2 text-sm leading-relaxed text-muted-foreground max-w-xl">
                     {project.description}
                   </p>
                 )}
@@ -130,7 +130,7 @@ export function ProjectsSection() {
                   {project.tags.map((tag) => (
                     <li
                       key={tag}
-                      className="bg-muted/30 hover:bg-muted/60 text-muted-foreground hover:text-foreground px-2.5 py-0.5 rounded-md border border-border/40 text-[11.5px] font-mono font-medium transition-colors cursor-default"
+                      className="bg-muted/40 hover:bg-muted/70 text-muted-foreground hover:text-foreground px-2.5 py-0.5 rounded-md border border-border/50 text-xs font-mono font-medium transition-colors cursor-default"
                       onMouseEnter={playHover}
                     >
                       {tag}
@@ -183,8 +183,8 @@ export function ProjectsSection() {
                       date: project.date,
                       status: project.status,
                       logo: project.logo,
-                      demoUrl: project.liveUrl || "#",
-                      githubUrl: project.githubUrl || "#",
+                      demoUrl: project.liveUrl,
+                      githubUrl: project.githubUrl,
                     }}
                   >
                     <Button

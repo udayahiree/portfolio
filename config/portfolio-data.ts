@@ -1,9 +1,6 @@
 import profile from "../public/profile.png";
-import banner from "../public/bannernew.png";
 import type { ComponentType } from "react";
 import { AjalkarInfoLogo } from "@/components/svgs/ajalkar";
-import Github from "@/components/svgs/github";
-import India from "@/components/svgs/india";
 import { UdayUI } from "@/components/svgs/udayui";
 import { NMULogo } from "@/components/svgs/nmu";
 import { NMUUniversityLogo } from "@/components/svgs/nmu-university";
@@ -49,14 +46,6 @@ export interface EducationItem {
   highlights?: string[];
 }
 
-export interface FigmaDesignItem {
-  id: string;
-  title: string;
-  imageUrl: string;
-  liveUrl?: string;
-  downloadUrl?: string;
-}
-
 export interface SkillCategory {
   category: string;
   items: string[];
@@ -67,11 +56,10 @@ export const portfolioData = {
     name: "Uday Ahire",
     hindiName: "उदय",
     title: "Design Engineer",
-    bio: "Design Engineer bridging design and development — obsessed with micro-interactions, responsive layouts, and crafting interfaces that feel intuitive.",
+    bio: "Frontend & Design Engineer specializing in React, Next.js, and UI design systems. I build fast, accessible web applications with polished micro-interactions.",
     location: "Pune, India",
     avatar: profile,
     bannerImage: "https://images.pexels.com/photos/36601668/pexels-photo-36601668.jpeg",
-    footerBannerImage: "https://images.pexels.com/photos/14992411/pexels-photo-14992411.jpeg",
     availabilityText: "Available for Q3/Q4 projects",
   },
 
@@ -82,20 +70,23 @@ export const portfolioData = {
     framerCommunity: "https://www.framer.com/@udayahire2/",
   },
 
+  resume: {
+    docsUrl:
+      "https://docs.google.com/document/d/1a_WQjX1hZ0Ac7_IpEMIJ5CET2LY_0QIN/edit?usp=sharing&ouid=108987513110266459272&rtpof=true&sd=true",
+    downloadUrl: "/udayahire-resume.pdf",
+    googleDocsExportUrl:
+      "https://docs.google.com/document/d/1a_WQjX1hZ0Ac7_IpEMIJ5CET2LY_0QIN/export?format=pdf",
+  },
+
   about: {
     paragraphs: [
-      "My journey began with curiosity about how things work on the web, which quickly grew into a passion for the intersection of design and engineering. Since then, I've focused on frontend architecture, micro-interactions, and the overall user experience.",
+      "I craft web products at the intersection of clean visual design and scalable frontend code. Focused on building production-grade React interfaces, accessible UI component primitives, and responsive user experiences.",
     ],
     highlights: [
       {
-        title: "What I Build",
-        description:
-          "I build interactive web applications with React and Next.js, paying close attention to the details that are easy to overlook — performance, accessibility, and interfaces that feel responsive and natural to use.",
-      },
-      {
         title: "Development Philosophy",
         description:
-          "Ship thoughtfully, iterate quickly, and write code that's easy to change or remove. I favor composable UI components, strict typing, and keeping state as local as possible for long-term maintainability.",
+          "Ship fast, keep code maintainable, and prioritize composability. I build with strict TypeScript, optimized re-renders, and modular design tokens that scale without unnecessary complexity.",
       },
     ],
   },
@@ -107,7 +98,7 @@ export const portfolioData = {
       logo: AjalkarInfoLogo,
       period: "2026 Sept — Present",
       description:
-        "Building responsive frontend interfaces and reusable UI patterns while contributing to production web application workflows.",
+        "Developing responsive client-facing interfaces, reusable design system components, and optimizing production frontend workflows with React, Next.js, and TypeScript.",
       skills: ["React", "Next.js", "TypeScript", "Tailwind CSS", "UI Systems", "Angular.js"],
     },
   ] as ExperienceItem[],
@@ -120,8 +111,7 @@ export const portfolioData = {
       date: "2025",
       status: "working",
       description:
-        "A student-focused study platform for notes, video resources, quizzes, and previous-year question papers.",
-      liveUrl: "https://nmustudyhub.vercel.app",
+        "Centralized academic resource hub for engineering students to quickly access curriculum notes, syllabus archives, and previous-year question papers.",
       githubUrl: "https://github.com/udayahire2/sass",
       tags: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
       problem:
@@ -148,7 +138,7 @@ export const portfolioData = {
       date: "2026",
       status: "complete",
       description:
-        "A React component library and design system focused on reusable, accessible, and animated interface primitives.",
+        "Composable React UI library and design system featuring accessible primitives, theme tokens, and smooth motion interactions.",
       liveUrl: "https://udayui.vercel.app",
       githubUrl: "https://github.com/udayahire2/udx-designs",
       tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion", "GSAP"],
@@ -188,33 +178,16 @@ export const portfolioData = {
 
   skills: [
     {
-      category: "Frontend",
-      items: ["HTML", "CSS", "JavaScript", "TypeScript(Learning)", "React", "Next.js", "Tailwind CSS"],
+      category: "Frontend & UI Systems",
+      items: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Motion", "GSAP"],
     },
     {
-      category: "Backend",
+      category: "Backend & Databases",
       items: ["Node.js", "Express", "MySQL", "MongoDB"],
     },
     {
       category: "Tools & Design",
-      items: ["Figma", "Git", "GitHub", "VS Code", "Vercel", "Notion"],
+      items: ["Figma", "Git", "GitHub", "Vercel"],
     },
   ] as SkillCategory[],
-
-  figmaDesigns: [
-    {
-      id: "design-1",
-      title: "E-Commerce App UI Kit",
-      imageUrl: "https://images.pexels.com/photos/196645/pexels-photo-196645.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1", // Placeholder
-      liveUrl: "https://figma.com",
-      downloadUrl: "https://figma.com",
-    },
-    {
-      id: "design-2",
-      title: "Finance Dashboard Template",
-      imageUrl: "https://images.pexels.com/photos/196644/pexels-photo-196644.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1", // Placeholder
-      liveUrl: "https://figma.com",
-      downloadUrl: "https://figma.com",
-    },
-  ] as FigmaDesignItem[],
 };

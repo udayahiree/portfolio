@@ -26,7 +26,7 @@ export function ExperienceSection() {
       <div className="sticky top-0 z-20 scroll-mt-14">
         <div className="absolute inset-0 bg-background/80 backdrop-blur-xl [mask-image:linear-gradient(to_bottom,black_60%,transparent)]" />
         <div className="relative px-4 sm:px-6 py-4 flex items-center">
-          <h2 id="experience-heading" className="font-mono font-medium text-lg tracking-tight text-foreground/90">
+          <h2 id="experience-heading" className="font-semibold text-lg sm:text-xl tracking-tight text-foreground">
             Experience
           </h2>
         </div>
@@ -60,22 +60,22 @@ export function ExperienceSection() {
               {/* Content Block */}
               <div className="flex flex-col pt-0.5 w-full pb-1">
                 <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1 sm:gap-0">
-                  <h3 itemProp="roleName" className="font-bold text-[16.5px] tracking-tight text-foreground group-hover:text-primary transition-colors">
+                  <h3 itemProp="roleName" className="font-semibold text-base sm:text-[17px] tracking-tight text-foreground group-hover:text-primary transition-colors">
                     {exp.role}
                   </h3>
-                  <time className="text-muted-foreground/80 font-mono text-xs tracking-tight">
+                  <time className="text-muted-foreground/80 font-mono text-xs">
                     {exp.period}
                   </time>
                 </div>
 
                 <div className="flex items-center gap-2 mt-0.5">
-                  <span itemProp="hiringOrganization" className="text-foreground/80 text-[14px] font-medium">
+                  <span itemProp="hiringOrganization" className="text-foreground/80 text-sm font-medium">
                     {exp.company}
                   </span>
                 </div>
 
                 {exp.description && (
-                  <p itemProp="description" className="mt-2 text-[14px] leading-relaxed text-muted-foreground/90 max-w-lg">
+                  <p itemProp="description" className="mt-2 text-sm leading-relaxed text-muted-foreground max-w-lg">
                     {exp.description}
                   </p>
                 )}
@@ -84,7 +84,7 @@ export function ExperienceSection() {
                   {exp.skills.map((skill) => (
                     <li
                       key={skill}
-                      className="bg-muted/40 hover:bg-muted/70 text-foreground/80 px-2.5 py-0.5 rounded-md border border-border/40 text-[12px] font-medium transition-colors cursor-default"
+                      className="bg-muted/40 hover:bg-muted/70 text-foreground/80 px-2.5 py-0.5 rounded-md border border-border/40 text-xs font-medium transition-colors cursor-default"
                       onMouseEnter={playHover}
                     >
                       {skill}
