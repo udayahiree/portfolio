@@ -2,7 +2,6 @@
 
 import { Link2, Code, BookOpen, Layers, ArrowUpRight } from "reicon-react";
 import { ProjectDrawer } from "@/components/profile/project-drawer";
-import { ProjectStatusBadge } from "@/components/profile/project-status-badge";
 import { Button } from "@/components/ui/button";
 import { portfolioData } from "@/config/portfolio-data";
 import { useUiSounds } from "@/hooks/use-ui-sounds";
@@ -106,10 +105,6 @@ export function ProjectsSection() {
                         <ArrowUpRight className="w-3.5 h-3.5 text-muted-foreground group-hover:text-primary transition-all opacity-80 group-hover:opacity-100" aria-hidden="true" />
                       </button>
                     </ProjectDrawer>
-
-                    {project.status && (
-                      <ProjectStatusBadge status={project.status} />
-                    )}
                   </div>
 
                   {project.date && (
