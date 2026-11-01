@@ -59,7 +59,7 @@ export const portfolioData = {
     bio: "Frontend & Design Engineer specializing in React, Next.js, and UI design systems. I build fast, accessible web applications with polished micro-interactions.",
     location: "Pune, India",
     avatar: profile,
-    bannerImage: "https://images.pexels.com/photos/36601668/pexels-photo-36601668.jpeg",
+    bannerImage: "https://i.pinimg.com/736x/7f/22/4e/7f224ed3ed50dc260e656ed18cb1b09e.jpg",
     availabilityText: "Available for Q3/Q4 projects",
   },
 
