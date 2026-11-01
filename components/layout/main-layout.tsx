@@ -1,5 +1,6 @@
 import { ReactNode } from "react";
 import { SpiderCorner } from "@/components/effects/spider-corner";
+import { FloatingBottomDock } from "@/components/layout/floating-bottom-dock";
 
 interface MainLayoutProps {
   children: ReactNode;
@@ -36,6 +37,9 @@ export function MainLayout({ children }: MainLayoutProps) {
           {children}
         </main>
       </div>
+
+      {/* Floating Organic Dynamic Island Bottom Dock */}
+      <FloatingBottomDock />
     </div>
   );
 }

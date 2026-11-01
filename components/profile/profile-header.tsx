@@ -18,6 +18,8 @@ import {
 } from "@/components/ui/tooltip";
 import { Calligraph } from "calligraph";
 import { useUiSounds } from "@/hooks/use-ui-sounds";
+import { useScrollSpy } from "@/hooks/use-scroll-spy";
+import { motion } from "motion/react";
 
 import { useState, useEffect } from "react";
 
@@ -27,6 +29,7 @@ const isRemoteUrl = (src: unknown): boolean =>
 export function ProfileHeader() {
   const { personal, socials } = portfolioData;
   const { playHover, playClick } = useUiSounds();
+  const { isScrolled } = useScrollSpy();
 
   // Fluid rotating titles for Calligraph animation
   const titles = [
@@ -49,8 +52,16 @@ export function ProfileHeader() {
       role="banner"
       className="flex flex-col border-b border-border/40 pb-5"
     >
-      {/* Top Bar (Sticky) */}
-      <div className="sticky top-0 z-30 bg-background/80 backdrop-blur-xl flex items-center justify-between px-4 sm:px-6 py-3">
+      {/* Top Bar (Sticky with smooth scroll collapse) */}
+      <motion.div
+        animate={
+          isScrolled
+            ? { y: -56, opacity: 0, pointerEvents: "none" }
+            : { y: 0, opacity: 1, pointerEvents: "auto" }
+        }
+        transition={{ duration: 0.28, ease: "easeInOut" }}
+        className="sticky top-0 z-30 bg-background/80 backdrop-blur-xl flex items-center justify-between px-4 sm:px-6 py-3"
+      >
         {/* First Div: Logo */}
         <div className="flex items-center">
           <a
@@ -78,7 +89,7 @@ export function ProfileHeader() {
           <SoundToggle />
           <ThemeToggle />
         </div>
-      </div>
+      </motion.div>
 
       {/* Cover Spacer (Preserves exact width & height with banner hidden) */}
       <div className="h-32 sm:h-44 md:h-48 w-full bg-transparent relative" aria-hidden="true" />
