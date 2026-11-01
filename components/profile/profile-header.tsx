@@ -80,40 +80,19 @@ export function ProfileHeader() {
         </div>
       </div>
 
-      {/* Cover Image */}
-      <div className="h-32 sm:h-44 md:h-48 w-full bg-background relative overflow-hidden">
-        <Image
-          src={personal.bannerImage}
-          alt="Profile Cover Banner"
-          fill
-          priority
-          unoptimized={isRemoteUrl(personal.bannerImage)}
-          sizes="(max-width: 768px) 100vw, 672px"
-          className="object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-tr from-blue-500/10 to-purple-500/10 mix-blend-overlay" />
-
-        {/* Top Mask */}
-        <div className="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-background to-transparent pointer-events-none z-[1]" />
-
-        {/* Bottom Mask */}
-        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-background to-transparent pointer-events-none z-[1]" />
-
-        {/* Left & Right Masking */}
-        <div className="absolute inset-y-0 left-0 w-12 sm:w-24 bg-gradient-to-r from-background via-background/60 to-transparent pointer-events-none z-[1]" />
-        <div className="absolute inset-y-0 right-0 w-12 sm:w-24 bg-gradient-to-l from-background via-background/60 to-transparent pointer-events-none z-[1]" />
-      </div>
+      {/* Cover Spacer (Preserves exact width & height with banner hidden) */}
+      <div className="h-32 sm:h-44 md:h-48 w-full bg-transparent relative" aria-hidden="true" />
 
       {/* Avatar & Actions Row */}
-      <div className="px-4 sm:px-6 flex justify-between items-end relative z-10 -mt-12 sm:-mt-16 mb-3">
-        <div className="p-1 bg-background rounded-full [corner-shape:squircle] transition-transform duration-300 shadow-sm relative w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 overflow-hidden border-4 border-background">
+      <div className="px-4 sm:px-6 flex justify-between items-end relative z-10 -mt-10 sm:-mt-14 mb-3">
+        <div className="p-0.5 bg-background rounded-full [corner-shape:squircle] transition-transform duration-300 shadow-xs relative w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 overflow-hidden border border-border/70">
           <Image
             src={personal.avatar}
             alt={personal.name}
             fill
             priority
             unoptimized={isRemoteUrl(personal.avatar)}
-            sizes="(max-width: 640px) 96px, 128px"
+            sizes="(max-width: 640px) 80px, 112px"
             className="rounded-full [corner-shape:squircle] object-cover"
           />
         </div>
