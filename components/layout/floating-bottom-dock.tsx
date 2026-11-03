@@ -161,29 +161,29 @@ export function FloatingBottomDock() {
             {/* Seamless Fluid Bridge 2 */}
             <OrganicBridge />
 
-            {/* Right Capsule: Resume Action CTA + Audio & Theme Controls */}
-            <div className="relative z-10 h-11 pl-2.5 pr-1.5 sm:pl-3 sm:pr-2 rounded-full bg-background/95 dark:bg-zinc-950/95 border border-border/80 dark:border-white/12 flex items-center gap-1 sm:gap-1.5 whitespace-nowrap shrink-0">
-              {/* Primary Action Button: Resume */}
+            {/* Right Capsule: Resume Action CTA (Desktop) + Audio & Theme Controls */}
+            <div className="relative z-10 h-11 px-1.5 sm:pl-3 sm:pr-2 rounded-full bg-background/95 dark:bg-zinc-950/95 border border-border/80 dark:border-white/12 flex items-center gap-1 sm:gap-1.5 whitespace-nowrap shrink-0">
+              {/* Primary Action Button: Resume (Hidden on mobile for compact responsive fit) */}
               <a
                 href={resume.docsUrl}
                 target="_blank"
                 rel="noreferrer"
                 onClick={playClick}
                 onMouseEnter={playHover}
-                className="flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 rounded-full bg-muted/80 hover:bg-muted text-foreground font-medium text-[11px] sm:text-xs transition-colors border border-border/70 dark:border-white/10 shadow-xs cursor-pointer group shrink-0"
+                className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-muted/80 hover:bg-muted text-foreground font-medium text-xs transition-colors border border-border/70 dark:border-white/10 shadow-xs cursor-pointer group shrink-0"
               >
                 <Document className="w-3.5 h-3.5 text-primary group-hover:scale-110 transition-transform" />
                 <span>Resume</span>
               </a>
 
-              {/* Micro Hairline Divider */}
+              {/* Micro Hairline Divider (Hidden on mobile when Resume is hidden) */}
               <span
-                className="h-3.5 w-px bg-border/80 dark:bg-white/10 mx-0.5 select-none pointer-events-none"
+                className="hidden sm:inline-block h-3.5 w-px bg-border/80 dark:bg-white/10 mx-0.5 select-none pointer-events-none"
                 aria-hidden="true"
               />
 
               {/* Sound & Theme Toggles */}
-              <div className="flex items-center -space-x-1 text-foreground scale-90 sm:scale-100 origin-center">
+              <div className="flex items-center -space-x-1 sm:space-x-0 text-foreground scale-95 sm:scale-100 origin-center">
                 <SoundToggle />
                 <ThemeToggle />
               </div>
