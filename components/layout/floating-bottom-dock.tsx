@@ -20,31 +20,33 @@ const emptySubscribe = () => () => {};
 function OrganicBridge() {
   return (
     <div
-      className="-mx-1 sm:-mx-1 relative z-20 pointer-events-none w-3.5 h-11 shrink-0 overflow-visible select-none"
+      className="-mx-1 relative z-20 pointer-events-none w-4 h-11 shrink-0 overflow-visible select-none"
       aria-hidden="true"
     >
       <svg
-        width="14"
+        width="16"
         height="44"
-        viewBox="0 0 14 44"
+        viewBox="0 0 16 44"
         fill="none"
         className="w-full h-full overflow-visible"
       >
-        {/* Solid fill covering the underlying capsule borders */}
+        {/* Solid fill covering the underlying capsule circular borders */}
         <path
-          d="M 0 0 C 4 10, 10 10, 14 0 L 14 44 C 10 34, 4 34, 0 44 Z"
+          d="M 0 9.35 C 3.5 14.32, 12.5 14.32, 16 9.35 L 16 34.65 C 12.5 29.68, 3.5 29.68, 0 34.65 Z"
           className="fill-background/95 dark:fill-zinc-950/95"
         />
-        {/* Continuous top and bottom outer border contours */}
+        {/* Continuous top and bottom outer border contours meeting circle at exact tangent */}
         <path
-          d="M 0 0 C 4 10, 10 10, 14 0"
+          d="M 0 9.35 C 3.5 14.32, 12.5 14.32, 16 9.35"
           className="stroke-border/80 dark:stroke-white/12"
           strokeWidth="1.2"
+          strokeLinecap="round"
         />
         <path
-          d="M 0 44 C 4 34, 10 34, 14 44"
+          d="M 0 34.65 C 3.5 29.68, 12.5 29.68, 16 34.65"
           className="stroke-border/80 dark:stroke-white/12"
           strokeWidth="1.2"
+          strokeLinecap="round"
         />
       </svg>
     </div>
@@ -162,7 +164,7 @@ export function FloatingBottomDock() {
             <OrganicBridge />
 
             {/* Right Capsule: Resume Action CTA (Desktop) + Audio & Theme Controls */}
-            <div className="relative z-10 h-11 px-1.5 sm:pl-3 sm:pr-2 rounded-full bg-background/95 dark:bg-zinc-950/95 border border-border/80 dark:border-white/12 flex items-center gap-1 sm:gap-1.5 whitespace-nowrap shrink-0">
+            <div className="relative z-10 h-11 px-2 sm:pl-3 sm:pr-2.5 rounded-full bg-background/95 dark:bg-zinc-950/95 border border-border/80 dark:border-white/12 flex items-center gap-1 sm:gap-1.5 whitespace-nowrap shrink-0">
               {/* Primary Action Button: Resume (Hidden on mobile for compact responsive fit) */}
               <a
                 href={resume.docsUrl}
