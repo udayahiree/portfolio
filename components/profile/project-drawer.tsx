@@ -19,6 +19,7 @@ import {
   Bolt,
   Layers,
   Calendar,
+  BookOpen,
 } from "reicon-react";
 import {
   ProjectStatusBadge,
@@ -29,6 +30,7 @@ import { Button } from "@/components/ui/button";
 interface ProjectDrawerProps {
   children: React.ReactNode;
   project: {
+    id?: string;
     title: string;
     description: string;
     problem: string;
@@ -71,14 +73,12 @@ export function ProjectDrawer({ children, project }: ProjectDrawerProps) {
 
               {/* Title & Status Row */}
               <div className="flex items-center gap-3 pr-10 flex-wrap">
-                {project.logo && (
-                  <Button
-                    variant="secondary"
-                    size="icon"
-                    className="w-9 h-9 rounded-xl shrink-0 p-1 pointer-events-none cursor-default shadow-2xs [&_svg]:size-auto [&_svg]:max-w-full [&_svg]:max-h-full [&_img]:object-contain"
-                  >
-                    <project.logo />
-                  </Button>
+                {project.id === "nmu-study-hub" ? (
+                  <BookOpen className="w-6 h-6 text-blue-500 shrink-0" />
+                ) : project.id === "uday-ui" ? (
+                  <Layers className="w-6 h-6 text-indigo-500 shrink-0" />
+                ) : (
+                  <Code className="w-6 h-6 text-primary shrink-0" />
                 )}
                 <DrawerTitle className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
                   {project.title}

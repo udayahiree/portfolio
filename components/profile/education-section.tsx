@@ -1,24 +1,12 @@
 "use client";
 
-import type { ComponentType, ReactNode } from "react";
 import { GraduationCap } from "reicon-react";
-import { Button } from "@/components/ui/button";
 import { portfolioData } from "@/config/portfolio-data";
 import { useUiSounds } from "@/hooks/use-ui-sounds";
 
 export function EducationSection() {
   const { education } = portfolioData;
   const { playHover } = useUiSounds();
-
-  const renderTimelineLogo = (Logo: ComponentType | undefined, fallback: ReactNode) => (
-    <Button
-      variant="secondary"
-      size="icon"
-      className="w-10 h-10 rounded-xl relative z-[1] flex items-center justify-center p-1.5 transition-transform hover:scale-105 cursor-default overflow-hidden shadow-2xs [&_svg]:size-auto [&_svg]:max-w-full [&_svg]:max-h-full [&_img]:object-contain"
-    >
-      {Logo ? <Logo /> : fallback}
-    </Button>
-  );
 
   return (
     <section id="education" aria-labelledby="education-heading" className="flex flex-col w-full">
@@ -44,12 +32,11 @@ export function EducationSection() {
               className="flex gap-4 sm:gap-5 relative group pb-8 last:pb-1"
               onMouseEnter={playHover}
             >
-              {/* Timeline Connector & Badge Container */}
-              <div className="flex flex-col items-center flex-shrink-0 relative" aria-hidden="true">
-                {renderTimelineLogo(
-                  edu.logo,
-                  <GraduationCap className="w-4 h-4 text-emerald-500" />
-                )}
+              {/* Timeline Connector & Icon */}
+              <div className="flex flex-col items-center flex-shrink-0 relative w-8" aria-hidden="true">
+                <div className="w-8 h-8 flex items-center justify-center shrink-0 relative z-[1]">
+                  <GraduationCap className="w-5 h-5 text-emerald-500 dark:text-emerald-400" />
+                </div>
 
                 {/* Seamless Continuous Line */}
                 {idx !== education.length - 1 && (

@@ -34,10 +34,11 @@ export function ProjectsSection() {
               className="flex gap-4 sm:gap-5 relative group pb-8 last:pb-1"
               onMouseEnter={playHover}
             >
-              {/* Timeline Connector & Logo */}
-              <div className="flex flex-col items-center flex-shrink-0 relative" aria-hidden="true">
+              {/* Timeline Connector & Icon */}
+              <div className="flex flex-col items-center flex-shrink-0 relative w-8" aria-hidden="true">
                 <ProjectDrawer
                   project={{
+                    id: project.id,
                     title: project.title,
                     description: project.description,
                     problem: project.problem || "",
@@ -48,26 +49,23 @@ export function ProjectsSection() {
                     challenges: project.challenges || [],
                     date: project.date,
                     status: project.status,
-                    logo: project.logo,
                     demoUrl: project.liveUrl,
                     githubUrl: project.githubUrl,
                   }}
                 >
-                  <Button
-                    variant="secondary"
-                    size="icon"
+                  <div
                     onClick={playClick}
                     aria-label={`Open details for ${project.title}`}
-                    className="w-10 h-10 rounded-xl relative z-[1] flex items-center justify-center p-1.5 transition-transform hover:scale-105 active:scale-95 cursor-pointer shadow-2xs overflow-hidden [&_svg]:size-auto [&_svg]:max-w-full [&_svg]:max-h-full [&_img]:object-contain"
+                    className="w-8 h-8 flex items-center justify-center shrink-0 relative z-[1] cursor-pointer hover:opacity-80 transition-opacity"
                   >
-                    {project.logo ? (
-                      <project.logo />
-                    ) : project.id === "nmu-study-hub" ? (
+                    {project.id === "nmu-study-hub" ? (
                       <BookOpen className="w-5 h-5 text-blue-500" />
-                    ) : (
+                    ) : project.id === "uday-ui" ? (
                       <Layers className="w-5 h-5 text-indigo-500" />
+                    ) : (
+                      <Code className="w-5 h-5 text-primary" />
                     )}
-                  </Button>
+                  </div>
                 </ProjectDrawer>
 
                 {/* Seamless Continuous Line */}
@@ -77,11 +75,12 @@ export function ProjectsSection() {
               </div>
 
               {/* Content Block */}
-              <div className="flex flex-col pt-1 w-full pb-1">
+              <div className="flex flex-col pt-0.5 w-full pb-1">
                 <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1.5 sm:gap-0">
                   <div className="flex items-center gap-2.5 flex-wrap">
                     <ProjectDrawer
                       project={{
+                        id: project.id,
                         title: project.title,
                         description: project.description,
                         problem: project.problem || "",
@@ -92,7 +91,6 @@ export function ProjectsSection() {
                         challenges: project.challenges || [],
                         date: project.date,
                         status: project.status,
-                        logo: project.logo,
                         demoUrl: project.liveUrl,
                         githubUrl: project.githubUrl,
                       }}
@@ -167,6 +165,7 @@ export function ProjectsSection() {
                   )}
                   <ProjectDrawer
                     project={{
+                      id: project.id,
                       title: project.title,
                       description: project.description,
                       problem: project.problem || "",
@@ -177,7 +176,6 @@ export function ProjectsSection() {
                       challenges: project.challenges || [],
                       date: project.date,
                       status: project.status,
-                      logo: project.logo,
                       demoUrl: project.liveUrl,
                       githubUrl: project.githubUrl,
                     }}

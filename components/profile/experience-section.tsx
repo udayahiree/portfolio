@@ -1,24 +1,12 @@
 "use client";
 
-import type { ComponentType, ReactNode } from "react";
 import { Briefcase } from "reicon-react";
-import { Button } from "@/components/ui/button";
 import { portfolioData } from "@/config/portfolio-data";
 import { useUiSounds } from "@/hooks/use-ui-sounds";
 
 export function ExperienceSection() {
   const { experiences } = portfolioData;
   const { playHover } = useUiSounds();
-
-  const renderTimelineLogo = (Logo: ComponentType | undefined, fallback: ReactNode) => (
-    <Button
-      variant="secondary"
-      size="icon"
-      className="w-10 h-10 rounded-xl relative z-[1] flex items-center justify-center p-1.5 transition-transform hover:scale-105 cursor-default overflow-hidden shadow-2xs [&_svg]:size-auto [&_svg]:max-w-full [&_svg]:max-h-full [&_img]:object-contain"
-    >
-      {Logo ? <Logo /> : fallback}
-    </Button>
-  );
 
   return (
     <section id="experience" aria-labelledby="experience-heading" className="flex flex-col w-full">
@@ -44,12 +32,11 @@ export function ExperienceSection() {
               className="flex gap-4 sm:gap-5 relative group pb-8 last:pb-1"
               onMouseEnter={playHover}
             >
-              {/* Timeline Connector & Badge Container */}
-              <div className="flex flex-col items-center flex-shrink-0 relative" aria-hidden="true">
-                {renderTimelineLogo(
-                  exp.logo,
-                  <Briefcase className="w-4 h-4 text-muted-foreground" />
-                )}
+              {/* Timeline Connector & Icon */}
+              <div className="flex flex-col items-center flex-shrink-0 relative w-8" aria-hidden="true">
+                <div className="w-8 h-8 flex items-center justify-center shrink-0 relative z-[1]">
+                  <Briefcase className="w-5 h-5 text-primary" />
+                </div>
 
                 {/* Seamless Continuous Line */}
                 {idx !== experiences.length - 1 && (
