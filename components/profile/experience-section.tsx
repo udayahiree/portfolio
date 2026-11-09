@@ -1,6 +1,6 @@
 "use client";
 
-import { Briefcase } from "reicon-react";
+import { Briefcase } from "kubai-icons-react";
 import { portfolioData } from "@/config/portfolio-data";
 import { useUiSounds } from "@/hooks/use-ui-sounds";
 
@@ -35,7 +35,7 @@ export function ExperienceSection() {
               {/* Timeline Connector & Icon */}
               <div className="flex flex-col items-center flex-shrink-0 relative w-8" aria-hidden="true">
                 <div className="w-8 h-8 flex items-center justify-center shrink-0 relative z-[1]">
-                  <Briefcase className="w-5 h-5 text-primary" />
+                  <Briefcase size={20} className="w-5 h-5 text-primary" />
                 </div>
 
                 {/* Seamless Continuous Line */}

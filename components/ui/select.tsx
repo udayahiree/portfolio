@@ -6,9 +6,9 @@ import { useRender } from "@base-ui/react/use-render";
 import { cva, type VariantProps } from "class-variance-authority";
 import {
   ChevronDownIcon,
-  ChevronsUpDownIcon,
+  ChevronDownIcon as ChevronsUpDownIcon,
   ChevronUpIcon,
-} from "lucide-react";
+} from "kubai-icons-react";
 import type * as React from "react";
 import { cn } from "@/lib/utils";
 

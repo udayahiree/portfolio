@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Volume2, VolumeX } from "lucide-react";
+import { Volume, VolumeOff } from "kubai-icons-react";
 import { useSoundMuted, setSoundMuted } from "@/components/ui/sound";
 import { useUiSounds } from "@/hooks/use-ui-sounds";
 import { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent } from "@/components/ui/tooltip";
@@ -49,9 +49,9 @@ export function SoundToggle({ className }: SoundToggleProps) {
               aria-pressed={!isMuted}
             >
               {isMuted ? (
-                <VolumeX className="h-5 w-5 text-muted-foreground transition-all" />
+                <VolumeOff size={20} className="text-muted-foreground transition-all" />
               ) : (
-                <Volume2 className="h-5 w-5 text-foreground transition-all" />
+                <Volume size={20} className="text-foreground transition-all" />
               )}
             </button>
           }

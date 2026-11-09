@@ -4,7 +4,7 @@ import React from "react";
 import { portfolioData } from "@/config/portfolio-data";
 import { useUiSounds } from "@/hooks/use-ui-sounds";
 import { toast } from "@/components/ui/toast";
-import { ArrowUpRight } from "reicon-react";
+import { ArrowUpRight } from "kubai-icons-react";
 
 export function Footer() {
   const { personal, socials } = portfolioData;
@@ -49,7 +49,7 @@ export function Footer() {
           className="hover:text-foreground transition-colors flex items-center gap-0.5"
         >
           <span>GitHub</span>
-          <ArrowUpRight className="w-3 h-3 opacity-60" />
+          <ArrowUpRight size={12} className="w-3 h-3 opacity-60" />
         </a>
         <a
           href={socials.linkedin}
@@ -60,7 +60,7 @@ export function Footer() {
           className="hover:text-foreground transition-colors flex items-center gap-0.5"
         >
           <span>LinkedIn</span>
-          <ArrowUpRight className="w-3 h-3 opacity-60" />
+          <ArrowUpRight size={12} className="w-3 h-3 opacity-60" />
         </a>
         <button
           onClick={handleCopyEmail}

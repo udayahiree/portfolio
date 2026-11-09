@@ -9,18 +9,18 @@ import {
   DrawerDescription,
 } from "@/components/ui/drawer";
 import {
-  X,
+  CircleX as X,
   ArrowUpRight,
   Code,
-  Check,
-  MagicStar,
-  AlertCircle,
+  CircleCheck as Check,
+  Sparkles as MagicStar,
+  CircleAlert as AlertCircle,
   Cpu,
-  Bolt,
+  WorkflowBolt as Bolt,
   Layers,
   Calendar,
   BookOpen,
-} from "reicon-react";
+} from "kubai-icons-react";
 import {
   ProjectStatusBadge,
   type ProjectStatus,

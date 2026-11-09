@@ -1,6 +1,6 @@
 import { cva, type VariantProps } from "class-variance-authority";
 import type * as React from "react";
-import { CircleAlert, TriangleAlert, Info, CircleCheck } from "lucide-react";
+import { CircleAlert, TriangleAlert, Info, CircleCheck } from "kubai-icons-react";
 import { cn } from "@/lib/utils";
 
 export type AlertTone = "error" | "warning" | "info" | "success";

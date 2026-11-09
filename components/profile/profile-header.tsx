@@ -2,8 +2,7 @@
 
 import Image from "next/image";
 import { portfolioData } from "@/config/portfolio-data";
-import { Link as LinkIcon, Envelope, Document } from "reicon-react";
-import { Download } from "lucide-react";
+import { Link as LinkIcon, Mail as Envelope, FileText as Document, Download } from "kubai-icons-react";
 import { Button } from "../ui/button";
 import { ThemeToggle } from "../common/theme-toggle";
 import { SoundToggle } from "../common/sound-toggle";
@@ -22,6 +21,7 @@ import { useScrollSpy } from "@/hooks/use-scroll-spy";
 import { motion } from "motion/react";
 
 import { useState, useEffect } from "react";
+import { SvgPhysicsBanner } from "./svg-physics-banner";
 
 const isRemoteUrl = (src: unknown): boolean =>
   typeof src === "string" && src.startsWith("http");
@@ -91,12 +91,12 @@ export function ProfileHeader() {
         </div>
       </motion.div>
 
-      {/* Cover Spacer (Preserves exact width & height with banner hidden) */}
-      <div className="h-32 sm:h-44 md:h-48 w-full bg-transparent relative" aria-hidden="true" />
+      {/* Pure SVG Interactive Physics Banner */}
+      <SvgPhysicsBanner />
 
       {/* Avatar & Actions Row */}
       <div className="px-4 sm:px-6 flex justify-between items-end relative z-10 -mt-10 sm:-mt-14 mb-3">
-        <div className="p-0.5 bg-background rounded-full [corner-shape:squircle] transition-transform duration-300 shadow-xs relative w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 overflow-hidden border border-border/70">
+        <div className="p-0.5 bg-background rounded-full [corner-shape:squircle] transition-transform duration-300 shadow-sm relative w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 overflow-hidden border-2 border-background ring-1 ring-border/70">
           <Image
             src={personal.avatar}
             alt={personal.name}
@@ -124,7 +124,7 @@ export function ProfileHeader() {
             onMouseEnter={playHover}
             onClick={playClick}
           >
-            <Document className="w-4 h-4 text-primary" />
+            <Document size={16} className="w-4 h-4 text-primary" />
             <span>Resume</span>
           </Button>
 
@@ -155,7 +155,7 @@ export function ProfileHeader() {
                     className="h-9 w-9 rounded-xl [corner-shape:squircle] cursor-pointer hover:bg-muted/70 text-foreground shadow-2xs"
                     onMouseEnter={playHover}
                   >
-                    <Download className="w-4 h-4 text-foreground/80" />
+                    <Download size={16} className="w-4 h-4 text-foreground/80" />
                   </Button>
                 }
               />
@@ -185,7 +185,7 @@ export function ProfileHeader() {
                     }}
                     aria-label="Copy email address"
                   >
-                    <Envelope className="w-4 h-4" />
+                    <Envelope size={16} className="w-4 h-4" />
                   </Button>
                 }
               />
@@ -241,6 +241,7 @@ export function ProfileHeader() {
           </address>
           <div className="flex items-center gap-1.5">
             <LinkIcon
+              size={16}
               className="w-4 h-4 text-muted-foreground"
               aria-hidden="true"
             />

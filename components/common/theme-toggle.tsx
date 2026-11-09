@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Moon, Sun } from "reicon-react";
+import { Moon, Sun } from "kubai-icons-react";
 import { useTheme } from "next-themes";
 import { useUiSounds } from "@/hooks/use-ui-sounds";
 
@@ -24,8 +24,8 @@ export function ThemeToggle() {
             }}
             aria-label="Toggle theme"
           >
-            <Sun className="h-5 w-5 rotate-0 scale-100 transition-all dark:-rotate-90 dark:hidden" />
-            <Moon className="h-5 w-5 hidden dark:block transition-all" />
+            <Sun size={20} className="h-5 w-5 rotate-0 scale-100 transition-all dark:-rotate-90 dark:hidden" />
+            <Moon size={20} className="h-5 w-5 hidden dark:block transition-all" />
           </button>
         } />
         <TooltipContent sideOffset={8}>

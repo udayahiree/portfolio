@@ -1,6 +1,6 @@
 "use client";
 
-import { Link2, Code, BookOpen, Layers, ArrowUpRight } from "reicon-react";
+import { Link2, Code, BookOpen, Layers, ArrowUpRight } from "kubai-icons-react";
 import { ProjectDrawer } from "@/components/profile/project-drawer";
 import { Button } from "@/components/ui/button";
 import { portfolioData } from "@/config/portfolio-data";

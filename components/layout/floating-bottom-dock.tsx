@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { useScrollSpy } from "@/hooks/use-scroll-spy";
 import { useUiSounds } from "@/hooks/use-ui-sounds";
 import { portfolioData } from "@/config/portfolio-data";
-import { Document } from "reicon-react";
+import { FileText as Document } from "kubai-icons-react";
 import { Verified } from "@/components/svgs/verified";
 import { SoundToggle } from "@/components/common/sound-toggle";
 import { ThemeToggle } from "@/components/common/theme-toggle";
@@ -174,7 +174,7 @@ export function FloatingBottomDock() {
                 onMouseEnter={playHover}
                 className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-muted/80 hover:bg-muted text-foreground font-medium text-xs transition-colors border border-border/70 dark:border-white/10 shadow-xs cursor-pointer group shrink-0"
               >
-                <Document className="w-3.5 h-3.5 text-primary group-hover:scale-110 transition-transform" />
+                <Document size={14} className="w-3.5 h-3.5 text-primary group-hover:scale-110 transition-transform" />
                 <span>Resume</span>
               </a>
 
