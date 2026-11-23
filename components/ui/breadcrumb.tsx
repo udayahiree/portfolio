@@ -2,7 +2,7 @@
 
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
-import { ChevronRight, MoreHorizontal } from "kubai-icons-react";
+import { ChevronRight, MoreHorizontal } from "lucide-react";
 import type * as React from "react";
 import { cn } from "@/lib/utils";
 

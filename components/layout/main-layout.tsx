@@ -1,5 +1,4 @@
 import { ReactNode } from "react";
-import { SpiderCorner } from "@/components/effects/spider-corner";
 import { FloatingBottomDock } from "@/components/layout/floating-bottom-dock";
 
 interface MainLayoutProps {
@@ -32,8 +31,6 @@ export function MainLayout({ children }: MainLayoutProps) {
         />
 
         <main className="flex-1 min-w-0 min-h-screen flex flex-col bg-background relative shadow-sm">
-          {/* Interactive Right-Corner Spider & Web Effect */}
-          <SpiderCorner />
           {children}
         </main>
       </div>

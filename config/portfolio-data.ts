@@ -11,7 +11,7 @@ export interface ProjectItem {
   id: string;
   title: string;
   description: string;
-  logo?: ComponentType;
+  logo?: ComponentType<{ className?: string }>;
   date?: string;
   status?: ProjectStatus;
   liveUrl?: string;
@@ -31,7 +31,7 @@ export interface ProjectItem {
 export interface ExperienceItem {
   role: string;
   company: string;
-  logo?: ComponentType;
+  logo?: ComponentType<{ className?: string }>;
   period: string;
   description?: string;
   skills: string[];
@@ -40,7 +40,7 @@ export interface ExperienceItem {
 export interface EducationItem {
   degree: string;
   institution: string;
-  logo?: ComponentType;
+  logo?: ComponentType<{ className?: string }>;
   period: string;
   description?: string;
   highlights?: string[];
@@ -59,7 +59,7 @@ export const portfolioData = {
     bio: "Frontend & Design Engineer specializing in React, Next.js, and UI design systems. I build fast, accessible web applications with polished micro-interactions.",
     location: "Pune, India",
     avatar: profile,
-    bannerImage: "https://i.pinimg.com/736x/7f/22/4e/7f224ed3ed50dc260e656ed18cb1b09e.jpg",
+    bannerImage: "https://images.pexels.com/photos/33240607/pexels-photo-33240607.jpeg",
     availabilityText: "Available for Q3/Q4 projects",
   },
 

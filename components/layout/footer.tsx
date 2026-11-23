@@ -4,7 +4,7 @@ import React from "react";
 import { portfolioData } from "@/config/portfolio-data";
 import { useUiSounds } from "@/hooks/use-ui-sounds";
 import { toast } from "@/components/ui/toast";
-import { ArrowUpRight } from "kubai-icons-react";
+import { ArrowUpRight } from "lucide-react";
 
 export function Footer() {
   const { personal, socials } = portfolioData;

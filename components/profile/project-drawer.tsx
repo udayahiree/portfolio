@@ -9,18 +9,17 @@ import {
   DrawerDescription,
 } from "@/components/ui/drawer";
 import {
-  CircleX as X,
+  X,
   ArrowUpRight,
   Code,
-  CircleCheck as Check,
+  Check,
   Sparkles as MagicStar,
   CircleAlert as AlertCircle,
   Cpu,
-  WorkflowBolt as Bolt,
+  Zap as Bolt,
   Layers,
   Calendar,
-  BookOpen,
-} from "kubai-icons-react";
+} from "lucide-react";
 import {
   ProjectStatusBadge,
   type ProjectStatus,
@@ -41,7 +40,7 @@ interface ProjectDrawerProps {
     challenges?: string[];
     date?: string;
     status?: ProjectStatus;
-    logo?: React.ComponentType;
+    logo?: React.ComponentType<{ className?: string }>;
     demoUrl?: string;
     githubUrl?: string;
   };
@@ -73,10 +72,8 @@ export function ProjectDrawer({ children, project }: ProjectDrawerProps) {
 
               {/* Title & Status Row */}
               <div className="flex items-center gap-3 pr-10 flex-wrap">
-                {project.id === "nmu-study-hub" ? (
-                  <BookOpen className="w-6 h-6 text-blue-500 shrink-0" />
-                ) : project.id === "uday-ui" ? (
-                  <Layers className="w-6 h-6 text-indigo-500 shrink-0" />
+                {project.logo ? (
+                  <project.logo className="w-6 h-6 object-contain shrink-0" />
                 ) : (
                   <Code className="w-6 h-6 text-primary shrink-0" />
                 )}

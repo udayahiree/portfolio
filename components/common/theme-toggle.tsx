@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Moon, Sun } from "kubai-icons-react";
+import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useUiSounds } from "@/hooks/use-ui-sounds";
 

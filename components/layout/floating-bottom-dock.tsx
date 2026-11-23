@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { useScrollSpy } from "@/hooks/use-scroll-spy";
 import { useUiSounds } from "@/hooks/use-ui-sounds";
 import { portfolioData } from "@/config/portfolio-data";
-import { FileText as Document } from "kubai-icons-react";
+import { FileText as Document } from "lucide-react";
 import { Verified } from "@/components/svgs/verified";
 import { SoundToggle } from "@/components/common/sound-toggle";
 import { ThemeToggle } from "@/components/common/theme-toggle";

@@ -1,6 +1,6 @@
 "use client";
 
-import { Link2, Code, BookOpen, Layers, ArrowUpRight } from "kubai-icons-react";
+import { Link2, Code, Layers, ArrowUpRight } from "lucide-react";
 import { ProjectDrawer } from "@/components/profile/project-drawer";
 import { Button } from "@/components/ui/button";
 import { portfolioData } from "@/config/portfolio-data";
@@ -51,6 +51,7 @@ export function ProjectsSection() {
                     status: project.status,
                     demoUrl: project.liveUrl,
                     githubUrl: project.githubUrl,
+                    logo: project.logo,
                   }}
                 >
                   <div
@@ -58,10 +59,8 @@ export function ProjectsSection() {
                     aria-label={`Open details for ${project.title}`}
                     className="w-8 h-8 flex items-center justify-center shrink-0 relative z-[1] cursor-pointer hover:opacity-80 transition-opacity"
                   >
-                    {project.id === "nmu-study-hub" ? (
-                      <BookOpen className="w-5 h-5 text-blue-500" />
-                    ) : project.id === "uday-ui" ? (
-                      <Layers className="w-5 h-5 text-indigo-500" />
+                    {project.logo ? (
+                      <project.logo className="w-6 h-6 object-contain transition-transform duration-200 group-hover:scale-110" />
                     ) : (
                       <Code className="w-5 h-5 text-primary" />
                     )}
@@ -93,6 +92,7 @@ export function ProjectsSection() {
                         status: project.status,
                         demoUrl: project.liveUrl,
                         githubUrl: project.githubUrl,
+                        logo: project.logo,
                       }}
                     >
                       <button
@@ -178,6 +178,7 @@ export function ProjectsSection() {
                       status: project.status,
                       demoUrl: project.liveUrl,
                       githubUrl: project.githubUrl,
+                      logo: project.logo,
                     }}
                   >
                     <Button

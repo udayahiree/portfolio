@@ -1,4 +1,4 @@
-import { Loader } from "kubai-icons-react";
+import { Loader2 as Loader } from "lucide-react";
 import type React from "react";
 import { cn } from "@/lib/utils";
 

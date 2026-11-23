@@ -1,6 +1,6 @@
 "use client";
 
-import { GraduationCap } from "kubai-icons-react";
+import { GraduationCap } from "lucide-react";
 import { portfolioData } from "@/config/portfolio-data";
 import { useUiSounds } from "@/hooks/use-ui-sounds";
 

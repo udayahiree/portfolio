@@ -4,8 +4,8 @@ import { DayPicker } from "@daypicker/react";
 import {
   ChevronLeftIcon,
   ChevronRightIcon,
-  ChevronDownIcon as ChevronsUpDownIcon,
-} from "kubai-icons-react";
+  ChevronsUpDown as ChevronsUpDownIcon,
+} from "lucide-react";
 import type * as React from "react";
 import { cn } from "@/lib/utils";
 

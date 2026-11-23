@@ -1,8 +1,9 @@
 "use client";
 
-import { Briefcase } from "kubai-icons-react";
+import { Briefcase } from "lucide-react";
 import { portfolioData } from "@/config/portfolio-data";
 import { useUiSounds } from "@/hooks/use-ui-sounds";
+import { AjalkarInfoLogo } from "@/components/svgs/ajalkar";
 
 export function ExperienceSection() {
   const { experiences } = portfolioData;
@@ -23,26 +24,32 @@ export function ExperienceSection() {
       {/* Experience Content */}
       <div className="px-4 sm:px-6 py-5 border-b border-border/40 pb-10">
         <div className="flex flex-col relative" role="list">
-          {experiences.map((exp, idx) => (
-            <article
-              key={idx}
-              role="listitem"
-              itemScope
-              itemType="https://schema.org/WorkExperience"
-              className="flex gap-4 sm:gap-5 relative group pb-8 last:pb-1"
-              onMouseEnter={playHover}
-            >
-              {/* Timeline Connector & Icon */}
-              <div className="flex flex-col items-center flex-shrink-0 relative w-8" aria-hidden="true">
-                <div className="w-8 h-8 flex items-center justify-center shrink-0 relative z-[1]">
-                  <Briefcase size={20} className="w-5 h-5 text-primary" />
-                </div>
+          {experiences.map((exp, idx) => {
+            const Logo = exp.logo || AjalkarInfoLogo;
+            return (
+              <article
+                key={idx}
+                role="listitem"
+                itemScope
+                itemType="https://schema.org/WorkExperience"
+                className="flex gap-4 sm:gap-5 relative group pb-8 last:pb-1"
+                onMouseEnter={playHover}
+              >
+                {/* Timeline Connector & Icon */}
+                <div className="flex flex-col items-center flex-shrink-0 relative w-8" aria-hidden="true">
+                  <div className="w-8 h-8 flex items-center justify-center shrink-0 relative z-[1]">
+                    {Logo ? (
+                      <Logo className="w-7 h-auto max-h-5 object-contain transition-transform duration-200 group-hover:scale-110" />
+                    ) : (
+                      <Briefcase size={20} className="w-5 h-5 text-primary" />
+                    )}
+                  </div>
 
-                {/* Seamless Continuous Line */}
-                {idx !== experiences.length - 1 && (
-                  <div className="w-[1.5px] bg-gradient-to-b from-border via-border/60 to-border/30 flex-1 my-1" />
-                )}
-              </div>
+                  {/* Seamless Continuous Line */}
+                  {idx !== experiences.length - 1 && (
+                    <div className="w-[1.5px] bg-gradient-to-b from-border via-border/60 to-border/30 flex-1 my-1" />
+                  )}
+                </div>
 
               {/* Content Block */}
               <div className="flex flex-col pt-0.5 w-full pb-1">
@@ -80,7 +87,8 @@ export function ExperienceSection() {
                 </ul>
               </div>
             </article>
-          ))}
+          );
+        })}
         </div>
       </div>
     </section>
