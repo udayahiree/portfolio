@@ -1,36 +1,62 @@
 "use client";
 
 import Image from "next/image";
+import { useState, useEffect } from "react";
 import { portfolioData } from "@/config/portfolio-data";
-import { Link as LinkIcon } from "lucide-react";
-import { Button } from "../ui/button";
+import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { ThemeToggle } from "../common/theme-toggle";
 import { SoundToggle } from "../common/sound-toggle";
+import { LayoutToggle } from "../common/layout-toggle";
 import { toast } from "@/components/ui/toast";
 import India from "../svgs/india";
 import { Verified } from "../svgs/verified";
-import {
-  TooltipProvider,
-  Tooltip,
-  TooltipTrigger,
-  TooltipContent,
-} from "@/components/ui/tooltip";
 import { Calligraph } from "calligraph";
 import { useUiSounds } from "@/hooks/use-ui-sounds";
-import { useScrollSpy } from "@/hooks/use-scroll-spy";
-import { motion } from "motion/react";
-
-import { useState, useEffect } from "react";
+import { usePortfolioLayout } from "@/context/layout-context";
 
 const isRemoteUrl = (src: unknown): boolean =>
   typeof src === "string" && src.startsWith("http");
 
-export function ProfileHeader() {
-  const { personal, socials } = portfolioData;
+export function TopUtilityBar() {
+  const { socials } = portfolioData;
   const { playHover, playClick } = useUiSounds();
-  const { isScrolled } = useScrollSpy();
 
-  // Fluid rotating titles for Calligraph animation
+  return (
+    <div className="w-full flex items-center justify-between px-4 sm:px-6 pt-5 pb-3">
+      <a
+        href={socials.github}
+        target="_blank"
+        rel="noreferrer"
+        onMouseEnter={playHover}
+        onClick={playClick}
+        aria-label="GitHub Profile @udayahiree"
+        className="flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors cursor-pointer group text-xs font-mono"
+      >
+        <span className="opacity-60 group-hover:opacity-100 transition-opacity">
+          @
+        </span>
+        <span className="font-medium">udayahiree</span>
+        <Verified className="w-3.5 h-3.5 shrink-0" />
+      </a>
+
+      <div className="flex items-center gap-0.5 sm:gap-1">
+        <LayoutToggle />
+        <SoundToggle />
+        <ThemeToggle />
+      </div>
+    </div>
+  );
+}
+
+export function ProfileIdentityBlock({
+  variant = "column",
+}: {
+  variant?: "column" | "sidebar";
+}) {
+  const { personal, socials, resume } = portfolioData;
+  const { playHover, playClick } = useUiSounds();
+  const [copied, setCopied] = useState(false);
+
   const titles = [
     personal.title,
     "Frontend Developer",
@@ -42,204 +68,304 @@ export function ProfileHeader() {
   useEffect(() => {
     const timer = setInterval(() => {
       setTitleIndex((prev) => (prev + 1) % titles.length);
-    }, 3200);
+    }, 3400);
     return () => clearInterval(timer);
   }, [titles.length]);
 
+  const handleCopyEmail = () => {
+    playClick();
+    if (typeof navigator !== "undefined" && navigator.clipboard) {
+      navigator.clipboard.writeText(socials.email);
+    }
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1800);
+    toast({
+      message: "Email copied to clipboard!",
+      description: socials.email,
+      state: "success",
+    });
+  };
+
+  const inlineLinkClass =
+    "text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground transition-colors cursor-pointer font-medium";
+
+  if (variant === "sidebar") {
+    return (
+      <aside className="flex flex-col gap-6 md:sticky md:top-10 md:self-start">
+        <div className="flex items-center gap-3">
+          <div
+            data-protected="true"
+            className="relative w-11 h-11 rounded-full overflow-hidden ring-1 ring-border/70 shrink-0 bg-muted"
+          >
+            <Image
+              src={personal.avatar}
+              alt={personal.name}
+              fill
+              priority
+              draggable={false}
+              unoptimized={isRemoteUrl(personal.avatar)}
+              sizes="44px"
+              className="object-cover select-none"
+            />
+          </div>
+          <div className="min-w-0">
+            <h1 className="font-semibold text-[16px] tracking-tight text-foreground flex items-center gap-1.5">
+              <span>{personal.name}</span>
+              <Verified className="w-4 h-4 shrink-0" />
+            </h1>
+            <button
+              type="button"
+              onMouseEnter={playHover}
+              onClick={() => {
+                playClick();
+                setTitleIndex((prev) => (prev + 1) % titles.length);
+              }}
+              className="text-muted-foreground text-xs font-medium hover:text-foreground transition-colors cursor-pointer text-left"
+              title="Click to cycle title"
+            >
+              <Calligraph initial animation="smooth" stagger={0.02}>
+                {titles[titleIndex]}
+              </Calligraph>
+            </button>
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-3.5 text-[14px] leading-relaxed text-muted-foreground">
+          <p>
+            I work between design and code, caring about the small details that
+            make React interfaces feel fast, clear, and responsive.
+          </p>
+          <p>
+            Currently building UI systems at{" "}
+            <span className="text-foreground font-medium">Ajalkar Infotech</span>{" "}
+            and maintaining{" "}
+            <a
+              href="https://udayui.vercel.app"
+              target="_blank"
+              rel="noreferrer"
+              onMouseEnter={playHover}
+              onClick={playClick}
+              className={inlineLinkClass}
+            >
+              UdayUI
+            </a>
+            .
+          </p>
+        </div>
+
+        <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+          <div
+            className="w-4 h-4 flex items-center justify-center [&>svg]:w-full [&>svg]:h-full"
+            aria-hidden="true"
+          >
+            <India />
+          </div>
+          <span>{personal.location}</span>
+        </div>
+
+        <nav
+          aria-label="Primary profile links"
+          className="flex flex-col gap-2.5 pt-2 border-t border-border/40 text-sm"
+        >
+          <button
+            type="button"
+            onClick={handleCopyEmail}
+            onMouseEnter={playHover}
+            className="flex items-center justify-between text-foreground/90 hover:text-foreground transition-colors cursor-pointer group text-left active:scale-[0.98]"
+          >
+            <span className="underline decoration-border underline-offset-4 group-hover:decoration-foreground transition-colors truncate">
+              {socials.email}
+            </span>
+            {copied ? (
+              <Check className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+            ) : (
+              <Copy className="w-3.5 h-3.5 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
+            )}
+          </button>
+
+          {[
+            { label: "GitHub", href: socials.github },
+            { label: "LinkedIn", href: socials.linkedin },
+            { label: "Resume", href: resume.docsUrl },
+            { label: "Framer", href: socials.framerCommunity },
+          ].map((item) => (
+            <a
+              key={item.label}
+              href={item.href}
+              target="_blank"
+              rel="noreferrer"
+              onMouseEnter={playHover}
+              onClick={playClick}
+              className="flex items-center justify-between text-foreground/85 hover:text-foreground transition-colors group"
+            >
+              <span className="font-medium">{item.label}</span>
+              <ArrowUpRight className="w-3.5 h-3.5 text-muted-foreground group-hover:text-foreground group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-150" />
+            </a>
+          ))}
+        </nav>
+      </aside>
+    );
+  }
+
   return (
-    <header
-      role="banner"
-      className="flex flex-col border-b border-border/40 pb-5"
-    >
-      {/* Top Bar (Sticky with smooth scroll collapse) */}
-      <motion.div
-        animate={
-          isScrolled
-            ? { y: -56, opacity: 0, pointerEvents: "none" }
-            : { y: 0, opacity: 1, pointerEvents: "auto" }
-        }
-        transition={{ duration: 0.28, ease: "easeInOut" }}
-        className="sticky top-0 z-30 bg-background/80 backdrop-blur-xl border-b border-border/40 flex items-center justify-between px-4 sm:px-6 py-3 transition-colors"
-      >
-        {/* First Div: Logo */}
-        <div className="flex items-center">
+    <header role="banner" className="flex flex-col px-4 sm:px-6 pt-6 pb-8">
+      {/* Compact Editorial Identity Row */}
+      <div className="flex items-center justify-between gap-4 mb-6">
+        <div className="flex items-center gap-3.5">
+          <div
+            data-protected="true"
+            className="relative w-12 h-12 rounded-full overflow-hidden ring-1 ring-border/70 shrink-0 bg-muted shadow-2xs"
+          >
+            <Image
+              src={personal.avatar}
+              alt={personal.name}
+              fill
+              priority
+              draggable={false}
+              unoptimized={isRemoteUrl(personal.avatar)}
+              sizes="48px"
+              className="object-cover select-none"
+            />
+          </div>
+
+          <div className="flex flex-col">
+            <h1 className="font-semibold text-lg sm:text-[19px] tracking-tight text-foreground flex items-center gap-1.5 leading-snug">
+              <Calligraph initial animation="smooth" stagger={0.03}>
+                {personal.name}
+              </Calligraph>
+              <Verified className="w-[18px] h-[18px] shrink-0" />
+            </h1>
+            <div className="flex items-center gap-2 text-sm text-muted-foreground">
+              <button
+                type="button"
+                className="hover:text-foreground cursor-pointer select-none transition-colors text-left"
+                onMouseEnter={playHover}
+                onClick={() => {
+                  playClick();
+                  setTitleIndex((prev) => (prev + 1) % titles.length);
+                }}
+                title="Click to cycle title"
+              >
+                <Calligraph initial animation="smooth" stagger={0.02}>
+                  {titles[titleIndex]}
+                </Calligraph>
+              </button>
+              <span className="text-border" aria-hidden="true">
+                ·
+              </span>
+              <address className="not-italic inline-flex items-center gap-1.5 text-xs sm:text-[13px] text-muted-foreground">
+                <span
+                  className="w-3.5 h-3.5 inline-flex items-center justify-center [&>svg]:w-full [&>svg]:h-full"
+                  aria-hidden="true"
+                >
+                  <India />
+                </span>
+                <span>{personal.location}</span>
+              </address>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Editorial Bio & Inline Links */}
+      <div className="flex flex-col gap-4 text-[15px] leading-[1.68] text-muted-foreground max-w-[60ch]">
+        <p>
+          I work between design and code, and I care most about the small
+          details that make an interface feel right. Focused on production React
+          products, accessible UI primitives, and crisp micro-interactions.
+        </p>
+
+        <p>
+          Currently building frontend systems at{" "}
+          <span className="text-foreground font-medium">Ajalkar Infotech</span>{" "}
+          and shaping{" "}
+          <a
+            href="https://udayui.vercel.app"
+            target="_blank"
+            rel="noreferrer"
+            onMouseEnter={playHover}
+            onClick={playClick}
+            className={inlineLinkClass}
+          >
+            UdayUI
+          </a>
+          , alongside open-source tools and AI design workflows.
+        </p>
+
+        <p>
+          Reach out on{" "}
+          <a
+            href={socials.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            onMouseEnter={playHover}
+            onClick={playClick}
+            className={inlineLinkClass}
+          >
+            LinkedIn
+          </a>
+          , email me at{" "}
+          <button
+            type="button"
+            onClick={handleCopyEmail}
+            onMouseEnter={playHover}
+            className={`${inlineLinkClass} inline-flex items-center gap-1 active:scale-[0.98]`}
+            title="Copy email address"
+          >
+            <span>{socials.email}</span>
+            {copied && <Check className="w-3.5 h-3.5 text-emerald-500" />}
+          </button>
+          , or view my{" "}
+          <a
+            href={resume.docsUrl}
+            target="_blank"
+            rel="noreferrer"
+            onMouseEnter={playHover}
+            onClick={playClick}
+            className={inlineLinkClass}
+          >
+            Resume
+          </a>
+          .
+        </p>
+
+        <p className="text-sm pt-0.5">
+          See more of my work on{" "}
           <a
             href={socials.github}
             target="_blank"
             rel="noreferrer"
             onMouseEnter={playHover}
             onClick={playClick}
-            aria-label="GitHub Profile @udayahire2"
-            className="flex items-center gap-2 text-foreground hover:opacity-85 transition-opacity cursor-pointer group"
+            className={inlineLinkClass}
           >
-            
-            <div className="flex items-center gap-0.5 font-semibold text-sm sm:text-base leading-none">
-              <span className="font-mono text-muted-foreground group-hover:text-foreground transition-colors font-medium">
-                @
-              </span>
-              <span className="font-mono">udayahire2</span>
-              <Verified className="w-4 h-4 shrink-0 ml-0.5" />
-            </div>
-          </a>
-        </div>
-
-        {/* Second Div: Sound & Theme Toggles */}
-        <div className="flex items-center gap-1.5 sm:gap-2">
-          <SoundToggle />
-          <ThemeToggle />
-        </div>
-      </motion.div>
-
-      {/* Profile Cover Banner Image */}
-      <div className="h-36 sm:h-48 md:h-52 w-full relative overflow-hidden select-none [mask-image:linear-gradient(to_bottom,black_50%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_50%,transparent_100%)]">
-        <Image
-          src={personal.bannerImage}
-          alt={`${personal.name} Cover Banner`}
-          fill
-          priority
-          unoptimized={isRemoteUrl(personal.bannerImage)}
-          sizes="(max-width: 768px) 100vw, 672px"
-          className="object-cover"
-        />
-
-        {/* Bottom Masking Gradient */}
-        <div
-          className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-background via-background/40 to-transparent pointer-events-none z-[1]"
-          aria-hidden="true"
-        />
-      </div>
-
-      {/* Avatar & Actions Row */}
-      <div className="px-4 sm:px-6 flex justify-between items-end relative z-10 -mt-10 sm:-mt-14 mb-3">
-        <div className="p-0.5 bg-background rounded-full [corner-shape:squircle] transition-transform duration-300 shadow-sm relative w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 overflow-hidden border-2 border-background ring-1 ring-border/70">
-          <Image
-            src={personal.avatar}
-            alt={personal.name}
-            fill
-            priority
-            unoptimized={isRemoteUrl(personal.avatar)}
-            sizes="(max-width: 640px) 80px, 112px"
-            className="rounded-full [corner-shape:squircle] object-cover"
-          />
-        </div>
-
-        <div className="flex items-center gap-2 pb-1">
-          <Button
-            variant="outline"
-            size="sm"
-            render={
-              <a
-                href={portfolioData.resume.docsUrl}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Open Resume in Google Docs"
-              />
-            }
-            className="h-9 px-3.5 gap-1.5 font-semibold text-xs sm:text-sm rounded-xl [corner-shape:squircle] border-border/80 hover:bg-muted/70 hover:text-foreground cursor-pointer transition-all shadow-2xs"
+            GitHub
+          </a>{" "}
+          and{" "}
+          <a
+            href={socials.framerCommunity}
+            target="_blank"
+            rel="noreferrer"
             onMouseEnter={playHover}
             onClick={playClick}
+            className={inlineLinkClass}
           >
-            <span>Resume</span>
-          </Button>
-
-          <TooltipProvider delay={200}>
-            
-
-            <Tooltip>
-              <TooltipTrigger
-                render={
-                  <Button
-                    variant="outline"
-                    size="icon"
-                    className="h-9 w-9 rounded-xl [corner-shape:squircle] cursor-pointer hover:bg-muted/70 shadow-2xs"
-                    onMouseEnter={playHover}
-                    onClick={() => {
-                      playClick();
-                      if (typeof navigator !== "undefined" && navigator.clipboard) {
-                        navigator.clipboard.writeText(socials.email);
-                      }
-                      toast({
-                        message: "Email copied to clipboard!",
-                        description: socials.email,
-                        state: "success",
-                      });
-                    }}
-                    aria-label="Copy email address"
-                  >
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="-1.2903225806451613 -1.2903225806451613 18.580645161290324 18.580645161290324" width="96" height="96" fill="none"><defs><mask id="xmailcolor5393FF-g2" maskUnits="userSpaceOnUse" x="-2" y="-2" width="20" height="20"><rect x="-2" y="-2" width="20" height="20" fill="#fff"></rect><g><path d="M1 7C1 5.143 1 3.964 1.732 3.232C2.464 2.5 3.643 2.5 5.5 2.5L10.5 2.5C12.357 2.5 13.536 2.5 14.268 3.232C15 3.964 15 5.143 15 7L15 9C15 10.857 15 12.036 14.268 12.768C13.536 13.5 12.357 13.5 10.5 13.5L5.5 13.5C3.643 13.5 2.464 13.5 1.732 12.768C1 12.036 1 10.857 1 9Z" fill="#000" stroke="#000" stroke-width="2" stroke-linejoin="round"></path></g></mask><clipPath id="xmailcolor5393FF-c3" clipPathUnits="userSpaceOnUse"><path d="M-0.75 -0.75A8.75 8.75 0 1 1 16.75 -0.75A8.75 8.75 0 1 1 -0.75 -0.75Z"></path></clipPath></defs><g><g mask="url(#xmailcolor5393FF-g2)"><g><path d="M3.5 5.8C3.5 5.057 3.5 4.586 3.793 4.293C4.086 4 4.557 4 5.3 4L10.7 4C11.443 4 11.914 4 12.207 4.293C12.5 4.586 12.5 5.057 12.5 5.8L12.5 10.2C12.5 10.943 12.5 11.414 12.207 11.707C11.914 12 11.443 12 10.7 12L5.3 12C4.557 12 4.086 12 3.793 11.707C3.5 11.414 3.5 10.943 3.5 10.2Z" fill="#BAD4FF"></path></g></g><g mask="url(#xmailcolor5393FF-g2)"><g><path d="M5.5 5.875C5.5 5.53 5.78 5.25 6.125 5.25L9.875 5.25C10.22 5.25 10.5 5.53 10.5 5.875L10.5 5.875C10.5 6.22 10.22 6.5 9.875 6.5L6.125 6.5C5.78 6.5 5.5 6.22 5.5 5.875Z" fill="currentColor"></path></g></g><g><path d="M1 7C1 5.143 1 3.964 1.732 3.232C2.464 2.5 3.643 2.5 5.5 2.5L10.5 2.5C12.357 2.5 13.536 2.5 14.268 3.232C15 3.964 15 5.143 15 7L15 9C15 10.857 15 12.036 14.268 12.768C13.536 13.5 12.357 13.5 10.5 13.5L5.5 13.5C3.643 13.5 2.464 13.5 1.732 12.768C1 12.036 1 10.857 1 9Z" fill="#BAD4FF"></path></g><g><g clip-path="url(#xmailcolor5393FF-c3)"><path d="M1 7C1 5.143 1 3.964 1.732 3.232C2.464 2.5 3.643 2.5 5.5 2.5L10.5 2.5C12.357 2.5 13.536 2.5 14.268 3.232C15 3.964 15 5.143 15 7L15 9C15 10.857 15 12.036 14.268 12.768C13.536 13.5 12.357 13.5 10.5 13.5L5.5 13.5C3.643 13.5 2.464 13.5 1.732 12.768C1 12.036 1 10.857 1 9Z" fill="currentColor"></path></g></g></g></svg>
-                  </Button>
-                }
-              />
-              <TooltipContent side="bottom" sideOffset={8}>
-                Copy Email
-              </TooltipContent>
-            </Tooltip>
-          </TooltipProvider>
-        </div>
-      </div>
-
-      {/* Profile Info */}
-      <div className="px-4 sm:px-6 flex flex-col gap-3.5">
-        <div>
-          <h1 className="font-extrabold text-2xl sm:text-3xl tracking-tight text-foreground flex items-center gap-2">
-            <Calligraph initial animation="smooth" stagger={0.03}>
-              {personal.name}
-            </Calligraph>
-            <Verified className="w-5 h-5 md:w-6 md:h-6 flex-shrink-0" />
-          </h1>
-          <div className="text-muted-foreground text-sm sm:text-base font-medium flex items-center gap-2 mt-1 min-h-[26px]">
-            <span
-              className="text-foreground/90 cursor-pointer select-none hover:opacity-80 transition-opacity flex items-center gap-1.5"
-              onMouseEnter={playHover}
-              onClick={() => {
-                playClick();
-                setTitleIndex((prev) => (prev + 1) % titles.length);
-              }}
-              title="Click to cycle title"
-            >
-              <Calligraph initial animation="smooth" stagger={0.02}>
-                {titles[titleIndex]}
-              </Calligraph>
-            </span>
-          </div>
-        </div>
-
-        <p className="text-sm sm:text-[15px] leading-relaxed max-w-xl text-foreground/90">
-          {personal.bio}
+            Framer
+          </a>
+          .
         </p>
-
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-neutral-500 pt-1">
-          <address className="not-italic flex items-center gap-1.5">
-            <div
-              className="w-[18px] h-[18px] flex items-center justify-center [&>svg]:w-full [&>svg]:h-full"
-              aria-hidden="true"
-            >
-              <India />
-            </div>
-            <span className="font-medium text-foreground/80">
-              {personal.location}
-            </span>
-          </address>
-          <div className="flex items-center gap-1.5">
-            <LinkIcon
-              size={16}
-              className="w-4 h-4 text-muted-foreground"
-              aria-hidden="true"
-            />
-            <a
-              href={socials.github}
-              target="_blank"
-              rel="noreferrer"
-              className="text-blue-500 hover:underline"
-              aria-label={`GitHub profile: ${socials.github}`}
-              onMouseEnter={playHover}
-              onClick={playClick}
-            >
-              {socials.github.replace("https://", "")}
-            </a>
-          </div>
-        </div>
       </div>
     </header>
+  );
+}
+
+export function ProfileHeader() {
+  const { layoutMode } = usePortfolioLayout();
+
+  return (
+    <>
+      <TopUtilityBar />
+      {layoutMode === "column" && <ProfileIdentityBlock variant="column" />}
+    </>
   );
 }

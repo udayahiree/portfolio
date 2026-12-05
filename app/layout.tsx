@@ -3,9 +3,9 @@ import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import { MainLayout } from "@/components/layout/main-layout";
 import { ThemeProvider } from "@/components/common/theme-provider";
 import { SmoothScroll } from "@/components/common/smooth-scroll";
-import { DitherBackground } from "@/components/layout/dither-background";
 import { SoundEffects } from "@/components/ui/sound";
 import { Toasts } from "@/components/ui/toast";
+import { AssetGuard } from "@/components/common/asset-guard";
 import "./globals.css";
 
 const sansFont = Plus_Jakarta_Sans({
@@ -89,6 +89,10 @@ export const metadata: Metadata = {
     shortcut: "/profile.png",
     apple: "/profile.png",
   },
+  other: {
+    copyright: "© 2026 Uday Ahire. All Rights Reserved.",
+    robots: "noai, noimageai",
+  },
 };
 
 const jsonLd = {
@@ -120,7 +124,13 @@ const jsonLd = {
     "Design Systems",
     "Micro-Interactions",
     "Frontend Architecture"
-  ]
+  ],
+  copyrightHolder: {
+    "@type": "Person",
+    name: "Uday Ahire"
+  },
+  copyrightYear: 2026,
+  license: "https://udayahire.vercel.app/"
 };
 
 export default function RootLayout({
@@ -145,12 +155,10 @@ export default function RootLayout({
       </head>
       <body className="relative">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+          <AssetGuard />
           <SoundEffects>
             {/* Global Stacked Toast Notifications */}
             <Toasts position="bottom-center" />
-
-            {/* Ambient Interactive Dither Wave Background */}
-            <DitherBackground />
 
             <SmoothScroll>
               <MainLayout>{children}</MainLayout>

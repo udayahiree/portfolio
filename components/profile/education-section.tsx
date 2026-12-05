@@ -4,86 +4,89 @@ import { GraduationCap } from "lucide-react";
 import { portfolioData } from "@/config/portfolio-data";
 import { useUiSounds } from "@/hooks/use-ui-sounds";
 
-export function EducationSection() {
+export function EducationSection({
+  compact = false,
+}: {
+  compact?: boolean;
+}) {
   const { education } = portfolioData;
   const { playHover } = useUiSounds();
 
   return (
-    <section id="education" aria-labelledby="education-heading" className="flex flex-col w-full">
-      {/* Education Header */}
-      <div className="sticky top-0 z-20 scroll-mt-14">
-        <div className="absolute inset-0 bg-background/80 backdrop-blur-xl [mask-image:linear-gradient(to_bottom,black_60%,transparent)]" />
-        <div className="relative px-4 sm:px-6 py-4 flex items-center">
-          <h2 id="education-heading" className="font-semibold text-lg sm:text-xl tracking-tight text-foreground">
-            Education
-          </h2>
-        </div>
+    <section
+      id="education"
+      aria-labelledby="education-heading"
+      className={`flex flex-col w-full border-t border-border/40 ${
+        compact ? "py-6" : "px-4 sm:px-6 py-8"
+      }`}
+    >
+      <div className="mb-5">
+        <h2
+          id="education-heading"
+          className="font-semibold text-[15px] tracking-tight text-foreground"
+        >
+          Education
+        </h2>
       </div>
 
-      {/* Education Content */}
-      <div className="px-4 sm:px-6 py-5 border-b border-border/40 pb-10">
-        <div className="flex flex-col relative" role="list">
-          {education.map((edu, idx) => (
+      <div className="flex flex-col divide-y divide-border/35" role="list">
+        {education.map((edu, idx) => {
+          const Logo = edu.logo;
+          return (
             <article
               key={idx}
               role="listitem"
               itemScope
               itemType="https://schema.org/EducationalOccupationalCredential"
-              className="flex gap-4 sm:gap-5 relative group pb-8 last:pb-1"
+              className="py-4 first:pt-0 last:pb-0 flex gap-3.5 group"
               onMouseEnter={playHover}
             >
-              {/* Timeline Connector & Icon */}
-              <div className="flex flex-col items-center flex-shrink-0 relative w-8" aria-hidden="true">
-                <div className="w-8 h-8 flex items-center justify-center shrink-0 relative z-[1]">
-                  <GraduationCap size={20} className="w-5 h-5 text-emerald-500 dark:text-emerald-400" />
-                </div>
-
-                {/* Seamless Continuous Line */}
-                {idx !== education.length - 1 && (
-                  <div className="w-[1.5px] bg-gradient-to-b from-border via-border/60 to-border/30 flex-1 my-1" />
+              <div
+                className="w-8 h-8 rounded-lg bg-muted/40 border border-border/50 flex items-center justify-center shrink-0 mt-0.5"
+                aria-hidden="true"
+              >
+                {Logo ? (
+                  <Logo className="w-5 h-5 object-contain" />
+                ) : (
+                  <GraduationCap
+                    size={16}
+                    className="w-4 h-4 text-emerald-500 dark:text-emerald-400"
+                  />
                 )}
               </div>
 
-              {/* Content Block */}
-              <div className="flex flex-col pt-0.5 w-full pb-1">
-                <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1 sm:gap-0">
-                  <h3 itemProp="credentialCategory" className="font-semibold text-base sm:text-[17px] tracking-tight text-foreground group-hover:text-primary transition-colors">
+              <div className="flex flex-col w-full min-w-0">
+                <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-0.5">
+                  <h3
+                    itemProp="credentialCategory"
+                    className="font-medium text-[15px] tracking-tight text-foreground"
+                  >
                     {edu.degree}
                   </h3>
-                  <time className="text-muted-foreground/80 font-mono text-xs">
+                  <time className="text-muted-foreground/80 font-mono text-xs tabular-nums shrink-0">
                     {edu.period}
                   </time>
                 </div>
 
-                <div className="flex items-center gap-2 mt-0.5">
-                  <span itemProp="recognizedBy" className="text-foreground/80 text-sm font-medium">
-                    {edu.institution}
-                  </span>
-                </div>
+                <span
+                  itemProp="recognizedBy"
+                  className="text-muted-foreground text-xs sm:text-sm mt-0.5"
+                >
+                  {edu.institution}
+                </span>
 
                 {edu.description && (
-                  <p itemProp="description" className="mt-2 text-sm leading-relaxed text-muted-foreground max-w-lg">
+                  <p
+                    itemProp="description"
+                    className="mt-2 text-sm leading-relaxed text-muted-foreground"
+                  >
                     {edu.description}
                   </p>
                 )}
-
-                {edu.highlights && edu.highlights.length > 0 && (
-                  <ul aria-label={`Coursework highlights for ${edu.degree}`} className="flex flex-wrap gap-1.5 mt-3 list-none p-0">
-                    {edu.highlights.map((item) => (
-                      <li
-                        key={item}
-                        className="bg-muted/40 hover:bg-muted/70 text-foreground/80 px-2.5 py-0.5 rounded-md border border-border/40 text-xs font-medium transition-colors cursor-default"
-                        onMouseEnter={playHover}
-                      >
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                )}
               </div>
             </article>
-          ))}
-        </div>
+          );
+        })}
       </div>
     </section>
   );

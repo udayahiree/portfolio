@@ -9,68 +9,99 @@ export const UdayUI = ({
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      xmlnsXlink="http://www.w3.org/1999/xlink"
-      viewBox="0 0 39 39"
+      viewBox="0 0 256 256"
       fill="none"
       {...(className ? { className } : { width, height })}
       {...props}
     >
-        <g id="Repeat group 2_inner" data-figma-trr="r10u1.7-0f">
-          <path
-            d="M19.275 12.4001C19.3148 13.54 20.2938 14.4615 21.3668 14.0747C22.1303 13.7994 22.8424 13.3846 23.4644 12.8453C24.6115 11.8508 25.383 10.4933 25.6505 8.99899C25.9181 7.50466 25.6654 5.96378 24.9346 4.63315C24.2039 3.30253 23.0392 2.26253 21.6346 1.68648C20.2301 1.11043 18.6705 1.03313 17.2159 1.46747C15.7613 1.9018 14.4994 2.82153 13.6407 4.07337C12.7819 5.32522 12.3781 6.83355 12.4966 8.34701C12.5608 9.16778 12.7765 9.96317 13.1269 10.6952C13.6193 11.724 14.9634 11.7553 15.7921 10.9717C17.0839 9.75004 19.213 10.6232 19.275 12.4001Z"
-            fill="url(#paint0_linear_449_80)"
-          />
-        </g>
-        <use
-          xlinkHref="#Repeat%20group%202_inner"
-          transform="translate(14.8865 -7.58505) rotate(36)"
+      <defs>
+        <clipPath id="udx-logo-clip">
+          <rect x="8" y="8" width="240" height="240" rx="56" />
+        </clipPath>
+        <linearGradient id="udx-logo-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#27272A" />
+          <stop offset="48%" stopColor="#18181B" />
+          <stop offset="100%" stopColor="#09090B" />
+        </linearGradient>
+        <radialGradient id="udx-logo-glow-tl" cx="22%" cy="16%" r="72%">
+          <stop offset="0%" stopColor="#52525B" stopOpacity="0.45" />
+          <stop offset="100%" stopColor="#27272A" stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id="udx-logo-glow-br" cx="84%" cy="86%" r="58%">
+          <stop offset="0%" stopColor="#000000" stopOpacity="0.55" />
+          <stop offset="100%" stopColor="#09090B" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id="udx-logo-sweep" x1="22%" y1="78%" x2="78%" y2="26%">
+          <stop offset="0%" stopColor="#A1A1AA" />
+          <stop offset="30%" stopColor="#D4D4D8" />
+          <stop offset="68%" stopColor="#F4F4F5" />
+          <stop offset="100%" stopColor="#FFFFFF" />
+        </linearGradient>
+        <radialGradient id="udx-logo-shadow" cx="50%" cy="35%" r="58%">
+          <stop offset="0%" stopColor="#09090B" stopOpacity="0.42" />
+          <stop offset="100%" stopColor="#09090B" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id="udx-logo-pillar" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#FFFFFF" />
+          <stop offset="100%" stopColor="#E4E4E7" />
+        </linearGradient>
+      </defs>
+
+      <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#udx-logo-bg)" />
+
+      <g clipPath="url(#udx-logo-clip)">
+        <circle cx="54" cy="42" r="160" fill="url(#udx-logo-glow-tl)" />
+        <circle cx="210" cy="214" r="142" fill="url(#udx-logo-glow-br)" />
+        <circle cx="158" cy="100" r="112" fill="#FFFFFF" fillOpacity="0.05" />
+
+        <rect
+          x="20"
+          y="20"
+          width="216"
+          height="216"
+          rx="46"
+          stroke="rgba(255,255,255,0.16)"
+          strokeWidth="2.5"
         />
-        <use
-          xlinkHref="#Repeat%20group%202_inner"
-          transform="translate(31.3883 -4.97142) rotate(72)"
+
+        <path
+          d="M78 128 V 134 C 78 192 178 192 178 134 V 76"
+          stroke="url(#udx-logo-sweep)"
+          strokeWidth="36"
+          strokeLinecap="round"
         />
-        <use
-          xlinkHref="#Repeat%20group%202_inner"
-          transform="translate(43.2023 6.84257) rotate(108)"
+
+        <circle cx="82" cy="150" r="18" fill="url(#udx-logo-shadow)" />
+
+        <rect
+          x="60"
+          y="58"
+          width="36"
+          height="90"
+          rx="18"
+          fill="url(#udx-logo-pillar)"
         />
-        <use
-          xlinkHref="#Repeat%20group%202_inner"
-          transform="translate(45.8159 23.3444) rotate(144)"
+        <rect
+          x="60.75"
+          y="58.75"
+          width="34.5"
+          height="88.5"
+          rx="17.25"
+          stroke="rgba(255,255,255,0.65)"
+          strokeWidth="1.5"
         />
-        <use
-          xlinkHref="#Repeat%20group%202_inner"
-          transform="translate(38.2309 38.2309) rotate(-180)"
-        />
-        <use
-          xlinkHref="#Repeat%20group%202_inner"
-          transform="translate(23.3444 45.8159) rotate(-144)"
-        />
-        <use
-          xlinkHref="#Repeat%20group%202_inner"
-          transform="translate(6.84258 43.2023) rotate(-108)"
-        />
-        <use
-          xlinkHref="#Repeat%20group%202_inner"
-          transform="translate(-4.97142 31.3883) rotate(-72)"
-        />
-        <use
-          xlinkHref="#Repeat%20group%202_inner"
-          transform="translate(-7.58505 14.8865) rotate(-36)"
-        />
-        <defs>
-          <linearGradient
-            id="paint0_linear_449_80"
-            x1="19.1154"
-            y1="1.18994"
-            x2="19.1154"
-            y2="14.4681"
-            gradientUnits="userSpaceOnUse"
-          >
-            <stop stopColor="#F0F9FF" />
-            <stop offset="1" stopColor="#075985" />
-          </linearGradient>
-        </defs>
-      </svg>
+      </g>
+
+      <rect
+        x="9"
+        y="9"
+        width="238"
+        height="238"
+        rx="55"
+        stroke="rgba(255,255,255,0.22)"
+        strokeWidth="2"
+      />
+    </svg>
   );
 };
 

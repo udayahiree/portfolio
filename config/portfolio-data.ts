@@ -3,6 +3,7 @@ import type { ComponentType } from "react";
 import { AjalkarInfoLogo } from "@/components/svgs/ajalkar";
 import { UdayUI } from "@/components/svgs/udayui";
 import { NMULogo } from "@/components/svgs/nmu";
+import { SvgLogoIllustrator } from "@/components/svgs/svg-logo-illustrator";
 import { NMUUniversityLogo } from "@/components/svgs/nmu-university";
 import { SSVPSLogo } from "@/components/svgs/ssvps";
 export type ProjectStatus = "working" | "complete";
@@ -14,6 +15,7 @@ export interface ProjectItem {
   logo?: ComponentType<{ className?: string }>;
   date?: string;
   status?: ProjectStatus;
+  hidden?: boolean;
   liveUrl?: string;
   githubUrl?: string;
   tags: string[];
@@ -66,7 +68,7 @@ export const portfolioData = {
   socials: {
     email: "udayahire16@gmail.com",
     linkedin: "https://www.linkedin.com/in/uday-ahire-0855b22b4/",
-    github: "https://github.com/udayahire2",
+    github: "https://github.com/udayahiree",
     framerCommunity: "https://www.framer.com/@udayahire2/",
   },
 
@@ -110,6 +112,7 @@ export const portfolioData = {
       logo: NMULogo,
       date: "2025",
       status: "working",
+      hidden: true,
       description:
         "Centralized academic resource hub for engineering students to quickly access curriculum notes, syllabus archives, and previous-year question papers.",
       githubUrl: "https://github.com/udayahire2/sass",
@@ -152,6 +155,33 @@ export const portfolioData = {
       techStack: ["React", "TypeScript", "Tailwind CSS", "Next.js"],
       architecture: "Modular design tokens using CSS variables, with Framer Motion for animation.",
       challenges: ["Keeping bundle size small while preserving smooth animations"],
+    },
+    {
+      id: "svg-logo-illustrator",
+      title: "SVG Logo Illustrator",
+      logo: SvgLogoIllustrator,
+      date: "2026",
+      status: "complete",
+      description:
+        "AI agent skill and showcase web app for synthesizing modern, illustrative SVG brand marks and app icons with a one-click CLI install pill and 3-row marquee.",
+      githubUrl: "https://gitlab.com/udayahire16/svg-logo-illustrator",
+      tags: ["React", "TypeScript", "Tailwind CSS", "Vite", "AI Skill"],
+      problem:
+        "Generic icon sets and template logos lack brand character, and hand-crafting layered gradient SVG marks takes significant iteration.",
+      solution:
+        "Created a reusable AI agent skill and interactive showcase featuring a one-click CLI install pill (npx skills add) and a 3-row marquee of original SVG brand marks.",
+      features: [
+        "One-click CLI install command (npx skills add)",
+        "3-row infinite marquee of original synthesized SVG brand marks",
+        "Squircle-framed, layered gradient, and tactile glass SVG aesthetics",
+        "Responsive showcase built with React 19, Vite 8, and Tailwind CSS v4",
+      ],
+      techStack: ["React", "TypeScript", "Tailwind CSS", "Vite"],
+      architecture:
+        "Static Vite + React 19 single-page showcase with Tailwind CSS v4 and Lucide icons.",
+      challenges: [
+        "Keeping complex multi-gradient SVGs crisp and lightweight across sizes",
+      ],
     },
   ] as ProjectItem[],
 
