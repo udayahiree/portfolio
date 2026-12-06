@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
+  <defs>
+    <clipPath id="r09-clip">
+      <path d="M8 64 C8 33 33 8 64 8 H192 C223 8 248 33 248 64 V168 L168 248 H64 C33 248 8 223 8 192 Z" />
+    </clipPath>
+    <linearGradient id="r09-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+    <linearGradient id="r09-curl" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFC" />
+      <stop offset="100%" stop-color="#CBD5E1" />
+    </linearGradient>
+  </defs>
+  <!-- Peeled sticker body -->
+  <g clip-path="url(#r09-clip)">
+    <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#r09-bg)" />
+    <path d="M74 132 L112 170 L186 92" stroke="#FFFFFF" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M168 248 C172 198 198 172 248 168 L168 248 Z" fill="#0F172A" fill-opacity="0.16" />
+  </g>
+  <!-- Curled flap -->
+  <path d="M168 248 C176 198 198 176 248 168 C222 196 196 222 168 248 Z" fill="url(#r09-curl)" />
+</svg>

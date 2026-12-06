@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
+  <defs>
+    <clipPath id="r01-clip"><rect x="8" y="8" width="240" height="240" rx="56" /></clipPath>
+    <linearGradient id="r01-base" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF6B4A" />
+      <stop offset="55%" stop-color="#F598B6" />
+      <stop offset="100%" stop-color="#6C9DF2" />
+    </linearGradient>
+    <radialGradient id="r01-amber" cx="26%" cy="22%" r="68%">
+      <stop offset="0%" stop-color="#FFA63E" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#FF6B4A" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="r01-sky" cx="82%" cy="78%" r="66%">
+      <stop offset="0%" stop-color="#6C9DF2" stop-opacity="0.92" />
+      <stop offset="100%" stop-color="#F598B6" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#r01-base)" />
+  <g clip-path="url(#r01-clip)">
+    <circle cx="68" cy="58" r="150" fill="url(#r01-amber)" />
+    <circle cx="204" cy="194" r="145" fill="url(#r01-sky)" />
+    <!-- Sculpted asymmetric sunburst/aperture crest -->
+    <path
+      d="M128 62 V102 M128 154 V194 M62 128 H102 M154 128 H194 M81 81 L109 109 M147 147 L175 175 M175 81 L147 109 M109 147 L81 175"
+      stroke="#FFFFFF"
+      stroke-width="14"
+      stroke-linecap="round"
+    />
+    <circle cx="128" cy="128" r="16" fill="#FFFFFF" />
+  </g>
+  <rect x="9" y="9" width="238" height="238" rx="55" stroke="rgba(255,255,255,0.28)" stroke-width="2" />
+</svg>

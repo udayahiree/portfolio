@@ -1,4 +1,4 @@
-import type { SVGProps } from "react";
+import { useId, type SVGProps } from "react";
 
 export const UdayUI = ({
   className,
@@ -6,6 +6,15 @@ export const UdayUI = ({
   height = "32",
   ...props
 }: SVGProps<SVGSVGElement> = {}) => {
+  const uid = useId();
+  const clipId = `${uid}-clip`;
+  const bgId = `${uid}-bg`;
+  const glowTlId = `${uid}-glow-tl`;
+  const glowBrId = `${uid}-glow-br`;
+  const sweepId = `${uid}-sweep`;
+  const shadowId = `${uid}-shadow`;
+  const pillarId = `${uid}-pillar`;
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -15,43 +24,43 @@ export const UdayUI = ({
       {...props}
     >
       <defs>
-        <clipPath id="udx-logo-clip">
+        <clipPath id={clipId}>
           <rect x="8" y="8" width="240" height="240" rx="56" />
         </clipPath>
-        <linearGradient id="udx-logo-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+        <linearGradient id={bgId} x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor="#27272A" />
           <stop offset="48%" stopColor="#18181B" />
           <stop offset="100%" stopColor="#09090B" />
         </linearGradient>
-        <radialGradient id="udx-logo-glow-tl" cx="22%" cy="16%" r="72%">
+        <radialGradient id={glowTlId} cx="22%" cy="16%" r="72%">
           <stop offset="0%" stopColor="#52525B" stopOpacity="0.45" />
           <stop offset="100%" stopColor="#27272A" stopOpacity="0" />
         </radialGradient>
-        <radialGradient id="udx-logo-glow-br" cx="84%" cy="86%" r="58%">
+        <radialGradient id={glowBrId} cx="84%" cy="86%" r="58%">
           <stop offset="0%" stopColor="#000000" stopOpacity="0.55" />
           <stop offset="100%" stopColor="#09090B" stopOpacity="0" />
         </radialGradient>
-        <linearGradient id="udx-logo-sweep" x1="22%" y1="78%" x2="78%" y2="26%">
+        <linearGradient id={sweepId} x1="22%" y1="78%" x2="78%" y2="26%">
           <stop offset="0%" stopColor="#A1A1AA" />
           <stop offset="30%" stopColor="#D4D4D8" />
           <stop offset="68%" stopColor="#F4F4F5" />
           <stop offset="100%" stopColor="#FFFFFF" />
         </linearGradient>
-        <radialGradient id="udx-logo-shadow" cx="50%" cy="35%" r="58%">
+        <radialGradient id={shadowId} cx="50%" cy="35%" r="58%">
           <stop offset="0%" stopColor="#09090B" stopOpacity="0.42" />
           <stop offset="100%" stopColor="#09090B" stopOpacity="0" />
         </radialGradient>
-        <linearGradient id="udx-logo-pillar" x1="0%" y1="0%" x2="100%" y2="100%">
+        <linearGradient id={pillarId} x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor="#FFFFFF" />
           <stop offset="100%" stopColor="#E4E4E7" />
         </linearGradient>
       </defs>
 
-      <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#udx-logo-bg)" />
+      <rect x="8" y="8" width="240" height="240" rx="56" fill={`url(#${bgId})`} />
 
-      <g clipPath="url(#udx-logo-clip)">
-        <circle cx="54" cy="42" r="160" fill="url(#udx-logo-glow-tl)" />
-        <circle cx="210" cy="214" r="142" fill="url(#udx-logo-glow-br)" />
+      <g clipPath={`url(#${clipId})`}>
+        <circle cx="54" cy="42" r="160" fill={`url(#${glowTlId})`} />
+        <circle cx="210" cy="214" r="142" fill={`url(#${glowBrId})`} />
         <circle cx="158" cy="100" r="112" fill="#FFFFFF" fillOpacity="0.05" />
 
         <rect
@@ -66,12 +75,12 @@ export const UdayUI = ({
 
         <path
           d="M78 128 V 134 C 78 192 178 192 178 134 V 76"
-          stroke="url(#udx-logo-sweep)"
+          stroke={`url(#${sweepId})`}
           strokeWidth="36"
           strokeLinecap="round"
         />
 
-        <circle cx="82" cy="150" r="18" fill="url(#udx-logo-shadow)" />
+        <circle cx="82" cy="150" r="18" fill={`url(#${shadowId})`} />
 
         <rect
           x="60"
@@ -79,7 +88,7 @@ export const UdayUI = ({
           width="36"
           height="90"
           rx="18"
-          fill="url(#udx-logo-pillar)"
+          fill={`url(#${pillarId})`}
         />
         <rect
           x="60.75"

@@ -10,7 +10,6 @@ import { LayoutToggle } from "../common/layout-toggle";
 import { toast } from "@/components/ui/toast";
 import India from "../svgs/india";
 import { Verified } from "../svgs/verified";
-import { Calligraph } from "calligraph";
 import { useUiSounds } from "@/hooks/use-ui-sounds";
 import { usePortfolioLayout } from "@/context/layout-context";
 
@@ -58,10 +57,10 @@ export function ProfileIdentityBlock({
   const [copied, setCopied] = useState(false);
 
   const titles = [
-    personal.title,
     "Frontend Developer",
-    "Creative Technologist",
-    "UI Systems Engineer",
+    "Full Stack Developer",
+    "Product Builder",
+    "Web Designer",
   ];
   const [titleIndex, setTitleIndex] = useState(0);
 
@@ -123,9 +122,12 @@ export function ProfileIdentityBlock({
               className="text-muted-foreground text-xs font-medium hover:text-foreground transition-colors cursor-pointer text-left"
               title="Click to cycle title"
             >
-              <Calligraph initial animation="smooth" stagger={0.02}>
+              <span
+                key={titleIndex}
+                className="inline-block animate-in fade-in duration-300"
+              >
                 {titles[titleIndex]}
-              </Calligraph>
+              </span>
             </button>
           </div>
         </div>
@@ -230,9 +232,7 @@ export function ProfileIdentityBlock({
 
           <div className="flex flex-col">
             <h1 className="font-semibold text-lg sm:text-[19px] tracking-tight text-foreground flex items-center gap-1.5 leading-snug">
-              <Calligraph initial animation="smooth" stagger={0.03}>
-                {personal.name}
-              </Calligraph>
+              <span>{personal.name}</span>
               <Verified className="w-[18px] h-[18px] shrink-0" />
             </h1>
             <div className="flex items-center gap-2 text-sm text-muted-foreground">
@@ -246,9 +246,12 @@ export function ProfileIdentityBlock({
                 }}
                 title="Click to cycle title"
               >
-                <Calligraph initial animation="smooth" stagger={0.02}>
+                <span
+                  key={titleIndex}
+                  className="inline-block animate-in fade-in duration-300"
+                >
                   {titles[titleIndex]}
-                </Calligraph>
+                </span>
               </button>
               <span className="text-border" aria-hidden="true">
                 ·

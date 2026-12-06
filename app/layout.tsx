@@ -81,14 +81,6 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  icons: {
-    icon: [
-      { url: "/profile.png", type: "image/png" },
-      { url: "/favicon.ico", type: "image/x-icon" },
-    ],
-    shortcut: "/profile.png",
-    apple: "/profile.png",
-  },
   other: {
     copyright: "© 2026 Uday Ahire. All Rights Reserved.",
     robots: "noai, noimageai",
@@ -145,9 +137,6 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        <link rel="icon" href="/profile.png" type="image/png" sizes="any" />
-        <link rel="shortcut icon" href="/profile.png" type="image/png" />
-        <link rel="apple-touch-icon" href="/profile.png" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

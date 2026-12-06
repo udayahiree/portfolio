@@ -29,18 +29,17 @@ export function EducationSection({
         </h2>
       </div>
 
-      <div className="flex flex-col divide-y divide-border/35" role="list">
+      <ul className="flex flex-col divide-y divide-border/35 list-none p-0 m-0">
         {education.map((edu, idx) => {
           const Logo = edu.logo;
           return (
-            <article
-              key={idx}
-              role="listitem"
-              itemScope
-              itemType="https://schema.org/EducationalOccupationalCredential"
-              className="py-4 first:pt-0 last:pb-0 flex gap-3.5 group"
-              onMouseEnter={playHover}
-            >
+            <li key={idx} className="py-4 first:pt-0 last:pb-0">
+              <article
+                itemScope
+                itemType="https://schema.org/EducationalOccupationalCredential"
+                className="flex gap-3.5 group"
+                onMouseEnter={playHover}
+              >
               <div
                 className="w-8 h-8 rounded-lg bg-muted/40 border border-border/50 flex items-center justify-center shrink-0 mt-0.5"
                 aria-hidden="true"
@@ -63,7 +62,7 @@ export function EducationSection({
                   >
                     {edu.degree}
                   </h3>
-                  <time className="text-muted-foreground/80 font-mono text-xs tabular-nums shrink-0">
+                  <time className="text-muted-foreground font-mono text-xs tabular-nums shrink-0">
                     {edu.period}
                   </time>
                 </div>
@@ -84,10 +83,11 @@ export function EducationSection({
                   </p>
                 )}
               </div>
-            </article>
+              </article>
+            </li>
           );
         })}
-      </div>
+      </ul>
     </section>
   );
 }

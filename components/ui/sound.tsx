@@ -8,215 +8,351 @@ import { cn } from '@/lib/utils'
 
 const STORAGE_KEY = 'kobra-sound-muted'
 const VOLUME_KEY = 'kobra-sound-volume'
-const DEFAULT_VOLUME = 0.5
+const DEFAULT_VOLUME = 0.45
+
+let lastGlobalCueAt = 0
+
+export function getLastGlobalCueAt() {
+  return lastGlobalCueAt
+}
 
 const PATCH = {
   name: 'kobra-ui',
   sounds: {
-
     tap: {
-      source: { type: 'sine', frequency: 1300, fm: { ratio: 0.5, depth: 100 } },
-      envelope: { attack: 0, decay: 0.015, sustain: 0, release: 0.005 },
-      gain: 0.2,
+      layers: [
+        {
+          source: { type: 'sine', frequency: { start: 210, end: 75 } },
+          filter: { type: 'lowpass', frequency: 900 },
+          envelope: { attack: 0.001, decay: 0.024 },
+          gain: 0.22,
+        },
+        {
+          source: { type: 'noise', color: 'pink' },
+          filter: { type: 'bandpass', frequency: 1650, resonance: 1.8 },
+          envelope: { attack: 0, decay: 0.008 },
+          gain: 0.12,
+        },
+      ],
     },
     select: {
-      source: { type: 'triangle', frequency: { start: 900, end: 780 } },
-      envelope: { attack: 0.001, decay: 0.055 },
-      gain: 0.26,
+      layers: [
+        {
+          source: { type: 'sine', frequency: { start: 520, end: 340 } },
+          filter: {
+            type: 'lowpass',
+            frequency: 1400,
+            envelope: { attack: 0, peak: 2400, decay: 0.018 },
+          },
+          envelope: { attack: 0.001, decay: 0.028 },
+          gain: 0.16,
+        },
+        {
+          source: { type: 'noise', color: 'pink' },
+          filter: { type: 'bandpass', frequency: 2100, resonance: 2.2 },
+          envelope: { attack: 0, decay: 0.006 },
+          gain: 0.07,
+        },
+      ],
     },
     toggleOn: {
-      source: { type: 'sine', frequency: { start: 520, end: 880 } },
-      envelope: { attack: 0.002, decay: 0.085 },
-      gain: 0.3,
+      layers: [
+        {
+          source: { type: 'sine', frequency: { start: 380, end: 580 } },
+          filter: { type: 'lowpass', frequency: 1800 },
+          envelope: { attack: 0.001, decay: 0.042 },
+          gain: 0.16,
+        },
+        {
+          source: { type: 'noise', color: 'pink' },
+          filter: { type: 'bandpass', frequency: 2200, resonance: 2 },
+          envelope: { attack: 0, decay: 0.007 },
+          gain: 0.08,
+        },
+        {
+          source: { type: 'wavetable', harmonics: [1, 0.35, 0.12], frequency: 784 },
+          envelope: { attack: 0.002, decay: 0.055 },
+          delay: 0.018,
+          gain: 0.07,
+        },
+      ],
     },
     toggleOff: {
-      source: { type: 'sine', frequency: { start: 780, end: 420 } },
-      envelope: { attack: 0.002, decay: 0.085 },
-      gain: 0.28,
+      layers: [
+        {
+          source: { type: 'sine', frequency: { start: 460, end: 260 } },
+          filter: { type: 'lowpass', frequency: 1400 },
+          envelope: { attack: 0.001, decay: 0.038 },
+          gain: 0.15,
+        },
+        {
+          source: { type: 'noise', color: 'brown' },
+          filter: { type: 'bandpass', frequency: 1300, resonance: 1.5 },
+          envelope: { attack: 0, decay: 0.007 },
+          gain: 0.07,
+        },
+      ],
     },
-
     open: {
-      source: { type: 'triangle', frequency: { start: 320, end: 620 } },
-      filter: { type: 'lowpass', frequency: 2600 },
-      envelope: { attack: 0.006, decay: 0.13 },
-      gain: 0.24,
+      layers: [
+        {
+          source: { type: 'noise', color: 'pink' },
+          filter: {
+            type: 'bandpass',
+            frequency: 420,
+            resonance: 1.2,
+            envelope: { attack: 0.01, peak: 1450, decay: 0.09 },
+          },
+          envelope: { attack: 0.008, decay: 0.095 },
+          gain: 0.12,
+        },
+        {
+          source: {
+            type: 'wavetable',
+            harmonics: [1, 0.25, 0.08],
+            frequency: { start: 330, end: 495 },
+          },
+          filter: { type: 'lowpass', frequency: 1600 },
+          envelope: { attack: 0.006, decay: 0.085 },
+          gain: 0.09,
+        },
+      ],
+      effects: [{ type: 'reverb', decay: 0.28, damping: 0.75, roomSize: 0.4, mix: 0.16 }],
     },
     close: {
-      source: { type: 'triangle', frequency: { start: 560, end: 300 } },
-      filter: { type: 'lowpass', frequency: 2200 },
-      envelope: { attack: 0.004, decay: 0.11 },
-      gain: 0.22,
+      layers: [
+        {
+          source: { type: 'noise', color: 'pink' },
+          filter: {
+            type: 'bandpass',
+            frequency: 950,
+            resonance: 1.2,
+            envelope: { attack: 0, peak: 1100, decay: 0.075 },
+          },
+          envelope: { attack: 0.004, decay: 0.08 },
+          gain: 0.1,
+        },
+        {
+          source: { type: 'sine', frequency: { start: 440, end: 260 } },
+          filter: { type: 'lowpass', frequency: 1200 },
+          envelope: { attack: 0.003, decay: 0.07 },
+          gain: 0.09,
+        },
+      ],
+      effects: [{ type: 'reverb', decay: 0.22, damping: 0.8, roomSize: 0.35, mix: 0.12 }],
     },
     tick: {
-      source: { type: 'square', frequency: 1400 },
-      filter: { type: 'lowpass', frequency: 3000 },
-      envelope: { decay: 0.014 },
+      source: { type: 'noise', color: 'pink' },
+      filter: { type: 'bandpass', frequency: 2400, resonance: 3.2 },
+      envelope: { attack: 0, decay: 0.008 },
       gain: 0.1,
     },
-
     sliderTick: {
       layers: [
         {
-          source: { type: 'noise', color: 'white' },
-          filter: { type: 'bandpass', frequency: 3000, resonance: 4 },
-          envelope: { attack: 0, decay: 0.02, sustain: 0, release: 0.006 },
-          gain: 0.19,
+          source: { type: 'noise', color: 'pink' },
+          filter: { type: 'bandpass', frequency: 2600, resonance: 3.5 },
+          envelope: { attack: 0, decay: 0.009 },
+          gain: 0.11,
         },
         {
-          source: { type: 'sine', frequency: 700 },
-          envelope: { attack: 0, decay: 0.012, sustain: 0, release: 0.004 },
-          gain: 0.09,
+          source: { type: 'sine', frequency: { start: 580, end: 420 } },
+          envelope: { attack: 0, decay: 0.009 },
+          gain: 0.06,
         },
       ],
     },
     destructive: {
       layers: [
         {
-          source: { type: 'triangle', frequency: { start: 300, end: 170 } },
-          filter: { type: 'lowpass', frequency: 1400 },
-          envelope: { attack: 0.002, decay: 0.12 },
-          gain: 0.32,
+          source: { type: 'sine', frequency: { start: 210, end: 95 } },
+          filter: { type: 'lowpass', frequency: 800 },
+          envelope: { attack: 0.002, decay: 0.09 },
+          gain: 0.2,
         },
         {
           source: { type: 'noise', color: 'brown' },
-          filter: { type: 'bandpass', frequency: 700, resonance: 1.1 },
-          envelope: { decay: 0.05 },
-          gain: 0.06,
+          filter: { type: 'bandpass', frequency: 520, resonance: 1.2 },
+          envelope: { attack: 0, decay: 0.035 },
+          gain: 0.08,
         },
       ],
     },
     key: {
       layers: [
         {
-          source: { type: 'sine', frequency: { start: 1000, end: 900 } },
-          envelope: { attack: 0.001, decay: 0.028 },
+          source: { type: 'sine', frequency: { start: 340, end: 140 } },
+          envelope: { attack: 0, decay: 0.018 },
           gain: 0.14,
         },
         {
-          source: { type: 'noise', color: 'white' },
-          filter: { type: 'bandpass', frequency: 3200, resonance: 2 },
-          envelope: { decay: 0.01 },
-          gain: 0.035,
+          source: { type: 'noise', color: 'pink' },
+          filter: { type: 'bandpass', frequency: 2200, resonance: 1.8 },
+          envelope: { attack: 0, decay: 0.007 },
+          gain: 0.06,
         },
       ],
     },
-
     success: {
       layers: [
         {
-          source: { type: 'triangle', frequency: 784 },
+          source: { type: 'wavetable', harmonics: [1, 0.28, 0.08, 0.02], frequency: 523.25 },
+          filter: {
+            type: 'lowpass',
+            frequency: 2200,
+            envelope: { attack: 0, peak: 3400, decay: 0.06 },
+          },
           envelope: { attack: 0.004, decay: 0.16 },
-          gain: 0.22,
+          gain: 0.15,
         },
         {
-          source: { type: 'triangle', frequency: 1175 },
+          source: { type: 'wavetable', harmonics: [1, 0.28, 0.08, 0.02], frequency: 783.99 },
+          filter: {
+            type: 'lowpass',
+            frequency: 2400,
+            envelope: { attack: 0, peak: 3800, decay: 0.08 },
+          },
           envelope: { attack: 0.004, decay: 0.22 },
-          gain: 0.18,
-          delay: 0.075,
+          gain: 0.14,
+          delay: 0.07,
         },
       ],
+      effects: [{ type: 'reverb', decay: 0.38, damping: 0.72, roomSize: 0.5, mix: 0.18 }],
     },
     error: {
       layers: [
         {
-          source: { type: 'triangle', frequency: 300 },
-          filter: { type: 'lowpass', frequency: 1200 },
-          envelope: { attack: 0.003, decay: 0.13 },
-          gain: 0.26,
-        },
-        {
-          source: { type: 'triangle', frequency: 224 },
-          filter: { type: 'lowpass', frequency: 1000 },
-          envelope: { attack: 0.003, decay: 0.2 },
-          gain: 0.24,
-          delay: 0.09,
-        },
-      ],
-    },
-
-    warning: {
-      layers: [
-        {
-          source: { type: 'triangle', frequency: 622 },
-          filter: { type: 'lowpass', frequency: 2800 },
-          envelope: { attack: 0.003, decay: 0.14 },
-          gain: 0.2,
-        },
-        {
-          source: { type: 'triangle', frequency: 622 },
-          filter: { type: 'lowpass', frequency: 2800 },
-          envelope: { attack: 0.003, decay: 0.18 },
+          source: { type: 'wavetable', harmonics: [1, 0.35, 0.1], frequency: 246.94 },
+          filter: { type: 'lowpass', frequency: 900 },
+          envelope: { attack: 0.003, decay: 0.1 },
           gain: 0.17,
+        },
+        {
+          source: { type: 'wavetable', harmonics: [1, 0.35, 0.1], frequency: 196.0 },
+          filter: { type: 'lowpass', frequency: 750 },
+          envelope: { attack: 0.003, decay: 0.15 },
+          gain: 0.16,
           delay: 0.085,
         },
       ],
     },
-
+    warning: {
+      layers: [
+        {
+          source: { type: 'wavetable', harmonics: [1, 0.25, 0.06], frequency: 440 },
+          filter: { type: 'lowpass', frequency: 1600 },
+          envelope: { attack: 0.004, decay: 0.11 },
+          gain: 0.13,
+        },
+        {
+          source: { type: 'wavetable', harmonics: [1, 0.25, 0.06], frequency: 440 },
+          filter: { type: 'lowpass', frequency: 1600 },
+          envelope: { attack: 0.004, decay: 0.14 },
+          gain: 0.11,
+          delay: 0.09,
+        },
+      ],
+    },
     copy: {
       layers: [
         {
-          source: { type: 'sine', frequency: 1200 },
-          envelope: { attack: 0, decay: 0.015, sustain: 0, release: 0.006 },
-          gain: 0.16,
+          source: { type: 'sine', frequency: { start: 880, end: 660 } },
+          envelope: { attack: 0, decay: 0.014 },
+          gain: 0.11,
         },
         {
-          source: { type: 'sine', frequency: 1400 },
-          envelope: { attack: 0, decay: 0.015, sustain: 0, release: 0.006 },
-          delay: 0.04,
-          gain: 0.14,
+          source: { type: 'wavetable', harmonics: [1, 0.2], frequency: 1046.5 },
+          filter: { type: 'lowpass', frequency: 2400 },
+          envelope: { attack: 0.002, decay: 0.045 },
+          delay: 0.038,
+          gain: 0.1,
         },
       ],
     },
-
     notification: {
       layers: [
         {
-          source: { type: 'triangle', frequency: 523 },
-          envelope: { attack: 0.008, decay: 0.3, sustain: 0.03, release: 0.12 },
-          gain: 0.14,
+          source: { type: 'wavetable', harmonics: [1, 0.3, 0.1, 0.03], frequency: 523.25 },
+          filter: { type: 'lowpass', frequency: 1900 },
+          envelope: { attack: 0.008, decay: 0.26, sustain: 0.02, release: 0.1 },
+          gain: 0.12,
         },
         {
-          source: { type: 'triangle', frequency: 784 },
-          envelope: { attack: 0.008, decay: 0.25, sustain: 0.02, release: 0.1 },
-          delay: 0.12,
-          gain: 0.12,
+          source: { type: 'wavetable', harmonics: [1, 0.25, 0.08], frequency: 659.25 },
+          filter: { type: 'lowpass', frequency: 2100 },
+          envelope: { attack: 0.008, decay: 0.24, sustain: 0.02, release: 0.1 },
+          delay: 0.1,
+          gain: 0.1,
+        },
+      ],
+      effects: [{ type: 'reverb', decay: 0.45, damping: 0.75, roomSize: 0.55, mix: 0.2 }],
+    },
+    swoosh: {
+      layers: [
+        {
+          source: { type: 'noise', color: 'pink' },
+          filter: {
+            type: 'bandpass',
+            frequency: 380,
+            resonance: 1.4,
+            envelope: { attack: 0.02, peak: 1600, decay: 0.12 },
+          },
+          envelope: { attack: 0.012, decay: 0.14 },
+          gain: 0.13,
+        },
+        {
+          source: {
+            type: 'wavetable',
+            harmonics: [1, 0.2],
+            frequency: { start: 392, end: 523.25 },
+          },
+          filter: { type: 'lowpass', frequency: 1500 },
+          envelope: { attack: 0.01, decay: 0.12 },
+          gain: 0.08,
+        },
+      ],
+      effects: [{ type: 'reverb', decay: 0.35, damping: 0.75, roomSize: 0.45, mix: 0.18 }],
+    },
+    chirp: {
+      layers: [
+        {
+          source: { type: 'noise', color: 'pink' },
+          filter: { type: 'bandpass', frequency: 1500, resonance: 1.6 },
+          envelope: { attack: 0, decay: 0.016 },
+          gain: 0.09,
+        },
+        {
+          source: { type: 'sine', frequency: { start: 680, end: 480 } },
+          envelope: { attack: 0, decay: 0.02 },
+          gain: 0.07,
         },
       ],
     },
-
-    swoosh: {
-      source: { type: 'sine', frequency: { start: 300, end: 2000 } },
-      envelope: { attack: 0.008, decay: 0.12, sustain: 0, release: 0.04 },
-      gain: 0.12,
-    },
-
-    chirp: {
-      source: { type: 'sine', frequency: { start: 1200, end: 1500 } },
-      envelope: { attack: 0, decay: 0.03, sustain: 0, release: 0.01 },
-      gain: 0.08,
-    },
-
     command: {
       layers: [
         {
-          source: { type: 'triangle', frequency: { start: 1046, end: 784 } },
-          envelope: { attack: 0.001, decay: 0.075 },
-          gain: 0.2,
+          source: {
+            type: 'wavetable',
+            harmonics: [1, 0.25, 0.05],
+            frequency: { start: 698.46, end: 587.33 },
+          },
+          filter: { type: 'lowpass', frequency: 2000 },
+          envelope: { attack: 0.001, decay: 0.05 },
+          gain: 0.13,
         },
         {
-          source: { type: 'sine', frequency: 1568 },
-          envelope: { attack: 0.001, decay: 0.045 },
-          gain: 0.06,
-          delay: 0.018,
+          source: { type: 'noise', color: 'pink' },
+          filter: { type: 'bandpass', frequency: 2000, resonance: 2 },
+          envelope: { attack: 0, decay: 0.007 },
+          gain: 0.05,
         },
       ],
     },
-
     blocked: {
-      source: { type: 'sine', frequency: 180 },
-      filter: { type: 'lowpass', frequency: 700 },
-      envelope: { attack: 0.004, decay: 0.06 },
-      gain: 0.16,
+      source: { type: 'sine', frequency: { start: 150, end: 95 } },
+      filter: { type: 'lowpass', frequency: 450 },
+      envelope: { attack: 0.002, decay: 0.045 },
+      gain: 0.12,
     },
   },
 } as const satisfies SoundPatch
@@ -226,28 +362,25 @@ export type SoundName = keyof (typeof PATCH)['sounds']
 type Cue = { sound: SoundName; detune?: number; velocity?: number }
 
 const JITTER: Record<SoundName, number> = {
-  tap: 26,
-  select: 22,
-  toggleOn: 14,
-  toggleOff: 14,
-  open: 10,
-  close: 10,
-  tick: 18,
-  sliderTick: 10,
-  key: 20,
-  destructive: 12,
-  blocked: 30,
-  chirp: 24,
-  command: 8,
-
-  copy: 6,
-
-  notification: 3,
-  swoosh: 14,
-
-  success: 5,
-  error: 5,
-  warning: 5,
+  tap: 8,
+  select: 8,
+  toggleOn: 5,
+  toggleOff: 5,
+  open: 4,
+  close: 4,
+  tick: 10,
+  sliderTick: 6,
+  key: 10,
+  destructive: 5,
+  blocked: 8,
+  chirp: 8,
+  command: 4,
+  copy: 3,
+  notification: 2,
+  swoosh: 4,
+  success: 2,
+  error: 2,
+  warning: 2,
 }
 
 function jitter(cents: number) {
@@ -255,10 +388,10 @@ function jitter(cents: number) {
 }
 
 function play(patch: { play: (name: string, opts?: object) => unknown }, cue: Cue) {
+  lastGlobalCueAt = Date.now()
   patch.play(cue.sound, {
     detune: (cue.detune ?? 0) + jitter(JITTER[cue.sound]),
-
-    velocity: (cue.velocity ?? 1) * (0.9 + Math.random() * 0.1),
+    velocity: (cue.velocity ?? 1) * (0.94 + Math.random() * 0.06),
   })
 }
 

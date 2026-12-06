@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
+  <defs>
+    <clipPath id="r04-clip"><rect x="8" y="8" width="240" height="240" rx="56" /></clipPath>
+    <linearGradient id="r04-sky" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7CC4FF" />
+      <stop offset="100%" stop-color="#3B82F6" />
+    </linearGradient>
+    <linearGradient id="r04-cobalt" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#1D4ED8" />
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="#FFFFFF" />
+  <g clip-path="url(#r04-clip)">
+    <path d="M42 108 V84 C42 56 58 42 86 42 H146 C152 42 155 46 153 52 L139 95 C132 116 116 127 94 123 L48 115 C44 114 42 112 42 108 Z" fill="url(#r04-sky)" stroke="rgba(255,255,255,0.38)" stroke-width="2" />
+    <path d="M167 48 C169 44 173 42 178 43 C200 48 214 64 214 90 V142 C214 148 210 151 204 149 L172 140 C154 135 147 118 153 96 L167 48 Z" fill="url(#r04-cobalt)" stroke="rgba(255,255,255,0.32)" stroke-width="2" />
+    <path d="M42 132 C42 127 46 124 51 125 L96 135 C118 140 128 156 124 180 L118 206 C117 211 113 214 107 214 H86 C58 214 42 198 42 170 V132 Z" fill="url(#r04-cobalt)" stroke="rgba(255,255,255,0.32)" stroke-width="2" />
+    <path d="M133 206 L142 172 C147 154 162 146 182 152 L207 159 C212 161 214 164 214 169 C214 196 198 214 170 214 H140 C134 214 131 211 133 206 Z" fill="url(#r04-sky)" stroke="rgba(255,255,255,0.38)" stroke-width="2" />
+  </g>
+  <rect x="9" y="9" width="238" height="238" rx="55" stroke="rgba(15,23,42,0.08)" stroke-width="2" />
+</svg>

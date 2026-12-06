@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
+  <defs>
+    <clipPath id="nmu-squircle">
+      <rect x="8" y="8" width="240" height="240" rx="56" />
+    </clipPath>
+    <linearGradient id="nmu-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="48%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#1E3A8A" />
+    </linearGradient>
+    <radialGradient id="nmu-sheen" cx="24%" cy="18%" r="70%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#2563EB" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="nmu-paper" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#F1F5F9" />
+    </linearGradient>
+    <linearGradient id="nmu-pocket" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE047" />
+      <stop offset="55%" stop-color="#FBBF24" />
+      <stop offset="100%" stop-color="#D97706" />
+    </linearGradient>
+    <linearGradient id="nmu-ribbon" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFBEB" />
+      <stop offset="100%" stop-color="#FDE68A" />
+    </linearGradient>
+  </defs>
+
+  <!-- Sapphire-to-Indigo Academic Squircle -->
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#nmu-bg)" />
+
+  <g clip-path="url(#nmu-squircle)">
+    <circle cx="68" cy="54" r="144" fill="url(#nmu-sheen)" />
+
+    <!-- Subtle inner glass bevel (from beveled refs 23-25) -->
+    <rect
+      x="20"
+      y="20"
+      width="216"
+      height="216"
+      rx="46"
+      fill="none"
+      stroke="rgba(255,255,255,0.22)"
+      stroke-width="2"
+    />
+
+    <!-- Layer 1: Syllabus Sheet (Back, Sky Translucent) -->
+    <rect
+      x="56"
+      y="46"
+      width="124"
+      height="112"
+      rx="18"
+      transform="rotate(-7 118 102)"
+      fill="#7DD3FC"
+      fill-opacity="0.52"
+      stroke="rgba(255,255,255,0.4)"
+      stroke-width="1.5"
+    />
+
+    <!-- Layer 2: PYQ Sheet (Middle, Cream Paper + Folded Corner from Ref 09) -->
+    <g transform="rotate(3 132 114)">
+      <path
+        d="M72 72 C72 62 80 54 90 54 H168 L194 80 V160 C194 170 186 178 176 178 H90 C80 178 72 170 72 160 Z"
+        fill="url(#nmu-paper)"
+        stroke="rgba(255,255,255,0.8)"
+        stroke-width="1.5"
+      />
+      <!-- Folded corner flap -->
+      <path
+        d="M168 54 V72 C168 76.4 171.6 80 176 80 H194 Z"
+        fill="#CBD5E1"
+      />
+      <!-- Subtle syllabus/PYQ lines -->
+      <rect x="92" y="80" width="54" height="7" rx="3.5" fill="#94A3B8" fill-opacity="0.45" />
+      <rect x="92" y="96" width="76" height="7" rx="3.5" fill="#CBD5E1" fill-opacity="0.7" />
+    </g>
+
+    <!-- Layer 3: Front Notes / Study-Hub Pocket (Amber-Gold with Book Spine Dip) -->
+    <path
+      d="M42 132 C42 121 51 114 62 116 L114 125 C123 127 133 127 142 125 L194 116 C205 114 214 121 214 132 V198 C214 212 204 222 190 222 H66 C52 222 42 212 42 198 Z"
+      fill="url(#nmu-pocket)"
+      stroke="rgba(255,255,255,0.48)"
+      stroke-width="2"
+    />
+
+    <!-- Crisp 'N' Academic Bookmark Emblem inside pocket -->
+    <path
+      d="M106 188 V152 C106 149 109 148 111 150 L145 186 C147 188 150 187 150 184 V148"
+      stroke="#78350F"
+      stroke-width="12"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+
+    <!-- Academic 4-Point Spark above hub -->
+    <path
+      d="M204 42 L208 53 L219 57 L208 61 L204 72 L200 61 L189 57 L200 53 Z"
+      fill="url(#nmu-ribbon)"
+    />
+  </g>
+
+  <rect x="9" y="9" width="238" height="238" rx="55" stroke="rgba(255,255,255,0.28)" stroke-width="2" />
+</svg>

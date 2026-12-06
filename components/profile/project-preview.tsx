@@ -90,12 +90,12 @@ function UdayUiWindowContent() {
   return (
     <div className="relative overflow-hidden bg-neutral-100 dark:bg-zinc-900 px-3.5 py-2.5 text-center flex flex-col justify-between min-h-[122px]">
       {/* Background Image with top gradient masking matching udx/components/landing/hero-landing.tsx */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src="https://pbs.twimg.com/media/HQyMQMlWgAAGbTa?format=jpg&name=large"
+      <Image
+        src="/udayui-hero.webp"
         alt=""
-        loading="lazy"
-        className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover opacity-85 dark:opacity-35 [mask-image:linear-gradient(to_bottom,transparent_0%,rgba(0,0,0,0.4)_18%,black_45%,black_100%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,rgba(0,0,0,0.4)_18%,black_45%,black_100%)]"
+        fill
+        sizes="(max-width: 640px) 100vw, 560px"
+        className="pointer-events-none select-none object-cover opacity-85 dark:opacity-35 [mask-image:linear-gradient(to_bottom,transparent_0%,rgba(0,0,0,0.4)_18%,black_45%,black_100%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,rgba(0,0,0,0.4)_18%,black_45%,black_100%)]"
       />
       <div className="pointer-events-none absolute inset-0 bg-white/25 dark:bg-zinc-950/55" />
 

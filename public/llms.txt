@@ -1,0 +1,29 @@
+# Uday Ahire
+
+> Frontend & Design Engineer specializing in React, Next.js, TypeScript, and UI design systems. Based in Pune, India.
+
+## About
+
+I work between design and code, focusing on production React products, accessible UI primitives, and crisp micro-interactions. Currently building frontend systems at Ajalkar Infotech Pvt. Ltd. and maintaining UdayUI.
+
+## Projects
+
+- [UdayUI](https://udayui.vercel.app): Modern React UI component library and design system ([Source](https://github.com/udayahire2/udx-designs))
+- [SVG Logo Illustrator](https://gitlab.com/udayahire16/svg-logo-illustrator): AI-assisted illustrative SVG brand mark and app icon generator
+- [NMU Study Hub](https://nmu.udayahire.com): Academic notes, syllabus, and PYQ portal for NMU students
+
+## Experience
+
+- **Software Developer Intern** — Ajalkar Infotech Pvt. Ltd. (2026 Sept — Present)
+
+## Education
+
+- **Bachelor of Engineering, Computer Engineering** — Gangamai College of Engineering (2025 — Present)
+- **Diploma in Computer Engineering** — SSVPS's Bapusaheb Shivajirao Deore Polytechnic (2022 — 2025)
+
+## Links
+
+- [Portfolio](https://udayahire.vercel.app)
+- [GitHub](https://github.com/udayahire2)
+- [LinkedIn](https://www.linkedin.com/in/uday-ahire-0855b22b4/)
+- [Framer](https://www.framer.com/@udayahire2/)

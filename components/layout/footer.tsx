@@ -87,7 +87,7 @@ export function Footer() {
             {personal.hindiName}
           </span>
           <span className="hidden sm:inline text-muted-foreground/40">·</span>
-          <span className="hidden sm:inline text-muted-foreground/80">
+          <span className="hidden sm:inline text-muted-foreground">
             All rights reserved.
           </span>
         </div>

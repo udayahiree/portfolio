@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
+  <defs>
+    <clipPath id="r15-clip"><rect x="8" y="8" width="240" height="240" rx="56" /></clipPath>
+    <linearGradient id="r15-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ECFCCB" />
+      <stop offset="48%" stop-color="#BEF264" />
+      <stop offset="100%" stop-color="#84CC16" />
+    </linearGradient>
+    <linearGradient id="r15-ink" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4D7C0F" />
+      <stop offset="100%" stop-color="#365314" />
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#r15-bg)" />
+  <g clip-path="url(#r15-clip)">
+    <rect x="20" y="20" width="216" height="216" rx="46" fill="none" stroke="rgba(255,255,255,0.48)" stroke-width="3" />
+    <!-- 4-arm symmetrical connected node cross -->
+    <path d="M72 72 H102 L118 106 L104 120 L72 104 Z" fill="url(#r15-ink)" stroke="rgba(255,255,255,0.35)" stroke-width="1.5" />
+    <path d="M184 72 H154 L138 106 L152 120 L184 104 Z" fill="url(#r15-ink)" stroke="rgba(255,255,255,0.35)" stroke-width="1.5" />
+    <path d="M72 184 H102 L118 150 L104 136 L72 152 Z" fill="url(#r15-ink)" stroke="rgba(255,255,255,0.35)" stroke-width="1.5" />
+    <path d="M184 184 H154 L138 150 L152 136 L184 152 Z" fill="url(#r15-ink)" stroke="rgba(255,255,255,0.35)" stroke-width="1.5" />
+  </g>
+  <rect x="9" y="9" width="238" height="238" rx="55" stroke="rgba(255,255,255,0.42)" stroke-width="2" />
+</svg>

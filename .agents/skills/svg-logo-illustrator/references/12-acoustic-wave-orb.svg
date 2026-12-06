@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
+  <defs>
+    <clipPath id="vs-squircle">
+      <rect x="8" y="8" width="240" height="240" rx="56" />
+    </clipPath>
+    <linearGradient id="vs-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FB923C" />
+      <stop offset="52%" stop-color="#F43F5E" />
+      <stop offset="100%" stop-color="#BE123C" />
+    </linearGradient>
+    <radialGradient id="vs-glow" cx="24%" cy="18%" r="74%">
+      <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#F43F5E" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="vs-frost" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98" />
+      <stop offset="100%" stop-color="#FFE4E6" stop-opacity="0.78" />
+    </linearGradient>
+    <linearGradient id="vs-cutout" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EA580C" />
+      <stop offset="100%" stop-color="#BE123C" />
+    </linearGradient>
+  </defs>
+
+  <!-- Tactile Coral-Amber Squircle -->
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#vs-bg)" />
+
+  <g clip-path="url(#vs-squircle)">
+    <circle cx="64" cy="52" r="154" fill="url(#vs-glow)" />
+
+    <!-- Layered Acoustic Refraction Arcs (from Ref 15) -->
+    <circle cx="146" cy="116" r="102" fill="#FFFFFF" fill-opacity="0.10" />
+    <circle cx="110" cy="142" r="90" fill="#FFFFFF" fill-opacity="0.12" />
+
+    <!-- Frosted Studio Disc -->
+    <circle
+      cx="128"
+      cy="128"
+      r="64"
+      fill="url(#vs-frost)"
+      stroke="rgba(255,255,255,0.72)"
+      stroke-width="2"
+    />
+
+    <!-- Sculpted continuous studio voice waveform cutout -->
+    <path
+      d="M84 128 H94 C102 128 105 98 114 98 C123 98 126 160 136 160 C145 160 148 110 157 110 C163 110 166 128 172 128"
+      stroke="url(#vs-cutout)"
+      stroke-width="14"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </g>
+
+  <rect x="9" y="9" width="238" height="238" rx="55" stroke="rgba(255,255,255,0.34)" stroke-width="2" />
+</svg>

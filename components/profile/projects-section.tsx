@@ -117,18 +117,17 @@ export function ProjectsSection({
       {/* Content */}
       <div className={hideHeader ? "pb-8" : "px-4 sm:px-6 pb-10"}>
         {viewMode === "showcase" ? (
-          <div className="flex flex-col gap-9" role="list">
+          <ul className="flex flex-col gap-9 list-none p-0 m-0">
             {projects.map((project) => {
               const drawerData = toDrawerProject(project);
               return (
-                <article
-                  key={project.id}
-                  role="listitem"
-                  itemScope
-                  itemType="https://schema.org/SoftwareSourceCode"
-                  className="flex flex-col gap-2.5 group"
-                  onMouseEnter={playHover}
-                >
+                <li key={project.id}>
+                  <article
+                    itemScope
+                    itemType="https://schema.org/SoftwareSourceCode"
+                    className="flex flex-col gap-2.5 group"
+                    onMouseEnter={playHover}
+                  >
                   {/* Top Title + Year/Status Row */}
                   <div className="flex items-center justify-between gap-3">
                     <ProjectDrawer project={drawerData}>
@@ -148,7 +147,7 @@ export function ProjectsSection({
                     </ProjectDrawer>
 
                     {project.date && (
-                      <time className="text-muted-foreground/80 font-mono text-xs tabular-nums">
+                      <time className="text-muted-foreground font-mono text-xs tabular-nums">
                         {project.date}
                       </time>
                     )}
@@ -192,6 +191,7 @@ export function ProjectsSection({
                           href={project.liveUrl}
                           target="_blank"
                           rel="noreferrer"
+                          aria-label={`Live demo of ${project.title}`}
                           onClick={playClick}
                           onMouseEnter={playHover}
                           className="inline-flex items-center gap-1 font-medium text-muted-foreground hover:text-foreground transition-colors"
@@ -207,6 +207,7 @@ export function ProjectsSection({
                           href={project.githubUrl}
                           target="_blank"
                           rel="noreferrer"
+                          aria-label={`Source code for ${project.title}`}
                           onClick={playClick}
                           onMouseEnter={playHover}
                           className="inline-flex items-center gap-1 font-medium text-muted-foreground hover:text-foreground transition-colors"
@@ -218,24 +219,24 @@ export function ProjectsSection({
                       )}
                     </div>
                   </div>
-                </article>
+                  </article>
+                </li>
               );
             })}
-          </div>
+          </ul>
         ) : (
-          <div className="flex flex-col divide-y divide-border/40" role="list">
+          <ul className="flex flex-col divide-y divide-border/40 list-none p-0 m-0">
             {projects.map((project) => {
               const drawerData = toDrawerProject(project);
               const Logo = project.logo;
               return (
-                <article
-                  key={project.id}
-                  role="listitem"
-                  itemScope
-                  itemType="https://schema.org/SoftwareSourceCode"
-                  className="py-4 first:pt-1 last:pb-1 flex items-start justify-between gap-4 group"
-                  onMouseEnter={playHover}
-                >
+                <li key={project.id} className="py-4 first:pt-1 last:pb-1">
+                  <article
+                    itemScope
+                    itemType="https://schema.org/SoftwareSourceCode"
+                    className="flex items-start justify-between gap-4 group"
+                    onMouseEnter={playHover}
+                  >
                   <div className="flex items-start gap-3 min-w-0">
                     <ProjectDrawer project={drawerData}>
                       <div
@@ -282,7 +283,7 @@ export function ProjectsSection({
 
                   <div className="flex flex-col items-end gap-2 shrink-0">
                     {project.date && (
-                      <time className="text-muted-foreground/80 font-mono text-xs tabular-nums">
+                      <time className="text-muted-foreground font-mono text-xs tabular-nums">
                         {project.date}
                       </time>
                     )}
@@ -292,6 +293,7 @@ export function ProjectsSection({
                           href={project.liveUrl}
                           target="_blank"
                           rel="noreferrer"
+                          aria-label={`Live demo of ${project.title}`}
                           onClick={playClick}
                           className="hover:text-foreground transition-colors underline decoration-border underline-offset-4"
                         >
@@ -303,6 +305,7 @@ export function ProjectsSection({
                           href={project.githubUrl}
                           target="_blank"
                           rel="noreferrer"
+                          aria-label={`Code repository for ${project.title}`}
                           onClick={playClick}
                           className="hover:text-foreground transition-colors underline decoration-border underline-offset-4"
                         >
@@ -311,10 +314,11 @@ export function ProjectsSection({
                       )}
                     </div>
                   </div>
-                </article>
+                  </article>
+                </li>
               );
             })}
-          </div>
+          </ul>
         )}
       </div>
     </section>

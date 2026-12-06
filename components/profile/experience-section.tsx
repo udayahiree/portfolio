@@ -30,18 +30,17 @@ export function ExperienceSection({
         </h2>
       </div>
 
-      <div className="flex flex-col gap-6" role="list">
+      <ul className="flex flex-col gap-6 list-none p-0 m-0">
         {experiences.map((exp, idx) => {
           const Logo = exp.logo || AjalkarInfoLogo;
           return (
-            <article
-              key={idx}
-              role="listitem"
-              itemScope
-              itemType="https://schema.org/WorkExperience"
-              className="flex gap-3.5 relative group"
-              onMouseEnter={playHover}
-            >
+            <li key={idx}>
+              <article
+                itemScope
+                itemType="https://schema.org/WorkExperience"
+                className="flex gap-3.5 relative group"
+                onMouseEnter={playHover}
+              >
               <div
                 className="w-8 h-8 rounded-lg bg-muted/40 border border-border/50 flex items-center justify-center shrink-0 mt-0.5"
                 aria-hidden="true"
@@ -61,7 +60,7 @@ export function ExperienceSection({
                   >
                     {exp.role}
                   </h3>
-                  <time className="text-muted-foreground/80 font-mono text-xs tabular-nums">
+                  <time className="text-muted-foreground font-mono text-xs tabular-nums">
                     {exp.period}
                   </time>
                 </div>
@@ -97,10 +96,11 @@ export function ExperienceSection({
                   ))}
                 </ul>
               </div>
-            </article>
+              </article>
+            </li>
           );
         })}
-      </div>
+      </ul>
     </section>
   );
 }

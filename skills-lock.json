@@ -1,0 +1,13 @@
+{
+  "skills": {
+    "svg-logo-illustrator": {
+      "commit": "027fd4214d99ba183ea04dba36152b60c5a36d30",
+      "computedHash": "0806891e587ab22b9f1affb364fa029509219345607def130f7a5cc954fd6af3",
+      "skillPath": "svg-logo-illustrator/SKILL.md",
+      "source": "https://gitlab.com/udayahire16/svg-logo-illustrator.git",
+      "sourceType": "gitlab",
+      "sourceUrl": "https://gitlab.com/udayahire16/svg-logo-illustrator.git"
+    }
+  },
+  "version": 2
+}

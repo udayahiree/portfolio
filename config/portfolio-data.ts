@@ -164,6 +164,7 @@ export const portfolioData = {
       status: "complete",
       description:
         "AI agent skill and showcase web app for synthesizing modern, illustrative SVG brand marks and app icons with a one-click CLI install pill and 3-row marquee.",
+      liveUrl: "https://svglogoillustrator.vercel.app/",
       githubUrl: "https://gitlab.com/udayahire16/svg-logo-illustrator",
       tags: ["React", "TypeScript", "Tailwind CSS", "Vite", "AI Skill"],
       problem:

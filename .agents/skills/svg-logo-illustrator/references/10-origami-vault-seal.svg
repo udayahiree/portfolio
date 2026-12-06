@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
+  <defs>
+    <clipPath id="vs-squircle">
+      <rect x="8" y="8" width="240" height="240" rx="56" />
+    </clipPath>
+    <linearGradient id="vs-surface" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#EFF6FF" />
+    </linearGradient>
+    <linearGradient id="vs-left" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#60A5FA" />
+      <stop offset="55%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#1D4ED8" />
+    </linearGradient>
+    <linearGradient id="vs-right" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1D4ED8" />
+      <stop offset="100%" stop-color="#1E3A8A" />
+    </linearGradient>
+    <linearGradient id="vs-frost" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96" />
+      <stop offset="100%" stop-color="#DBEAFE" stop-opacity="0.86" />
+    </linearGradient>
+    <linearGradient id="vs-shield-rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.45)" />
+      <stop offset="100%" stop-color="rgba(255,255,255,0.05)" />
+    </linearGradient>
+  </defs>
+
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#vs-surface)" />
+
+  <g clip-path="url(#vs-squircle)">
+    <!-- Optically Centered Two-Tone Origami Vault Shield (Refs 17 & 08) -->
+    <path
+      d="M128 42 L68 62 C55 66.5 48 79 50 93 L56 146 C60 179 90 204 128 216 Z"
+      fill="url(#vs-left)"
+    />
+    <path
+      d="M128 42 L188 62 C201 66.5 208 79 206 93 L200 146 C196 179 166 204 128 216 Z"
+      fill="url(#vs-right)"
+    />
+
+    <!-- Continuous full-perimeter subtle inner shield rim (no abrupt cutoff) -->
+    <path
+      d="M128 44 L69.5 63.5 C57.5 67.6 50.8 79.2 52.6 92.2 L58.4 145.2 C62.2 177.2 91 201.4 128 213.4 C165 201.4 193.8 177.2 197.6 145.2 L203.4 92.2 C205.2 79.2 198.5 67.6 186.5 63.5 Z"
+      stroke="url(#vs-shield-rim)"
+      stroke-width="2"
+    />
+
+    <!-- Centered Frosted Glass Sync-Vault Disc (contained cleanly inside shield) -->
+    <circle
+      cx="128"
+      cy="128"
+      r="46"
+      fill="url(#vs-frost)"
+      stroke="rgba(255,255,255,0.9)"
+      stroke-width="2.5"
+    />
+
+    <!-- Sculpted Vault Lock + Sync Chevron Cutout (single crisp unified silhouette) -->
+    <path
+      fill-rule="evenodd"
+      clip-rule="evenodd"
+      d="M114 121 V114 C114 106.3 120.3 100 128 100 C135.7 100 142 106.3 142 114 V121 H145 C148.9 121 152 124.1 152 128 V147 C152 150.9 148.9 154 145 154 H111 C107.1 154 104 150.9 104 147 V128 C104 124.1 107.1 121 111 121 H114 Z M121 121 H135 V114 C135 110.1 131.9 107 128 107 C124.1 107 121 110.1 121 114 V121 Z M128 131 C125.2 131 123 133.2 123 136 C123 137.9 124.1 139.6 125.6 140.4 L124.4 146 H131.6 L130.4 140.4 C131.9 139.6 133 137.9 133 136 C133 133.2 130.8 131 128 131 Z"
+      fill="#0F172A"
+    />
+  </g>
+
+  <rect x="9" y="9" width="238" height="238" rx="55" stroke="rgba(37,99,235,0.12)" stroke-width="2" />
+</svg>
