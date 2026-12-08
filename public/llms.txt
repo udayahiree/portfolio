@@ -26,4 +26,3 @@ I work between design and code, focusing on production React products, accessibl
 - [Portfolio](https://udayahire.vercel.app)
 - [GitHub](https://github.com/udayahire2)
 - [LinkedIn](https://www.linkedin.com/in/uday-ahire-0855b22b4/)
-- [Framer](https://www.framer.com/@udayahire2/)

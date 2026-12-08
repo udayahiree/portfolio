@@ -2,7 +2,7 @@
 
 import type { ProjectItem } from "@/config/portfolio-data";
 import Image from "next/image";
-import { Search, FileText, Copy, ArrowUpRight } from "lucide-react";
+import { Search, Copy, ArrowUpRight } from "lucide-react";
 
 interface ProjectPreviewStageProps {
   project: ProjectItem;
@@ -55,29 +55,26 @@ function NmuWindowContent() {
         <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-zinc-800/80 border border-black/[0.05] dark:border-white/[0.06] flex-1">
           <Search className="w-3 h-3 text-zinc-400 shrink-0" />
           <span className="text-[10px] text-zinc-400 truncate">
-            Search notes, syllabus, PYQs...
+            Search PYQs, syllabus notes, IMPs...
           </span>
         </div>
-        <span className="px-2 py-1 rounded-md bg-blue-600 text-white text-[9px] font-semibold shrink-0">
+        <span className="px-2 py-1 rounded-md bg-[#0C1C59] text-white text-[9px] font-semibold shrink-0">
           Sem IV
         </span>
       </div>
       <div className="grid grid-cols-3 gap-2">
         {[
-          { code: "DSA", count: "14 PDFs" },
-          { code: "DBMS", count: "9 PDFs" },
-          { code: "CN", count: "11 PDFs" },
+          { code: "PYQs", count: "Past Papers" },
+          { code: "Notes", count: "Unit PDFs" },
+          { code: "IMPs", count: "Exam Prep" },
         ].map((sub) => (
           <div
             key={sub.code}
             className="p-2 rounded-lg border border-black/[0.06] dark:border-white/[0.07] bg-zinc-50/70 dark:bg-zinc-900/60"
           >
-            <div className="flex items-center gap-1">
-              <FileText className="w-2.5 h-2.5 text-blue-500 shrink-0" />
-              <span className="text-[10px] font-semibold text-zinc-800 dark:text-zinc-100">
-                {sub.code}
-              </span>
-            </div>
+            <span className="block text-[10px] font-semibold text-zinc-800 dark:text-zinc-100">
+              {sub.code}
+            </span>
             <p className="text-[9px] text-zinc-400 mt-1">{sub.count}</p>
           </div>
         ))}

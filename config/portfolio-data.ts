@@ -69,7 +69,6 @@ export const portfolioData = {
     email: "udayahire16@gmail.com",
     linkedin: "https://www.linkedin.com/in/uday-ahire-0855b22b4/",
     github: "https://github.com/udayahiree",
-    framerCommunity: "https://www.framer.com/@udayahire2/",
   },
 
   resume: {
@@ -110,28 +109,36 @@ export const portfolioData = {
       id: "nmu-study-hub",
       title: "NMU Study Hub",
       logo: NMULogo,
-      date: "2025",
+      date: "2026",
       status: "working",
-      hidden: true,
       description:
-        "Centralized academic resource hub for engineering students to quickly access curriculum notes, syllabus archives, and previous-year question papers.",
-      githubUrl: "https://github.com/udayahire2/sass",
-      tags: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+        "Unified academic workspace for NMU students and faculty — lecture notes, previous-year question papers (PYQs), important questions, and exam deadline tracking across web and mobile.",
+      githubUrl: "https://gitlab.com/udayahire16/nmu",
+      tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Expo", "Spring Boot"],
       problem:
-        "Students needed one reliable place to find curriculum-specific study material without searching across scattered links and folders.",
+        "NMU students had to hunt across scattered WhatsApp groups, Google Drive folders, and broken links to find semester-specific notes, syllabus PDFs, and past question papers.",
       solution:
-        "Designed a searchable resource hub that organizes study content by subject, semester, and material type.",
+        "Built a full-stack monorepo platform with a Next.js web workspace, Expo React Native mobile app, and Spring Boot API featuring categorized study resources, exam countdowns, study task tracking, and moderated contributor uploads.",
       features: [
-        "Searchable notes categorized by subject and semester",
-        "Curated video lecture links and syllabus materials",
-        "Previous-year question papers archive",
-        "Fast client-side filtering and responsive reading experience",
+        "Categorized library for PYQs, syllabus notes, and important questions",
+        "Personalized semester dashboard with exam countdown and study tasks",
+        "Contributor badges, upload moderation queue, and admin review workflow",
+        "Cross-platform monorepo with Next.js web, Expo mobile, and Spring Boot API",
       ],
-      techStack: ["React", "TypeScript", "Tailwind CSS", "Next.js"],
-      architecture: "Server-rendered pages for better SEO on content-heavy routes.",
+      techStack: [
+        "Next.js 16",
+        "React 19",
+        "TypeScript",
+        "Tailwind CSS",
+        "Expo",
+        "Spring Boot 3",
+        "Turborepo",
+      ],
+      architecture:
+        "pnpm + Turborepo monorepo sharing OpenAPI-generated TypeScript types and constants across Next.js web, Expo mobile, and a Spring Boot 3 (MSSQL) backend.",
       challenges: [
-        "Handling large PDF uploads for study material",
-        "Keeping search fast on low-bandwidth connections",
+        "Keeping shared types and API contracts synchronized across web, mobile, and Spring Boot",
+        "Designing fast client-side filtering and offline-friendly resource previews for low-bandwidth campus networks",
       ],
     },
     {

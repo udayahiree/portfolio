@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import { useState, useEffect } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import { portfolioData } from "@/config/portfolio-data";
 import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { ThemeToggle } from "../common/theme-toggle";
@@ -10,11 +10,9 @@ import { LayoutToggle } from "../common/layout-toggle";
 import { toast } from "@/components/ui/toast";
 import India from "../svgs/india";
 import { Verified } from "../svgs/verified";
+import { ProfileAvatar } from "../svgs/profile-avatar";
 import { useUiSounds } from "@/hooks/use-ui-sounds";
 import { usePortfolioLayout } from "@/context/layout-context";
-
-const isRemoteUrl = (src: unknown): boolean =>
-  typeof src === "string" && src.startsWith("http");
 
 export function TopUtilityBar() {
   const { socials } = portfolioData;
@@ -93,19 +91,10 @@ export function ProfileIdentityBlock({
       <aside className="flex flex-col gap-6 md:sticky md:top-10 md:self-start">
         <div className="flex items-center gap-3">
           <div
-            data-protected="true"
-            className="relative w-11 h-11 rounded-full overflow-hidden ring-1 ring-border/70 shrink-0 bg-muted"
+            onMouseEnter={playHover}
+            className="relative w-11 h-11 rounded-full overflow-hidden ring-1 ring-border/70 hover:ring-primary/50 transition-[box-shadow] duration-200 shrink-0 bg-muted cursor-pointer"
           >
-            <Image
-              src={personal.avatar}
-              alt={personal.name}
-              fill
-              priority
-              draggable={false}
-              unoptimized={isRemoteUrl(personal.avatar)}
-              sizes="44px"
-              className="object-cover select-none"
-            />
+            <ProfileAvatar />
           </div>
           <div className="min-w-0">
             <h1 className="font-semibold text-[16px] tracking-tight text-foreground flex items-center gap-1.5">
@@ -122,12 +111,18 @@ export function ProfileIdentityBlock({
               className="text-muted-foreground text-xs font-medium hover:text-foreground transition-colors cursor-pointer text-left"
               title="Click to cycle title"
             >
-              <span
-                key={titleIndex}
-                className="inline-block animate-in fade-in duration-300"
-              >
-                {titles[titleIndex]}
-              </span>
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={titleIndex}
+                  initial={{ opacity: 0, y: 4, filter: "blur(2px)" }}
+                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  exit={{ opacity: 0, y: -4, filter: "blur(2px)" }}
+                  transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
+                  className="inline-block"
+                >
+                  {titles[titleIndex]}
+                </motion.span>
+              </AnimatePresence>
             </button>
           </div>
         </div>
@@ -189,7 +184,6 @@ export function ProfileIdentityBlock({
             { label: "GitHub", href: socials.github },
             { label: "LinkedIn", href: socials.linkedin },
             { label: "Resume", href: resume.docsUrl },
-            { label: "Framer", href: socials.framerCommunity },
           ].map((item) => (
             <a
               key={item.label}
@@ -215,19 +209,10 @@ export function ProfileIdentityBlock({
       <div className="flex items-center justify-between gap-4 mb-6">
         <div className="flex items-center gap-3.5">
           <div
-            data-protected="true"
-            className="relative w-12 h-12 rounded-full overflow-hidden ring-1 ring-border/70 shrink-0 bg-muted shadow-2xs"
+            onMouseEnter={playHover}
+            className="relative w-12 h-12 rounded-full overflow-hidden ring-1 ring-border/70 hover:ring-primary/50 transition-[box-shadow] duration-200 shrink-0 bg-muted shadow-2xs cursor-pointer"
           >
-            <Image
-              src={personal.avatar}
-              alt={personal.name}
-              fill
-              priority
-              draggable={false}
-              unoptimized={isRemoteUrl(personal.avatar)}
-              sizes="48px"
-              className="object-cover select-none"
-            />
+            <ProfileAvatar />
           </div>
 
           <div className="flex flex-col">
@@ -246,12 +231,18 @@ export function ProfileIdentityBlock({
                 }}
                 title="Click to cycle title"
               >
-                <span
-                  key={titleIndex}
-                  className="inline-block animate-in fade-in duration-300"
-                >
-                  {titles[titleIndex]}
-                </span>
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.span
+                    key={titleIndex}
+                    initial={{ opacity: 0, y: 4, filter: "blur(2px)" }}
+                    animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                    exit={{ opacity: 0, y: -4, filter: "blur(2px)" }}
+                    transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
+                    className="inline-block"
+                  >
+                    {titles[titleIndex]}
+                  </motion.span>
+                </AnimatePresence>
               </button>
               <span className="text-border" aria-hidden="true">
                 ·
@@ -343,17 +334,6 @@ export function ProfileIdentityBlock({
             className={inlineLinkClass}
           >
             GitHub
-          </a>{" "}
-          and{" "}
-          <a
-            href={socials.framerCommunity}
-            target="_blank"
-            rel="noreferrer"
-            onMouseEnter={playHover}
-            onClick={playClick}
-            className={inlineLinkClass}
-          >
-            Framer
           </a>
           .
         </p>

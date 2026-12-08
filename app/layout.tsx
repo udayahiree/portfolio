@@ -96,8 +96,7 @@ const jsonLd = {
   image: "https://udayahire.vercel.app/profile.png",
   sameAs: [
     "https://github.com/udayahire2",
-    "https://www.linkedin.com/in/uday-ahire-0855b22b4/",
-    "https://www.framer.com/@udayahire2/"
+    "https://www.linkedin.com/in/uday-ahire-0855b22b4/"
   ],
   address: {
     "@type": "PostalAddress",

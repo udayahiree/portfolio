@@ -1,13 +1,13 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import Image from "next/image";
 import { motion, AnimatePresence } from "motion/react";
 import { useScrollSpy } from "@/hooks/use-scroll-spy";
 import { useUiSounds } from "@/hooks/use-ui-sounds";
 import { portfolioData } from "@/config/portfolio-data";
 import { FileText as Document } from "lucide-react";
 import { Verified } from "@/components/svgs/verified";
+import { ProfileAvatar } from "@/components/svgs/profile-avatar";
 import { SoundToggle } from "@/components/common/sound-toggle";
 import { ThemeToggle } from "@/components/common/theme-toggle";
 
@@ -102,13 +102,7 @@ export function FloatingBottomDock() {
                 className="relative w-8.5 h-8.5 rounded-full p-0.5 flex items-center justify-center cursor-pointer transition-transform hover:scale-105 active:scale-95 group shrink-0"
               >
                 <div className="relative w-full h-full rounded-full overflow-hidden bg-muted border border-border/70 shadow-xs">
-                  <Image
-                    src={personal.avatar}
-                    alt={personal.name}
-                    fill
-                    sizes="34px"
-                    className="object-cover"
-                  />
+                  <ProfileAvatar />
                 </div>
                 {/* Live Online Indicator Dot */}
                 <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-background shadow-xs" />

@@ -138,8 +138,7 @@ export function ProjectsSection({
                       >
                         <span itemProp="name">{project.title}</span>
                         {project.status === "working" && (
-                          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 text-[10px] font-mono">
-                            <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+                          <span className="inline-flex items-center px-1.5 py-0.5 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 text-[10px] font-mono">
                             WIP
                           </span>
                         )}
@@ -241,10 +240,10 @@ export function ProjectsSection({
                     <ProjectDrawer project={drawerData}>
                       <div
                         onClick={playClick}
-                        className="w-8 h-8 rounded-lg bg-muted/40 border border-border/50 flex items-center justify-center shrink-0 mt-0.5 cursor-pointer hover:border-border transition-colors"
+                        className="w-8 h-8 flex items-center justify-center shrink-0 mt-0.5 cursor-pointer"
                       >
                         {Logo ? (
-                          <Logo className="w-5 h-5 object-contain" />
+                          <Logo className="w-7 h-7 object-contain" />
                         ) : (
                           <Code className="w-4 h-4 text-primary" />
                         )}
