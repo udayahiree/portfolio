@@ -23,7 +23,9 @@ const monoFont = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://udayahire.vercel.app"),
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL || "https://udayahire.vercel.app"
+  ),
   title: {
     default: "Uday Ahire",
     template: "%s | Uday Ahire",
@@ -53,21 +55,12 @@ export const metadata: Metadata = {
     description:
       "Frontend & Design Engineer specializing in React, Next.js, and UI design systems. Building fast, accessible web applications with polished micro-interactions.",
     siteName: "Uday Ahire Portfolio",
-    images: [
-      {
-        url: "/profile.png",
-        width: 800,
-        height: 800,
-        alt: "Uday Ahire — Design Engineer",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Uday Ahire — Design Engineer & Frontend Developer",
     description:
       "Design Engineer bridging design and development with React, Next.js, and TypeScript.",
-    images: ["/profile.png"],
     creator: "@udayahire2",
   },
   robots: {
