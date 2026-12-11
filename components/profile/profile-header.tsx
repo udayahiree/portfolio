@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState, useEffect } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { portfolioData } from "@/config/portfolio-data";
@@ -10,7 +11,6 @@ import { LayoutToggle } from "../common/layout-toggle";
 import { toast } from "@/components/ui/toast";
 import India from "../svgs/india";
 import { Verified } from "../svgs/verified";
-import { ProfileAvatar } from "../svgs/profile-avatar";
 import { useUiSounds } from "@/hooks/use-ui-sounds";
 import { usePortfolioLayout } from "@/context/layout-context";
 
@@ -91,10 +91,19 @@ export function ProfileIdentityBlock({
       <aside className="flex flex-col gap-6 md:sticky md:top-10 md:self-start">
         <div className="flex items-center gap-3">
           <div
+            data-protected="true"
             onMouseEnter={playHover}
             className="relative w-11 h-11 rounded-full overflow-hidden ring-1 ring-border/70 hover:ring-primary/50 transition-[box-shadow] duration-200 shrink-0 bg-muted cursor-pointer"
           >
-            <ProfileAvatar />
+            <Image
+              src="/profile.jpg"
+              alt={personal.name}
+              fill
+              priority
+              draggable={false}
+              sizes="44px"
+              className="object-cover select-none"
+            />
           </div>
           <div className="min-w-0">
             <h1 className="font-semibold text-[16px] tracking-tight text-foreground flex items-center gap-1.5">
@@ -209,10 +218,19 @@ export function ProfileIdentityBlock({
       <div className="flex items-center justify-between gap-4 mb-6">
         <div className="flex items-center gap-3.5">
           <div
+            data-protected="true"
             onMouseEnter={playHover}
             className="relative w-12 h-12 rounded-full overflow-hidden ring-1 ring-border/70 hover:ring-primary/50 transition-[box-shadow] duration-200 shrink-0 bg-muted shadow-2xs cursor-pointer"
           >
-            <ProfileAvatar />
+            <Image
+              src="/profile.jpg"
+              alt={personal.name}
+              fill
+              priority
+              draggable={false}
+              sizes="48px"
+              className="object-cover select-none"
+            />
           </div>
 
           <div className="flex flex-col">
