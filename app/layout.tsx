@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     "Portfolio",
     "Pune Developer"
   ],
-  authors: [{ name: "Uday Ahire", url: "https://github.com/udayahire2" }],
+  authors: [{ name: "Uday Ahire", url: "https://github.com/udayahiree" }],
   creator: "Uday Ahire",
   openGraph: {
     type: "profile",
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
     title: "Uday Ahire — Design Engineer & Frontend Developer",
     description:
       "Design Engineer bridging design and development with React, Next.js, and TypeScript.",
-    creator: "@udayahire2",
+    creator: "@udayahiree",
   },
   robots: {
     index: true,
@@ -86,9 +86,9 @@ const jsonLd = {
   name: "Uday Ahire",
   jobTitle: "Design Engineer & Frontend Developer",
   url: "https://udayahire.vercel.app",
-  image: "https://udayahire.vercel.app/profile.png",
+  image: "https://udayahire.vercel.app/profile.jpg",
   sameAs: [
-    "https://github.com/udayahire2",
+    "https://github.com/udayahiree",
     "https://www.linkedin.com/in/uday-ahire-0855b22b4/"
   ],
   address: {

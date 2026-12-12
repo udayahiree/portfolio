@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useSyncExternalStore } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { useScrollSpy } from "@/hooks/use-scroll-spy";
@@ -7,7 +8,6 @@ import { useUiSounds } from "@/hooks/use-ui-sounds";
 import { portfolioData } from "@/config/portfolio-data";
 import { FileText as Document } from "lucide-react";
 import { Verified } from "@/components/svgs/verified";
-import { ProfileAvatar } from "@/components/svgs/profile-avatar";
 import { SoundToggle } from "@/components/common/sound-toggle";
 import { ThemeToggle } from "@/components/common/theme-toggle";
 
@@ -102,7 +102,14 @@ export function FloatingBottomDock() {
                 className="relative w-8.5 h-8.5 rounded-full p-0.5 flex items-center justify-center cursor-pointer transition-transform hover:scale-105 active:scale-95 group shrink-0"
               >
                 <div className="relative w-full h-full rounded-full overflow-hidden bg-muted border border-border/70 shadow-xs">
-                  <ProfileAvatar />
+                  <Image
+                    src="/profile.jpg"
+                    alt={personal.name}
+                    fill
+                    sizes="34px"
+                    draggable={false}
+                    className="object-cover select-none"
+                  />
                 </div>
                 {/* Live Online Indicator Dot */}
                 <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-background shadow-xs" />
@@ -122,13 +129,13 @@ export function FloatingBottomDock() {
                 onClick={playClick}
                 onMouseEnter={playHover}
                 className="flex items-center gap-1 text-foreground hover:opacity-85 transition-opacity cursor-pointer group"
-                title="GitHub @udayahire2"
+                title="GitHub @udayahiree"
               >
                 <span className="font-mono text-xs sm:text-xs font-semibold leading-none flex items-center">
                   <span className="text-muted-foreground group-hover:text-foreground transition-colors mr-0.5 font-normal">
                     @
                   </span>
-                  udayahire2
+                  udayahiree
                 </span>
                 <Verified className="w-3.5 h-3.5 text-primary shrink-0" />
               </a>

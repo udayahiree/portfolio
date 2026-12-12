@@ -1,4 +1,4 @@
-import profile from "../public/profile.png";
+import profile from "../public/profile.jpg";
 import type { ComponentType } from "react";
 import { AjalkarInfoLogo } from "@/components/svgs/ajalkar";
 import { UdayUI } from "@/components/svgs/udayui";
@@ -61,7 +61,6 @@ export const portfolioData = {
     bio: "Frontend & Design Engineer specializing in React, Next.js, and UI design systems. I build fast, accessible web applications with polished micro-interactions.",
     location: "Pune, India",
     avatar: profile,
-    bannerImage: "https://images.pexels.com/photos/33240607/pexels-photo-33240607.jpeg",
     availabilityText: "Available for Q3/Q4 projects",
   },
 
@@ -217,15 +216,15 @@ export const portfolioData = {
   skills: [
     {
       category: "Frontend & UI Systems",
-      items: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Motion", "GSAP"],
+      items: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Motion", "GSAP", "Angular.js", "Expo"],
     },
     {
       category: "Backend & Databases",
-      items: ["Node.js", "Express", "MySQL", "MongoDB"],
+      items: ["Node.js", "Express", "Spring Boot", "MySQL", "MongoDB"],
     },
     {
       category: "Tools & Design",
-      items: ["Figma", "Git", "GitHub", "Vercel"],
+      items: ["Figma", "Git", "GitHub", "Turborepo", "Vercel"],
     },
   ] as SkillCategory[],
 };
