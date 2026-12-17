@@ -190,6 +190,91 @@ body {
 }
 
 /* ========================================
+   Snow / Winter Theme Tokens
+======================================== */
+
+html[data-snow-theme="true"]:not(.dark) {
+  --primary: oklch(0.55 0.16 238);
+  --primary-foreground: oklch(0.99 0 0);
+
+  --background: oklch(0.962 0.012 238);
+  --foreground: oklch(0.16 0.02 250);
+
+  --card: oklch(0.99 0.005 238);
+  --card-foreground: oklch(0.16 0.02 250);
+
+  --popover: oklch(0.992 0.005 238);
+  --popover-foreground: oklch(0.16 0.02 250);
+
+  --secondary: oklch(0.932 0.016 238);
+  --secondary-foreground: oklch(0.18 0.02 250);
+
+  --muted: oklch(0.932 0.016 238);
+  --muted-foreground: oklch(0.49 0.024 245);
+
+  --accent: oklch(0.928 0.018 236);
+  --accent-foreground: oklch(0.16 0.02 250);
+
+  --border: oklch(0.875 0.018 238);
+  --input: oklch(0.875 0.018 238);
+  --ring: oklch(0.55 0.16 238);
+}
+
+html[data-snow-theme="true"].dark {
+  --primary: oklch(0.77 0.145 224);
+  --primary-foreground: oklch(0.13 0.02 252);
+
+  --background: oklch(0.13 0.018 252);
+  --foreground: oklch(0.975 0.008 235);
+
+  --card: oklch(0.165 0.02 250);
+  --card-foreground: oklch(0.975 0.008 235);
+
+  --popover: oklch(0.165 0.02 250);
+  --popover-foreground: oklch(0.975 0.008 235);
+
+  --secondary: oklch(0.21 0.022 248);
+  --secondary-foreground: oklch(0.975 0.008 235);
+
+  --muted: oklch(0.21 0.022 248);
+  --muted-foreground: oklch(0.71 0.022 242);
+
+  --accent: oklch(0.21 0.022 248);
+  --accent-foreground: oklch(0.975 0.008 235);
+
+  --border: oklch(0.25 0.024 248);
+  --input: oklch(0.25 0.024 248);
+  --ring: oklch(0.77 0.145 224);
+}
+
+html[data-snow-theme="true"] body {
+  transition: background-color 350ms ease, color 250ms ease;
+}
+
+.snow-atmosphere-backdrop {
+  background:
+    radial-gradient(
+      95% 48% at 50% 0%,
+      oklch(0.84 0.055 232 / 0.14) 0%,
+      transparent 75%
+    );
+}
+
+.dark .snow-atmosphere-backdrop {
+  background:
+    radial-gradient(
+      95% 50% at 50% 0%,
+      oklch(0.45 0.1 235 / 0.12) 0%,
+      transparent 78%
+    ),
+    radial-gradient(
+      65% 34% at 85% 12%,
+      oklch(0.48 0.09 215 / 0.06) 0%,
+      transparent 75%
+    );
+}
+
+/* ========================================
    Tailwind Theme Mapping
 ======================================== */
 

@@ -8,6 +8,7 @@ import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { ThemeToggle } from "../common/theme-toggle";
 import { SoundToggle } from "../common/sound-toggle";
 import { LayoutToggle } from "../common/layout-toggle";
+import { SnowControl } from "../common/snow-toggle";
 import { toast } from "@/components/ui/toast";
 import India from "../svgs/india";
 import { Verified } from "../svgs/verified";
@@ -37,6 +38,7 @@ export function TopUtilityBar() {
       </a>
 
       <div className="flex items-center gap-0.5 sm:gap-1">
+        <SnowControl />
         <LayoutToggle />
         <SoundToggle />
         <ThemeToggle />

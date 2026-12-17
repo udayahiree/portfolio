@@ -10,6 +10,7 @@ import { FileText as Document } from "lucide-react";
 import { Verified } from "@/components/svgs/verified";
 import { SoundToggle } from "@/components/common/sound-toggle";
 import { ThemeToggle } from "@/components/common/theme-toggle";
+import { SnowDockToggle } from "@/components/common/snow-toggle";
 
 const emptySubscribe = () => () => {};
 
@@ -185,8 +186,9 @@ export function FloatingBottomDock() {
                 aria-hidden="true"
               />
 
-              {/* Sound & Theme Toggles */}
+              {/* Snow, Sound & Theme Toggles */}
               <div className="flex items-center -space-x-1 sm:space-x-0 text-foreground scale-95 sm:scale-100 origin-center">
+                <SnowDockToggle />
                 <SoundToggle />
                 <ThemeToggle />
               </div>

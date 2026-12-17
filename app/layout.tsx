@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import { MainLayout } from "@/components/layout/main-layout";
 import { ThemeProvider } from "@/components/common/theme-provider";
+import { SnowThemeProvider } from "@/context/snow-theme-context";
 import { SmoothScroll } from "@/components/common/smooth-scroll";
 import { SoundEffects } from "@/components/ui/sound";
 import { Toasts } from "@/components/ui/toast";
@@ -125,6 +126,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-snow-theme="true"
       className={`${sansFont.variable} ${monoFont.variable} font-sans antialiased`}
       suppressHydrationWarning
     >
@@ -136,15 +138,17 @@ export default function RootLayout({
       </head>
       <body className="relative">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-          <AssetGuard />
-          <SoundEffects>
-            {/* Global Stacked Toast Notifications */}
-            <Toasts position="bottom-center" />
+          <SnowThemeProvider>
+            <AssetGuard />
+            <SoundEffects>
+              {/* Global Stacked Toast Notifications */}
+              <Toasts position="bottom-center" />
 
-            <SmoothScroll>
-              <MainLayout>{children}</MainLayout>
-            </SmoothScroll>
-          </SoundEffects>
+              <SmoothScroll>
+                <MainLayout>{children}</MainLayout>
+              </SmoothScroll>
+            </SoundEffects>
+          </SnowThemeProvider>
         </ThemeProvider>
       </body>
     </html>

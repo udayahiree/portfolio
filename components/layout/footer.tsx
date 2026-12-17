@@ -4,6 +4,7 @@ import React, { useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
 import { portfolioData } from "@/config/portfolio-data";
 import { useUiSounds } from "@/hooks/use-ui-sounds";
+import { useSnowTheme } from "@/context/snow-theme-context";
 import { toast } from "@/components/ui/toast";
 import { ArrowUpRight } from "lucide-react";
 import DitherWaveBackground from "@/components/pixel-perfect/dither-wave-background";
@@ -12,6 +13,7 @@ const emptySubscribe = () => () => {};
 
 function AmbientDitherHorizon() {
   const { resolvedTheme } = useTheme();
+  const { snowEnabled } = useSnowTheme();
   const mounted = useSyncExternalStore(
     emptySubscribe,
     () => true,
@@ -19,19 +21,31 @@ function AmbientDitherHorizon() {
   );
 
   const isDark = mounted && resolvedTheme === "dark";
-  const paperColor = isDark ? "#0d0e12" : "#fcfcfc";
-  const inkColor = isDark ? "#1e3a8a" : "#93c5fd";
+  const paperColor = snowEnabled
+    ? isDark
+      ? "#0c1322"
+      : "#eef4fb"
+    : isDark
+      ? "#0d0e12"
+      : "#fcfcfc";
+  const inkColor = snowEnabled
+    ? isDark
+      ? "#2a5699"
+      : "#7eb3e8"
+    : isDark
+      ? "#1e3a8a"
+      : "#93c5fd";
 
   return (
     <div
-      className="relative w-full h-36 sm:h-44 overflow-hidden select-none"
+      className="relative w-full h-40 sm:h-48 overflow-hidden select-none"
       aria-hidden="true"
     >
       {/* Interactive Bayer-8 WebGL Dither Wave */}
       <div className="absolute inset-0 [mask-image:linear-gradient(to_bottom,transparent_0%,rgba(0,0,0,0.45)_42%,black_100%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,rgba(0,0,0,0.45)_42%,black_100%)]">
         {mounted ? (
           <DitherWaveBackground
-            key={isDark ? "footer-dark" : "footer-light"}
+            key={`${isDark ? "footer-dark" : "footer-light"}-${snowEnabled ? "snow" : "base"}`}
             color={inkColor}
             paperColor={paperColor}
             pixelSize={2.5}
@@ -49,7 +63,11 @@ function AmbientDitherHorizon() {
       <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-background via-background/70 to-transparent pointer-events-none z-10" />
 
       {/* Subtle centered colophon mark */}
-      <div className="absolute inset-x-0 bottom-4 z-20 flex items-center justify-center pointer-events-none">
+      <div
+        className={`absolute inset-x-0 z-20 flex items-center justify-center pointer-events-none transition-[bottom] duration-300 ${
+          snowEnabled ? "bottom-12 sm:bottom-14" : "bottom-4"
+        }`}
+      >
         <span className="px-3 py-1 rounded-full bg-background/75 dark:bg-zinc-950/75 backdrop-blur-md border border-border/50 text-[11px] font-mono text-muted-foreground tracking-wide shadow-2xs">
           Crafted by human · {new Date().getFullYear()}
         </span>
