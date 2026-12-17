@@ -274,6 +274,11 @@ html[data-snow-theme="true"] body {
     );
 }
 
+.snow-canvas-viewport {
+  height: 100vh;
+  height: 100lvh;
+}
+
 /* ========================================
    Tailwind Theme Mapping
 ======================================== */

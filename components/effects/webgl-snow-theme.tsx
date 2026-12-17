@@ -101,30 +101,12 @@ void main() {
 
   float fgH = field.r * uMaxHeight;
   float powderH = field.g * uMaxPowder;
-  float bgH = field.b * uMaxHeight;
   float energy = field.a;
 
-  // Surface slopes for directional normal & rim lighting
+  // Surface slope for directional normal & rim lighting
   float fgSlope = (fieldR.r - fieldL.r) * uMaxHeight * 0.28;
-  float bgSlope = (fieldR.b - fieldL.b) * uMaxHeight * 0.28;
 
-  // 1. Background distant wind-sculpted drift
-  float bgMask = 1.0 - smoothstep(bgH - 1.6, bgH + 1.4, distFromBottom);
-  float bgAbove = max(0.0, distFromBottom - bgH);
-  float bgShadow = exp(-bgAbove * 0.16) * (1.0 - bgMask);
-
-  float bgNorm = clamp(distFromBottom / max(bgH, 1.0), 0.0, 1.0);
-  vec3 bgColorDark = mix(vec3(0.36, 0.52, 0.74), vec3(0.68, 0.82, 0.96), bgNorm);
-  bgColorDark += vec3(0.09, 0.11, 0.15) * clamp(-bgSlope, -0.5, 0.85);
-
-  vec3 bgColorLight = mix(vec3(0.72, 0.82, 0.93), vec3(0.94, 0.97, 1.0), bgNorm);
-  bgColorLight += vec3(0.04, 0.05, 0.07) * clamp(-bgSlope, -0.5, 0.85);
-
-  vec3 bgColor = mix(bgColorLight, bgColorDark, uIsDark);
-  float bgAlpha = bgMask * mix(0.58, 0.38, uIsDark) * smoothstep(0.0, 2.0, bgH);
-  float bgRimShadowAlpha = (1.0 - uIsDark) * bgShadow * 0.09 * smoothstep(1.0, 7.0, bgH);
-
-  // 2. Foreground physics snowpack (compacted base + freshly fallen fluffy powder layer)
+  // Foreground physics snowpack (compacted base + freshly fallen fluffy powder layer)
   float fgMask = 1.0 - smoothstep(fgH - 1.25, fgH + 1.25, distFromBottom);
   float depthRatio = clamp(distFromBottom / max(fgH, 1.0), 0.0, 1.0);
   float depthFromTop = max(0.0, fgH - distFromBottom);
@@ -169,12 +151,9 @@ void main() {
   float aoAlpha = crestAo * mix(0.20, 0.09, uIsDark);
   vec3 aoColor = mix(vec3(0.28, 0.44, 0.66), vec3(0.04, 0.08, 0.16), uIsDark);
 
-  // Premultiplied alpha composite
-  vec3 outRgb = aoColor * aoAlpha + aoColor * bgRimShadowAlpha * (1.0 - aoAlpha);
-  float outAlpha = aoAlpha + bgRimShadowAlpha * (1.0 - aoAlpha);
-
-  outRgb = bgColor * bgAlpha + outRgb * (1.0 - bgAlpha);
-  outAlpha = bgAlpha + outAlpha * (1.0 - bgAlpha);
+  // Premultiplied alpha composite (single clean snowbank + soft crest AO)
+  vec3 outRgb = aoColor * aoAlpha;
+  float outAlpha = aoAlpha;
 
   float fgAlpha = fgMask * smoothstep(0.0, 1.8, fgH);
   outRgb = fgColor * fgAlpha + outRgb * (1.0 - fgAlpha);
@@ -416,7 +395,6 @@ export function WebGLSnowTheme() {
     // Snowpack physics fields (CSS pixels)
     const settledH = new Float32Array(HEIGHT_BINS);
     const powderH = new Float32Array(HEIGHT_BINS);
-    const bgH = new Float32Array(HEIGHT_BINS);
     const energy = new Float32Array(HEIGHT_BINS);
     const relaxTmp = new Float32Array(HEIGHT_BINS);
     const heightPixels = new Uint8Array(HEIGHT_BINS * 4);
@@ -430,7 +408,6 @@ export function WebGLSnowTheme() {
           Math.sin(u * Math.PI * 6.1 + 1.3) * 1.2;
         settledH[i] = Math.max(2.0, 4.2 + undulation * 0.7);
         powderH[i] = Math.max(1.2, 2.8 + undulation * 0.45);
-        bgH[i] = Math.max(4.0, 9.5 - undulation * 0.8 + Math.cos(u * Math.PI * 3.3) * 2.1);
         energy[i] = 0.25;
       }
     };
@@ -513,17 +490,41 @@ export function WebGLSnowTheme() {
       pMass[idx] = mass;
     };
 
-    const resize = () => {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      viewW = Math.max(1, canvas.clientWidth || window.innerWidth);
-      viewH = Math.max(1, canvas.clientHeight || window.innerHeight);
-      canvas.width = Math.max(1, Math.round(viewW * dpr));
-      canvas.height = Math.max(1, Math.round(viewH * dpr));
-      gl.viewport(0, 0, canvas.width, canvas.height);
-    };
-    resize();
+    const coarsePointerQuery = window.matchMedia("(pointer: coarse)");
+    let pendingResize = false;
 
-    const resizeObserver = new ResizeObserver(resize);
+    const syncCanvasSize = (force = false) => {
+      const nextDpr = Math.min(window.devicePixelRatio || 1, 2);
+      const nextW = Math.max(1, canvas.clientWidth || window.innerWidth);
+      const nextH = Math.max(1, canvas.clientHeight || window.innerHeight);
+
+      // Ignore mobile browser toolbar height-only shifts when width is unchanged
+      if (
+        !force &&
+        coarsePointerQuery.matches &&
+        Math.abs(nextW - viewW) < 2 &&
+        Math.abs(nextH - viewH) < 160 &&
+        Math.abs(nextDpr - dpr) < 0.01
+      ) {
+        return;
+      }
+
+      dpr = nextDpr;
+      viewW = nextW;
+      viewH = nextH;
+      const targetW = Math.max(1, Math.round(viewW * dpr));
+      const targetH = Math.max(1, Math.round(viewH * dpr));
+      if (canvas.width !== targetW || canvas.height !== targetH) {
+        canvas.width = targetW;
+        canvas.height = targetH;
+        gl.viewport(0, 0, canvas.width, canvas.height);
+      }
+    };
+    syncCanvasSize(true);
+
+    const resizeObserver = new ResizeObserver(() => {
+      pendingResize = true;
+    });
     resizeObserver.observe(canvas);
 
     // Pointer tracking for aerodynamic wake & mass-conserving snow carving
@@ -593,16 +594,6 @@ export function WebGLSnowTheme() {
           powderH[idx] = Math.max(0, maxH - settledH[idx]);
         }
         energy[idx] = Math.min(1, energy[idx] + add * 0.65);
-      }
-    };
-
-    const depositBg = (centerBin: number, amount: number, maxBg: number) => {
-      const weights = [0.1, 0.25, 0.3, 0.25, 0.1];
-      for (let k = -2; k <= 2; k++) {
-        const idx = centerBin + k;
-        if (idx < 0 || idx >= HEIGHT_BINS) continue;
-        const headroom = Math.max(0.03, 1.0 - Math.pow(Math.min(1, bgH[idx] / maxBg), 1.4));
-        bgH[idx] = Math.min(maxBg, bgH[idx] + amount * weights[k + 2] * headroom);
       }
     };
 
@@ -688,6 +679,11 @@ export function WebGLSnowTheme() {
         return;
       }
 
+      if (pendingResize) {
+        pendingResize = false;
+        syncCanvasSize(false);
+      }
+
       const rawDt = (now - lastTime) / 1000;
       lastTime = now;
       const dt = Math.min(Math.max(rawDt, 0.001), 0.05);
@@ -718,7 +714,6 @@ export function WebGLSnowTheme() {
         for (let i = 0; i < HEIGHT_BINS; i++) {
           settledH[i] = Math.max(1.5, settledH[i] * meltRate);
           powderH[i] = Math.max(0.5, powderH[i] * meltRate);
-          bgH[i] = Math.max(3.0, bgH[i] * meltRate);
           energy[i] *= meltRate;
         }
       }
@@ -866,7 +861,7 @@ export function WebGLSnowTheme() {
 
           if (py[i] >= groundY) {
             if (depth < 0.30) {
-              depositBg(bin, pMass[i] * depositScale * 0.85, maxH * 1.15);
+              depositPowder(bin, pMass[i] * depositScale * 0.45, maxH);
               spawnFlake(i, false);
             } else {
               const slope = localSlopeAtBin(bin, binWidthPx);
@@ -980,9 +975,8 @@ export function WebGLSnowTheme() {
       const settledMaxDiff = Math.max(0.28, binWidthPx * 0.58);
       relaxLayer(powderH, powderMaxDiff, 0.30, true);
       relaxLayer(settledH, settledMaxDiff, 0.20, false);
-      relaxLayer(bgH, settledMaxDiff * 0.85, 0.22, false);
 
-      // Pack 4 physics channels into RGBA height texture
+      // Pack physics channels into RGBA height texture
       for (let i = 0; i < HEIGHT_BINS; i++) {
         const tot = Math.min(maxH, settledH[i] + powderH[i]);
         const o = i * 4;
@@ -991,10 +985,7 @@ export function WebGLSnowTheme() {
           0,
           Math.min(255, Math.round((powderH[i] / maxPowder) * 255))
         );
-        heightPixels[o + 2] = Math.max(
-          0,
-          Math.min(255, Math.round((bgH[i] / maxH) * 255))
-        );
+        heightPixels[o + 2] = 0;
         heightPixels[o + 3] = Math.max(
           0,
           Math.min(255, Math.round(energy[i] * 255))
@@ -1103,7 +1094,7 @@ export function WebGLSnowTheme() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="fixed inset-0 z-20 pointer-events-none h-full w-full select-none"
+      className="snow-canvas-viewport fixed inset-x-0 bottom-0 z-20 pointer-events-none w-full select-none transform-gpu will-change-transform"
     />
   );
 }

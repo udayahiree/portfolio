@@ -121,14 +121,9 @@ export function SnowControl() {
                   }`}
                 />
               </div>
-              <div className="flex items-center gap-1.5 min-w-0">
-                <span className="text-[13px] font-semibold tracking-tight text-foreground whitespace-nowrap">
-                  Snow Theme
-                </span>
-                <span className="text-[10px] font-mono text-muted-foreground bg-muted/60 border border-border/50 px-1.5 py-0.5 rounded-md leading-none shrink-0">
-                  WebGL
-                </span>
-              </div>
+              <span className="text-[13px] font-semibold tracking-tight text-foreground whitespace-nowrap">
+                Snow Theme
+              </span>
             </div>
             <Switch
               checked={snowEnabled}

@@ -21,7 +21,7 @@ function MainLayoutInner({ children }: MainLayoutProps) {
       {snowEnabled && (
         <div
           aria-hidden="true"
-          className="snow-atmosphere-backdrop fixed inset-x-0 top-0 h-[440px] pointer-events-none z-0 transition-opacity duration-500"
+          className="snow-atmosphere-backdrop fixed inset-x-0 top-0 h-[440px] pointer-events-none z-0 transition-opacity duration-500 transform-gpu"
         />
       )}
 
